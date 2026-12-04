@@ -2591,6 +2591,7 @@ Files:
 | `e56e9f44` | 2024 (*Int. J. Remote Sens.*): critical review of multi-sensor, multi-platform fusion | Background for UAV–satellite fusion |
 | `eb347ba0` | Rischbeck et al. 2016 (*Eur. J. Agron.* 78): fusion of spectral, thermal and canopy height for barley yield | Height/structure adds independent information; supports LAI or height as a covariate |
 | `ee17403f` | Xie et al. 2015 (*Sci. Rep.*): tomato early and late blight with HSI + ELM | Leaf-level classic; background |
+| `ab71b0df` | He, Li & Jin 2025 (*Front. Plant Sci.* 16: 1575796). Deep-learning time-series prediction for precision crop protection | Generic time-series forecasting network; background only, not for one season of plot data |
 | `f16373a6` | Abdulridha, Batuman & Ampatzidis 2019 (*Remote Sens.*): citrus canker, lab HSI verified by UAV | A lab → UAV transfer example, parallel to your net house → field comparison |
 
 ## File mapping for entries 1–24 (written before file codes were recorded)
