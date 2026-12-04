@@ -4,20 +4,33 @@
 #  Everything that is LEARNED (PCA, grey-level range, z-score constants, |r| filter, mRMR, TTFI formula)
 #  uses the 33 TRAINING plots only; the 15 test plots only receive the fixed transforms.
 #  Run the steps in order (one notebook cell per step, or the whole file at once).
+#  No treatment file is needed: the 2025-26 field design is typed in Step 0.
 # =====================================================================================
 
-# ===== Step 0: your files and settings =====
-HDR_FILE       = r"D:\Coalighned\24_02_2026\subset_200526.hdr"
-ROI_FILE       = r"D:\Coalighned\24_02_2026\48_plot_roi_new.xml"
-TREATMENT_FILE = r"D:\Animesh\UAV_HX_features\treatment_detail.xlsx"   # columns: plot, sowing date, variety, block (C/R1/R2/R3)
-DI_FILE        = r"D:\Animesh\UAV_HX_features\DI_plot.xlsx"            # columns: plot, DI  (a 'date' column is optional)
-DATE_LABEL     = "24_02_26"                                            # rows of DI_FILE with this date are used (if it has a date column)
-OUT_DIR        = r"D:\Animesh\UAV_HX_features\24_02_26\textural features"
+# ===== Step 0: your files and settings (only these 4 paths to check) =====
+HDR_FILE   = r"D:\Coalighned\24_02_2026\subset_200526.hdr"
+ROI_FILE   = r"D:\Coalighned\24_02_2026\48_plot_roi_new.xml"
+DI_FILE    = r"D:\Animesh\UAV_HX_features\DI_plot.xlsx"     # plot disease index: a column 'plot' and a column 'DI' (.xlsx or .csv)
+OUT_DIR    = r"D:\Animesh\UAV_HX_features\24_02_26\textural features"
+DATE_LABEL = "24_02_26"            # if the DI file also has a 'date' column, only rows with this date are used
 
+# If you have no DI file, type the 48 plot DI values here instead, e.g. DI_VALUES = {1: 0, 2: 0, ..., 48: 35.2}
+DI_VALUES = {}
+
+# field design 2025-26 (from treatment_detail.xlsx): plot -> (sowing date, variety, block); C = healthy control
+PLOT_TABLE = {
+    1: ("D4", "V2", "C"), 2: ("D2", "V2", "C"), 3: ("D1", "V3", "C"), 4: ("D3", "V1", "C"), 5: ("D1", "V2", "C"), 6: ("D4", "V3", "C"),
+    7: ("D1", "V1", "C"), 8: ("D2", "V3", "C"), 9: ("D2", "V1", "C"), 10: ("D3", "V3", "C"), 11: ("D3", "V2", "C"), 12: ("D4", "V1", "C"),
+    13: ("D1", "V2", "R3"), 14: ("D4", "V1", "R3"), 15: ("D3", "V1", "R3"), 16: ("D2", "V3", "R3"), 17: ("D3", "V2", "R3"), 18: ("D4", "V2", "R3"),
+    19: ("D2", "V2", "R3"), 20: ("D4", "V3", "R3"), 21: ("D3", "V3", "R3"), 22: ("D2", "V1", "R3"), 23: ("D1", "V3", "R3"), 24: ("D1", "V1", "R3"),
+    25: ("D1", "V3", "R2"), 26: ("D4", "V2", "R2"), 27: ("D2", "V3", "R2"), 28: ("D4", "V1", "R2"), 29: ("D3", "V3", "R2"), 30: ("D1", "V2", "R2"),
+    31: ("D2", "V1", "R2"), 32: ("D3", "V2", "R2"), 33: ("D4", "V3", "R2"), 34: ("D1", "V1", "R2"), 35: ("D2", "V2", "R2"), 36: ("D3", "V1", "R2"),
+    37: ("D3", "V1", "R1"), 38: ("D1", "V3", "R1"), 39: ("D2", "V2", "R1"), 40: ("D2", "V3", "R1"), 41: ("D1", "V1", "R1"), 42: ("D1", "V2", "R1"),
+    43: ("D2", "V1", "R1"), 44: ("D3", "V2", "R1"), 45: ("D4", "V2", "R1"), 46: ("D4", "V3", "R1"), 47: ("D4", "V1", "R1"), 48: ("D3", "V3", "R1")}
 TEST_PLOTS = [1, 4, 5, 8,                                  # healthy: 4 of 12
-              13, 14, 18, 25, 27, 31, 35, 37, 44, 46, 48]  # inoculated: 11 of 36  (Step D1)
-DAS_THIS_DATE = {"D1": 77, "D2": 68, "D3": 59, "D4": 46}   # 24 Feb 2026
-FLOWERING_THIS_DATE = {"D1V1", "D1V2", "D1V3", "D2V1", "D2V2", "D2V3", "D3V1"}   # others vegetative
+              13, 14, 18, 25, 27, 31, 35, 37, 44, 46, 48]  # inoculated: 11 of 36  (methodology Step D1)
+DAS_THIS_DATE = {"D1": 77, "D2": 68, "D3": 59, "D4": 46}   # days after sowing on 24 Feb 2026
+FLOWERING_THIS_DATE = {"D1V1", "D1V2", "D1V3", "D2V1", "D2V2", "D2V3", "D3V1"}   # the others are vegetative
 
 N_PCS, LEVELS = 3, 64                                      # PC1-PC3, 64 grey levels
 DIRECTIONS = [(0, 1), (-1, 1), (-1, 0), (-1, -1)]          # 0, 45, 90, 135 degrees, distance 1
@@ -32,17 +45,20 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_selection import mutual_info_regression
 warnings.filterwarnings("ignore", category=RuntimeWarning)
+
+for name, f in [("HDR_FILE", HDR_FILE), ("ROI_FILE", ROI_FILE)]:
+    if not Path(f).is_file():
+        raise FileNotFoundError(f"{name} not found: {f}  -> correct the path in Step 0")
+HAVE_DI = bool(DI_VALUES) or Path(DI_FILE).is_file()
+if not HAVE_DI:
+    print(f"NOTE: DI file not found ({DI_FILE}) and DI_VALUES is empty.\n"
+          "      Steps 1-4 (texture of all 48 plots) will run; the selection (Steps 5-11) needs DI.")
 OUT = Path(OUT_DIR)
 OUT.mkdir(parents=True, exist_ok=True)
 print("outputs ->", OUT)
 
 # ===== Step 1: plot table and the 7:3 split by whole plots  -> 01_plot_split.csv =====
-tr = pd.read_excel(TREATMENT_FILE) if TREATMENT_FILE.lower().endswith((".xlsx", ".xls")) else pd.read_csv(TREATMENT_FILE)
-tr = tr.iloc[:, :4].copy()
-tr.columns = ["plot", "sowing", "variety", "block"]
-tr["plot"] = tr["plot"].astype(int)
-for c in ["sowing", "variety", "block"]:
-    tr[c] = tr[c].astype(str).str.strip()
+tr = pd.DataFrame([(p, *v) for p, v in PLOT_TABLE.items()], columns=["plot", "sowing", "variety", "block"])
 tr["group"] = np.where(tr["block"] == "C", "healthy", "inoculated")
 tr["treatment"] = tr["sowing"] + tr["variety"]
 tr["DAS"] = tr["sowing"].map(DAS_THIS_DATE)
@@ -231,11 +247,22 @@ tex = tr[["plot", "split", "group", "block", "sowing", "variety", "treatment", "
 tex.to_csv(OUT / "04_texture_24_features_all_plots.csv", index=False)
 
 # ===== Step 5: add the plot disease index (DI)  -> 05_texture_24_features_DI.csv =====
-di = pd.read_excel(DI_FILE) if DI_FILE.lower().endswith((".xlsx", ".xls")) else pd.read_csv(DI_FILE)
-di.columns = [str(c).strip() for c in di.columns]
-if "date" in di.columns:
-    di = di[di["date"].astype(str).str.strip() == DATE_LABEL]
-di = di[["plot", "DI"]].assign(plot=lambda d: d["plot"].astype(int))
+if not HAVE_DI:
+    raise SystemExit(f"Texture of the 48 plots saved in {OUT / '04_texture_24_features_all_plots.csv'}.\n"
+                     "Selection stopped: give DI_FILE or DI_VALUES in Step 0, then run again.")
+if DI_VALUES:
+    di = pd.DataFrame({"plot": list(DI_VALUES), "DI": list(DI_VALUES.values())})
+else:
+    di = pd.read_excel(DI_FILE) if DI_FILE.lower().endswith((".xlsx", ".xls")) else pd.read_csv(DI_FILE)
+    di.columns = [str(c).strip() for c in di.columns]
+    low = {c.lower(): c for c in di.columns}
+    if "date" in low:
+        di = di[di[low["date"]].astype(str).str.strip() == DATE_LABEL]
+    plot_col = low.get("plot") or next(c for c in di.columns if "plot" in c.lower())
+    di_col = low.get("di") or next(c for c in di.columns if c.lower() in ("pdi", "disease index", "di (%)", "di%"))
+    di = di.rename(columns={plot_col: "plot", di_col: "DI"})[["plot", "DI"]]
+di["plot"] = di["plot"].astype(int)
+di["DI"] = pd.to_numeric(di["DI"], errors="coerce")
 data = tex.merge(di, on="plot", how="left")
 data.to_csv(OUT / "05_texture_24_features_DI.csv", index=False)
 if data["DI"].isna().any():
