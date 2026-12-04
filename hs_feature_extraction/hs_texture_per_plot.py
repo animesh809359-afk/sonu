@@ -8,14 +8,16 @@ What it does
   1. Reads the ENVI cube (BIL / BSQ / BIP, any ENVI data type) with numpy.memmap, one plot
      window at a time, so a 10-GB cube never has to fit in memory.
   2. Reads the ENVI ROI XML (polygons in the image's map coordinates; "ROI #k" -> plot k).
-  3. Crop pixels = non-zero, finite pixels with NDVI(R898, R684) > 0.6, eroded by 1 pixel
-     (Step B10; the SAM part is already in your ENVI-masked image, if you applied it).
-  4. PCA of the crop pixels of the plots (all dates given) -> PC1-PC3 loadings (Step C3 (1)).
+  3. Plot pixels = every pixel inside the plot polygon (whole-plot texture). Pixels that are exactly
+     0 in all bands (ENVI masked / no data) are left out. Optional --crop-mask restricts this to
+     NDVI(R898, R684) > 0.6, eroded by 1 pixel (Step B10).
+  4. PCA of the plot pixels (all plots and dates given) -> PC1-PC3 loadings (Step C3 (1)).
   5. Each PC image is quantised to 64 grey levels with ONE fixed range for all plots and dates.
   6. GLCM in a 3 x 3 moving window, distance 1, directions 0/45/90/135 deg (mean of the four),
      symmetric; 8 measures: mean, variance, homogeneity, contrast, dissimilarity, entropy,
      second moment (ASM), correlation (Ma et al. 2026; Step C3 (2)-(3)).
-  7. Each measure is averaged over the crop pixels inside the plot polygon -> 3 x 8 = 24 features.
+     Only pairs of two pixels of the same plot are counted (alleys and neighbouring plots excluded).
+  7. Each measure is averaged over the pixels of the plot -> 3 x 8 = 24 features per plot.
   8. Optional (--di): |r| > 0.9 filter -> mRMR top 6 (TF1-TF6) -> 360 TTFI candidates
      (Steps 1.5.1-1.5.2).  Run this on training plots only (--train-plots).
 
@@ -49,7 +51,7 @@ DIRECTIONS = {"0": (0, 1), "45": (-1, 1), "90": (-1, 0), "135": (-1, -1)}   # di
 NDVI_NIR, NDVI_RED, NDVI_MIN = 898.0, 684.0, 0.6
 ERODE_PIXELS = 1
 PCA_ROW_STEP = 3          # PCA sample: every 3rd row of each plot window
-PCA_MAX_PER_PLOT = 4000   # at most this many crop pixels per plot and date for the PCA
+PCA_MAX_PER_PLOT = 4000   # at most this many pixels per plot and date for the PCA
 QUANT_PCT = (0.1, 99.9)   # grey-level range = these percentiles of the PC scores (fixed for all)
 SEED = 42
 MEASURES = ["mean", "variance", "homogeneity", "contrast", "dissimilarity", "entropy", "ASM", "correlation"]
@@ -185,8 +187,7 @@ def crop_mask(block, cube, use_ndvi=True, erode_px=ERODE_PIXELS):
 # --------------------------------------------------------------------------------- GLCM (masked)
 def glcm_plot(q, crop):
     """Per-pixel GLCM measures in a 3 x 3 window, averaged over the 4 directions.
-    Only pairs of two crop pixels are counted, so soil / masked background does not enter the
-    texture.  Returns dict measure -> (H, W) array (NaN where a pixel has no crop pairs)."""
+    Only pairs of two pixels inside the mask (the plot) are counted.  Returns dict measure -> (H, W) array (NaN where a pixel has no crop pairs)."""
     H, W = q.shape
     qp = np.pad(q.astype(np.int32), 2, mode="edge")
     cp = np.pad(crop, 2, constant_values=False)
@@ -297,8 +298,9 @@ def main():
     ap.add_argument("--out", default="texture_out")
     ap.add_argument("--train-plots", nargs="+", type=int,
                     help="plot numbers used for the PCA loadings (and TTFI); default all plots")
-    ap.add_argument("--no-ndvi-mask", action="store_true", help="use all non-zero pixels as crop")
-    ap.add_argument("--erode", type=int, default=ERODE_PIXELS, help="erosion of the crop mask in pixels (0 = none)")
+    ap.add_argument("--crop-mask", action="store_true",
+                    help="use only crop pixels (NDVI(R898,R684) > 0.6, eroded) instead of the whole plot")
+    ap.add_argument("--erode", type=int, default=ERODE_PIXELS, help="erosion of the crop mask (with --crop-mask)")
     ap.add_argument("--pca-model", help="reuse PCA loadings and grey-level range from an earlier run (.npz)")
     ap.add_argument("--di", help="optional CSV with columns plot, DI [, date] for mRMR + TTFI")
     ap.add_argument("--di-col", default="DI")
@@ -309,7 +311,8 @@ def main():
     dates = args.dates or [Path(h).resolve().parent.name for h in args.hdr]
     cubes = [EnviCube(h) for h in args.hdr]
     rois = [read_roi_xml(r) for r in rois_files]
-    use_ndvi = not args.no_ndvi_mask
+    use_ndvi = args.crop_mask
+    erode_px = args.erode if args.crop_mask else 0
     rng = np.random.default_rng(SEED)
     for d, c, r in zip(dates, cubes, rois):
         print(f"[{d}] {c.samples} x {c.lines} px, {c.bands} bands ({c.wl.min():.0f}-{c.wl.max():.0f} nm), "
@@ -334,14 +337,14 @@ def main():
                 r0, r1, c0, c1 = win
                 block = c.read(r0, r1, c0, c1, row_step=PCA_ROW_STEP)
                 crop, _ = crop_mask(block, c, use_ndvi, 0)      # no erosion on the strided sample
-                sel = crop & inside[::PCA_ROW_STEP]
+                sel = crop & inside[::PCA_ROW_STEP]             # crop = all non-zero pixels unless --crop-mask
                 px = block[sel]
                 if len(px):
                     nir_check.append(np.median(px[:, c.i_nir]))
                     samples.append(px[rng.choice(len(px), min(len(px), PCA_MAX_PER_PLOT), replace=False)])
             print(f"[{d}] PCA sample collected")
         if not samples:
-            sys.exit("no crop pixels inside the ROIs: check the ROI XML, the NDVI mask (--no-ndvi-mask) "
+            sys.exit("no image pixels inside the ROIs: check the ROI XML "
                      "and that the ROI coordinates are in the image's map system")
         X = np.vstack(samples).astype(np.float64)
         mean, comps, expl = fit_pca(X)
@@ -350,7 +353,7 @@ def main():
         np.savez(out / "pca_model.npz", mean=mean, components=comps, explained=expl, lo=lo, hi=hi,
                  wavelengths=cubes[0].wl)
         med = float(np.median(nir_check))
-        print(f"PCA on {len(X)} crop pixels: PC1-PC3 explain {np.round(expl * 100, 2)} % "
+        print(f"PCA on {len(X)} plot pixels: PC1-PC3 explain {np.round(expl * 100, 2)} % "
               f"(sum {expl.sum() * 100:.1f} %)")
         print(f"median crop value at {cubes[0].wl[cubes[0].i_nir]:.0f} nm = {med:.4g} "
               + ("(looks like 0-1 reflectance)" if med < 1.5 else
@@ -367,12 +370,12 @@ def main():
                 continue
             r0, r1, c0, c1 = win
             block = c.read(r0, r1, c0, c1)
-            crop, valid = crop_mask(block, c, use_ndvi, args.erode)
+            crop, valid = crop_mask(block, c, use_ndvi, erode_px)
             target = crop & inside
-            base.update({"n_plot_px": int(inside.sum()), "n_crop_px": int(target.sum()),
-                         "crop_fraction": round(float(target.sum() / max(inside.sum(), 1)), 4)})
+            base.update({"n_plot_px": int(inside.sum()), "n_used_px": int(target.sum()),
+                         "n_zero_px": int((inside & ~valid).sum())})
             if target.sum() == 0:
-                print(f"[{d}] {roi['roi_name']}: no crop pixels, skipped")
+                print(f"[{d}] {roi['roi_name']}: no image pixels, skipped")
                 rows.append(base)
                 continue
             h, w, b = block.shape
@@ -383,11 +386,11 @@ def main():
             for k in range(N_PCS):
                 img = scores[:, k].reshape(h, w)
                 q = np.clip(np.floor((img - lo[k]) / (hi[k] - lo[k]) * LEVELS), 0, LEVELS - 1)
-                maps = glcm_plot(q, crop)
+                maps = glcm_plot(q, target)
                 for m in MEASURES:
                     feats[f"PC{k + 1}_{m}"] = float(np.nanmean(maps[m][target]))
             rows.append({**base, **feats})
-            print(f"[{d}] {roi['roi_name']}: {int(target.sum())} crop px, "
+            print(f"[{d}] {roi['roi_name']}: {int(target.sum())} px, "
                   f"PC1 contrast {feats['PC1_contrast']:.3f}")
     df = pd.DataFrame(rows)
     feat_cols = [f"PC{k + 1}_{m}" for k in range(N_PCS) for m in MEASURES]
@@ -412,9 +415,9 @@ def main():
            "plots_with_features": int(df[feat_cols[0]].notna().sum()) if feat_cols[0] in df else 0,
            "settings": {"pcs": N_PCS, "grey_levels": LEVELS, "window": "3x3", "distance": 1,
                         "directions_deg": list(DIRECTIONS), "symmetric": True,
-                        "pairs_counted": "crop-crop pixel pairs only",
-                        "crop_mask": ("non-zero & NDVI(R898,R684) > 0.6" if use_ndvi else "non-zero pixels")
-                                     + f", eroded {args.erode} px",
+                        "pairs_counted": "pairs of two pixels of the same plot",
+                        "pixels": (f"crop mask NDVI(R898,R684) > 0.6, eroded {erode_px} px" if use_ndvi
+                                   else "whole plot: all non-zero pixels inside the polygon"),
                         "pca_on": f"plots {args.train_plots}" if args.train_plots else "all plots",
                         "grey_level_range_percentiles": QUANT_PCT},
            "pca_explained_variance": [float(v) for v in expl]}
