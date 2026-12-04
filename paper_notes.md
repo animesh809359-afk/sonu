@@ -1,0 +1,1685 @@
+# Reading notes: plant spectral / thermal sensing papers
+
+All numbers below come from the paper texts. Notes written while reading the full text of each paper.
+
+---
+
+## 1. Leinonen & Jones (2004). Combining thermal and visible imagery for estimating canopy temperature and identifying plant stress. *J. Exp. Bot.* 55(401):1423–1431. doi:10.1093/jxb/erh146
+
+**Question.** How can leaf pixels be separated from background in thermal images in an automated, objective way, so that thermal stress indices and temperature distributions are computed only over leaves?
+
+**Material.**
+- Greenhouse: *Vicia faba* (broad bean) in pots. Control (watered daily), 1 day without water, and 2 days without water. 10 plants per treatment.
+- Field: *Vitis vinifera* (cvs Moscatel and Castelão) at Pegões, Portugal (July 2001). Non-irrigated (NI) vs fully irrigated (FI, 100% ETc).
+
+**Sensors.** Infrared Solutions SnapShot 225 thermal imager (8–12 µm, 120×120 px, 14-bit, emissivity 0.95, pixel SD < 0.35 °C). Dycam Agricultural Digital Camera (red/NIR) in the greenhouse; Canon Ixus RGB camera in the field. Stomatal conductance (gs) measured with an AP4 porometer (5 leaves per plant).
+
+**Method.**
+1. Drift correction: subtract an out-of-focus lens-cap reference image, then add back its mean.
+2. Co-registration in ENVI: about 4 manually picked ground control points (leaf tips), first-order polynomial warp, nearest-neighbour resampling of the visible image onto the 120×120 thermal grid.
+3. Supervised classification of the visible image.
+   - Spectral Angle Mapper (SAM) in the greenhouse: needs one training class only and is insensitive to illumination.
+   - Minimum Distance in the field: brightness is needed there to split sunlit from shaded leaves.
+4. Apply the leaf mask to the thermal image and extract temperature statistics.
+5. References: a Vaseline-covered branch as the dry reference (no transpiration) and a water-sprayed plant as the wet reference.
+6. Indices:
+   - CWSI = (Tplant − Twet)/(Tdry − Twet)
+   - IG = (Tdry − Tplant)/(Tplant − Twet). IG is theoretically linear in conductance: IG = g_lw(r_aW + (s/γ)r_HR).
+7. Comparison: the older threshold method of Jones et al. (2002), which keeps every pixel whose temperature lies between Twet and Tdry.
+
+**Key results.**
+- SAM maximum-angle trade-off (Table 1):
+  - Angle 0.05: plant accuracy 36%, background accuracy 98%.
+  - Angle 0.1: 57% / 98%.
+  - Angle 0.2: 76% / 96%.
+  - Angle 0.3: 90% / 95%.
+  - Angle 0.4: 96% / 92%.
+- A looser angle lets in more mixed edge pixels. These raise the estimated plant temperature (17.8 → 18.2 °C) and the wet-reference temperature (15.6 → 16.5 °C). The dry reference stays near 22.8 °C because its temperature is close to the background's.
+- Recommendation: use a strict (small-angle) classification.
+- Index vs gs: IG was linear and CWSI non-linear, as theory predicts. The threshold method gave a narrower index range, a steeper slope and a weaker correlation, because the background was close to Tdry and got counted as plant.
+- Grapevine: temperature variance was higher in shaded than in sunlit leaves, and NI vines were hotter and more variable than FI vines. This is consistent with Fuchs (1990): temperature variance rises as stomata close.
+
+**Contribution.** Early, foundational demonstration of thermal + visible co-registration with pixel classification. It is the conceptual ancestor of the RGB-mask approach in Zhang et al. (2019). It also proposes temperature variance as a stress index, which reappears later as CTSD/CTCV.
+
+**Limitations.** Manual GCP selection. Small 120×120 thermal sensor, hence many mixed pixels. The visible spectrum cannot separate wet/dry reference leaves from the plant, so those regions had to be drawn by hand. Short-term greenhouse stress only. The gs relationship is shown in figures but no statistics are reported.
+
+---
+
+## 2. Zhang, Niu, Zhang, Han, Li, Tang & Peng (2019). Maize canopy temperature extracted from UAV thermal and RGB imagery and its application in water stress monitoring. *Front. Plant Sci.* 10:1270. doi:10.3389/fpls.2019.01270
+
+**Question.** Can co-registered UAV RGB imagery remove soil and mixed pixels from UAV thermal imagery of maize before full canopy cover? And can indicators that need only Tc (no meteorological data) track water stress?
+
+**Site and design.**
+- 1.13 ha field in Ordos, Inner Mongolia. Maize cv. Junkai 918, 0.58 m rows, center-pivot irrigation.
+- Late vegetative stage (V7–VT, DOY 184–206). Five treatments: FI (TRT 1), MDI (TRTs 2 and 4), SDI (TRTs 3 and 5).
+- 3 plots × 3 sites per treatment, giving 45 samples per day.
+- Flights on DOY 185 (not yet stressed) and DOY 193 (stressed), 11:00–13:00.
+- Heavy rain (146 mm) fell after DOY 198.
+
+**Sensors.**
+- Thermal: FLIR Vue Pro R 640 (640×512 px, 7.5–13.5 µm, ±5 °C accuracy, 0.05 °C NETD) on a hexacopter. 60 m altitude, 7.8 cm GSD, 85% overlap.
+- RGB: DJI Phantom 4 Pro at 50 m, 1.25 cm GSD, 90% overlap.
+- Mosaicking in Pix4D, with 5 RTK ground control points.
+- Ground truth: Raytek ST60+ handheld infrared thermometer (emissivity 0.97), AP4 porometer (gs), LAI-2200C (LAI), and gravimetric soil water content (SWC) at 6 depths down to 90 cm.
+
+**Method: RGRI-Otsu.**
+1. Compute the red–green ratio index, RGRI = R/G, on the RGB image.
+2. Apply an Otsu threshold to get a binary fractional vegetation cover (FVC) mask.
+3. Resample the mask from 1.25 to 7.8 cm by nearest neighbour, which creates no mixed pixels.
+4. Multiply the mask with the thermal image.
+
+**Temperature calibration.** Black and white boards plus water were imaged at 10–60 m altitude. Apparent temperature fell by 5.4–6.9 °C over that range. Regression slope was about 1.30, with an intercept that changes with altitude, so a separate calibration model is needed for each flight height.
+
+**Indicators (Tc only).**
+- Tc.
+- DANS = Tc − 28 °C (degrees above non-stress; 28 °C is the ARS non-stress threshold for maize).
+- CTSD = standard deviation of canopy pixel temperatures.
+- CTCV = CTSD/Tc.
+
+**Key results.**
+- Extracted Tc vs ground truth (DOY 193): R² = 0.94, RMSE = 0.7 °C, n = 15. But slope = 0.71 and intercept = 9.53. Extraction under-estimates below 32.9 °C and over-estimates above it.
+- Proposed explanation: unstressed maize has flat leaves, so the view includes more shaded soil and leaves (cooler). Stressed maize has curled leaves, exposing more sunlit soil (hotter). Mixed pixels remain.
+- R² against gs (all p < 0.01): Tc and DANS 0.76; CTSD 0.62; CTCV 0.54.
+- R² against LAI: Tc and DANS 0.77; CTSD 0.61; CTCV 0.46.
+- Against SWC: significant only at 10–30 cm depth. Best at 20 cm: Tc and DANS 0.53, CTSD 0.47, CTCV 0.46.
+- Mean Tc on DOY 193: FI 27.1 °C, MDI 33.2 °C, SDI 38.9 °C. Ground truth: 29.4 / 32.7 / 35.3 °C.
+- Ground-truth gs on DOY 193: 0.60 / 0.24 / 0.17 mol m⁻² s⁻¹.
+
+**Contribution.** A simple, reproducible RGB-mask pipeline for UAV thermal imagery. It shows that indicators needing no weather data (Tc, DANS) work about as well as is needed within a single day.
+
+**Limitations.**
+- Only 2 flight days and n = 15 for the validation regression.
+- DANS is just Tc shifted by a constant, so its R² is identical to Tc's.
+- Indicators were not normalised for weather, so transfer across days or seasons is untested.
+- Residual mixed-pixel bias and unexplained TRT 4 anomaly (hottest plot).
+- Handheld IRT is not a perfect ground truth (32 °C lower limit, ±1 °C).
+- No comparison with CWSI.
+
+---
+
+## 3. Anderegg, Hund, Karisto & Mikaberidze (2019). In-field detection and quantification of Septoria tritici blotch in diverse wheat germplasm using spectral–temporal features. *Front. Plant Sci.* 10:1355. doi:10.3389/fpls.2019.01355
+
+**Question.** Spectra taken at a single date confound disease with genotype (morphology, canopy structure), phenology (heading, senescence) and environment. Can plot-level *temporal changes* in canopy reflectance detect and quantify STB (*Zymoseptoria tritici*) robustly across diverse wheat?
+
+**Hypotheses.**
+- H1: relative change over time within a plot removes structural confounding.
+- H2: STB-insensitive indices can serve as a phenology baseline to correct STB-sensitive indices.
+- H3: the sequence of changes is specific to STB.
+
+**Design.**
+- ETH field phenotyping platform (FIP), Lindau-Eschikon, 2017–18 season.
+- 18 genotypes (subset of the GABI panel), split-plot design: inoculated vs not inoculated (fungicide control), 2 replicates, 72 plots.
+- Inoculation: mix of 4 strains, 10⁶ spores/ml, on 21 May 2018.
+- Independent validation: 330 GABI varieties (~360 essentially disease-free plots).
+- Separate-year validation: 2016 natural infection, 592 plots.
+
+**Measurements.**
+- ASD FieldSpec 4 (350–2500 nm, 25° FOV, ~0.4 m above canopy). 14 dates from heading to maturity, about one every 3 days.
+- STB reference: visual incidence on 30 tillers × conditional severity (PLACL from flatbed leaf scans), measured at t1–t5. The response variable was severity at t3 (19 June).
+- Season was dry: 52% of normal rainfall.
+
+**Benchmark: single-date models.** Full spectrum, 6 nm bins.
+- PLS-DA classification: internal accuracy (acc_int) ≥ 0.96 on all dates, already at 9 days after inoculation (pre-symptomatic).
+- But accuracy on independent genotypes (acc_gen) was much lower except in late stay-green (10–22 June, acc_gen ≥ 0.88).
+- Models transferred poorly to other dates.
+- VIP shifted over time: NIR → SWIR, plus the red edge and ~535 nm.
+- Best severity regression: Cubist on 19 June spectra, R² = 0.67, RMSE = 0.061, using only R748, R766, R892 and R1084. NIR is not disease-specific.
+
+**Spectral–temporal method.**
+1. Compute SVIs; 57 had a usable temporal trend.
+2. Scale each SVI per plot to 0–10 and express time as thermal time after heading.
+3. Fit a constrained Gompertz curve: S = 10·exp(−exp(−b(t − M))).
+4. Extract key time points (M, t85) and change parameters (b, dur).
+5. Classify each SVI as STB-insensitive (smallest treatment difference) or STB-sensitive.
+6. Features = differences in key time points, or ratios of change parameters, between sensitive and insensitive SVIs. 278 features in total.
+7. Select features by recursive feature elimination (RFE).
+
+**Key results.**
+- PLS-DA on spectral–temporal features: acc_int = 1.00, acc_gen = 0.86 (304/353 correct).
+- Severity: PLS R² = 0.71, RMSE = 0.068 when trained on inoculated plots only. Cubist with control plots included was chosen as best overall, because it was less biased and showed no spatial artefacts on the panel.
+- The single best feature was ΔM(MCARI2 − SIPI): green-LAI loss relative to senescence-driven pigment change. Adding more features gave little gain.
+- That same feature correlated with PLACL in the 2016 contrasting environment: r = 0.53, p < 0.001, n = 592.
+- STB-insensitive indices: FII (flowering intensity index, R475 vs R365), SIPI, PRInorm, R780/R740.
+- STB-sensitive indices: water indices (WI, NDWI, DSWI), MCARI2, PSRI, NDVI, HI.
+
+**Contribution.** A general idea: relying on *relative temporal dynamics* and normalising by a disease-insensitive phenology index lets one feature with a physiological meaning generalise across genotypes and years.
+
+**Limitations.**
+- Small calibration set (72 plots).
+- Independent validation only tested specificity (healthy plots).
+- Single dry season with one disease; H3 (disease specificity) not confirmed against other stresses.
+- Non-imaging, hand-held sensor; scaling to UAVs is untested.
+- Possible fungicide effects on the controls.
+
+---
+
+## 4. Nițu, Florea, Ivanovici & Racoviteanu (2025). NDVI and beyond: vegetation indices as features for crop recognition and segmentation in hyperspectral data. *Sensors* 25:3817. doi:10.3390/s25123817
+
+**Question.** Are common vegetation indices redundant with NDVI? How discriminative are they as features for classifying crops?
+
+**Indices (10).** NDVI, SAVI (L = 0.5), GNDVI, DVI, EVI, LAI (= 3.618·EVI − 0.118; the authors note this is not a VI and is a linear function of EVI), VARI, ARVI (γ = 1.7), GEMI, GARI.
+
+**Unsupervised part.**
+- PRISMA satellite hyperspectral, 30 m, 4 dates in 2024 over Brașov, Romania.
+- Land cover drawn by hand: agriculture 1.25 M px, forest 1.0 M px, alpine pasture 130 k px, urban 124 k px.
+- Each VI compared with NDVI using L2 distance, Pearson, Spearman and SSIM, plus a D'Agostino–Pearson normality test and a Wilcoxon signed-rank test.
+- Findings:
+  - SAVI is most correlated with NDVI, then GNDVI. Pearson NDVI–GNDVI > 0.95 in agriculture.
+  - LAI is the most distant from NDVI.
+  - Indices are most similar in urban areas and least similar in forest (this reverses their earlier conference result).
+  - Wilcoxon p ≤ 10⁻²¹⁸ everywhere, i.e. "different". This is trivial with about a million pixels.
+  - Authors' heuristic thresholds: correlation > 0.9 means redundant; 0.6–0.9 partly similar; < 0.6 discriminative.
+
+**Supervised part.**
+- UAV-HSI dataset: Pika L sensor, 385–1034 nm, 200 bands, 96×96 tiles (346 train / 87 test), 30 crop classes, imbalanced.
+- Pixel-wise classification with RF, SVM, MLP and GBM, tuned by grid search.
+- Accuracy with 10 VIs: 58.7–59.4% for all four classifiers.
+- For comparison: RAW 187 bands 61–70% (RF 69.98%), PCA-10 39.9–69.4%, mRMR-10 43–62%.
+- Importance:
+  - Impurity-based (RF, GBM): NDVI dominates.
+  - Permutation: RF ranks NDVI > GNDVI > GARI > VARI; GBM ranks LAI > EVI > SAVI > NDVI; MLP ranks NDVI > GNDVI > VARI; SVM ranks LAI > NDVI > ARVI.
+
+**Contribution.** A broad, two-scale (satellite and UAV) comparison combining redundancy and discriminative analyses.
+
+**Limitations (several are worth critiquing).**
+- Only 4 bands (B, G, R, NIR) feed all 10 VIs, so the VIs are deterministic functions of the same 4 numbers. EVI and LAI are perfectly correlated.
+- No spatial or temporal features.
+- 0.6–0.9 correlation thresholds are ad hoc.
+- Significance tests on millions of pixels are uninformative.
+- Some labels inconsistent: "average accuracy" is said to be 55–58% in the text but 58.7–59.4% in Table 1. "NDBI" appears where NDVI is meant. Some claims in the conclusions contradict the tables (e.g. which VIs are most distinct).
+- "Cross-sensor consistency" is asserted rather than tested.
+- No SWIR or thermal indices, and authors acknowledge physics was set aside.
+
+---
+
+## 5. Falcioni, Demattê & Nanni (2026). VIS–NIR–SWIR proximal spectroradiometry coupled with machine learning and deep learning for ornamental plant identification and classification. *ACS Omega* 11:57197–57212. doi:10.1021/acsomega.6c05120
+
+**Question.** Can contact reflectance spectra (400–2400 nm) classify ornamental phenotypes? Which wavelengths matter, and how much accuracy is lost with a compact band set?
+
+**Data.**
+- 900 spectra, one per plant (100 per class), balanced across 9 classes:
+  - *Epipremnum aureum* (pothos): Green, Lime, Variegated, Green-Albino.
+  - *Euphorbia pulcherrima* (poinsettia bracts): Albino, Green–Red, Red.
+  - *Pelargonium zonale* (geranium) leaves.
+  - *Hibiscus rosa-sinensis* leaves.
+- ASD FieldSpec 3 with plant probe (contact), 1 nm, 2001 variables.
+- Savitzky–Golay smoothing (window 11, order 2). SNV available but not used.
+- Fixed stratified split 35/35/30 (315 train / 315 validation / 270 test).
+
+**Analyses.** Class-mean spectra; PCA (PC1–3 = 97.11% of variance, loadings at 1377–1380, 1597–1602, 1922–1931 and 543–552 nm); one-vs-rest correlation; hierarchical clustering; ReliefF (k = 20) selecting 16 bands at 547–562 nm. ANOVA's strongest band was 1448 nm (η² = 0.633). Many classical classifiers and 10 1D deep-learning architectures (25 epochs maximum, shared training budget).
+
+**Key results.**
+- Full spectrum: best was a wide neural network, macro-F1 82.56%.
+- Edge-trimmed (411–2389 nm): linear SVM, 81.99%. McNemar P = 0.5, so equivalent to the full spectrum.
+- 16-band green window: best was LDA, 60.77%. Median penalty 26.8 points; lower in 23 of 24 models; P < 0.001.
+- Deep learning: MLP_Deep 80.99% F1 (554 k parameters) > MLP_1D > MLP_Wide >> Transformer1D 62.8% > ResNet / BiLSTM / Inception / CNN, down to TCN 42.7%.
+- Confusions concentrated among green-centred classes (Green, Variegated, Green-Albino, Geranium) and Green–Red. Hibiscus, Lime and Red were near-perfect.
+
+**Takeaways.** Representation matters more than architecture. Selecting adjacent correlated bands with ReliefF collapses onto one narrow window. A reduced sensor should spread its bands across green, red edge, NIR and SWIR.
+
+**Limitations.**
+- Single campaign, single instrument, contact probe.
+- Labels mix species, organ and colour, so the classifier may be exploiting any of these.
+- Same-dataset hold-out, no external transfer.
+- Deep models were barely trained (25 epochs) under one shared budget, which disadvantages sequence models.
+- No pigment, water or anatomy measured to back up the mechanistic interpretation.
+- ~82% is moderate for a contact lab task.
+- Feature selection was done once, outside model tuning.
+
+---
+
+## 6. Eljanyani, Ouzemou, El Battay, Misbah & Chehbouni (2026). Comparative assessment of spectral preprocessing and predictive models for olive leaf nitrogen estimation from laboratory hyperspectral reflectance. *Agronomy* 16:2344. doi:10.3390/agronomy16222344
+
+(Uploaded twice: `17.pdf` and `agronomy-16-02344.pdf` are byte-identical.)
+
+**Question.** For intact olive leaves (sclerophyllous, waxy cuticle, trichomes), which preprocessing and which model family best predict leaf nitrogen content (LNC)?
+
+**Data.**
+- cv. 'Haouzia', 13 ha orchard, Haouz Plain, Morocco.
+- 120 composite samples (4 trees, ~200 leaves each). July 2024: 40 samples; July 2025: 80 samples.
+- Stratified design: 5 blocks × 4 canopy-vigour strata.
+- Reference: Kjeldahl LNC. Range 0.46–1.76% DW, mean 1.33 ± 0.28. 74% of samples were below the 1.50% sufficiency threshold.
+- ASD FieldSpec 4 Hi-Res with plant probe, 5 spectra per composite averaged.
+- Removed bands: <400 nm, 990–1010, 1350–1420, 1800–1950 and >2300 nm, leaving 1658 bands.
+
+**Preprocessing pipelines.**
+- Raw.
+- P1: SNV + Savitzky–Golay smoothing.
+- P2: SG first derivative.
+- P3: SNV + first derivative.
+- P4: MSC + SG smoothing.
+- P5: SNV + detrend + first derivative.
+
+**Models.**
+- 9 fixed literature VIs and 3 optimised VIs (best single band, best NDI pair, best DCNI-form triplet), all with selection done inside each fold.
+- PLSR on the full spectrum.
+- SVR (RBF kernel) on top-K VIP bands.
+- 1D-CNN on bands with VIP ≥ 1.5.
+- Nested CV (10 outer × 5 inner, stratified), bootstrap CIs, 10× repeated CV with a corrected resampled t-test and Holm adjustment, and leave-one-block-out CV.
+
+**Key results.**
+- PLSR R²_CV by pipeline: Raw 0.726, P1 0.745, P4 0.745, P2 0.758, P3 0.780, P5 0.792 (RMSEP 0.127% DW, RPD 2.20).
+- No pairwise pipeline difference survives Holm adjustment. The largest gap (Raw vs P5) is 0.019% DW in RMSEP.
+- Leave-one-block-out: 0.729–0.776.
+- 1D-CNN (P5): 0.754. SVR (P5): 0.698.
+- Best fixed VI: MCARI1510, R² 0.605. Best optimised VI: NDI(1646, 1725) under P5, R² 0.734 (RPD 1.95). Opt_1W at 725 nm: 0.682.
+- Matched-input control: PLSR restricted to the same VIP bands gave 0.708 (SVR subset) and 0.712 (CNN subset). So most of the gap comes from restricting inputs, not from the architecture.
+- VIP ≥ 1: dominated by visible and red edge (495–758 nm). A SWIR cluster at 1134–1146 nm appears only under P3 and P5.
+- SWIR-only R² rises from 0.51 (Raw) to 0.77 (P5). Synergy of combining VIS–NIR and SWIR is about 0, i.e. no gain.
+
+**Takeaways.** Scatter correction followed by a derivative helps somewhat. Full-spectrum PLSR is a strong baseline at n = 120. Compare models on matched inputs before concluding that one architecture is better.
+
+**Limitations (stated very carefully by the authors).**
+- One orchard, one cultivar, one phenological stage.
+- Campaigns pooled, so cross-campaign transfer is untested.
+- Lab contact probe only.
+- RMSEP (0.127) is larger than the 0.10-point gap between deficiency and sufficiency thresholds, so the model is not yet usable for diagnosis at the threshold.
+- Kjeldahl run once per sample.
+- CNN fed non-contiguous VIP bands, which defeats the purpose of convolution.
+- Bootstrap CIs ignore partition variance.
+
+---
+
+## 7. Roberts, Bahn, Ciuti, Boyce, Elith, Guillera-Arroita, Hauenstein, Lahoz-Monfort, Schröder, Thuiller, Warton, Wintle, Hartig & Dormann (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography* 40:913–929. doi:10.1111/ecog.02881
+(file `1.pdf`; review + simulations + case studies; methodological, not crop-specific, but directly relevant to how every other paper here validates)
+
+**Core argument.** When data have dependence structure (space, time, groups/individuals, phylogeny), random k-fold CV gives **over-optimistic error** for two reasons: (1) residual non-independence; (2) less obvious **structural overfitting**: correlated non-causal covariates absorb the structure (e.g., climate stands in for space), which can even hide residual autocorrelation. Parametric fixes (CAR/INLA/GWR, ARIMA, GLMM, PGLS) help estimation but still yield optimistic error, and ML methods (RF, NN) can't include them anyway. **Block CV** (split along the structure) fixes this — but blocks aligned with environmental gradients can force **extrapolation** in predictor space and make errors pessimistic. So the choice depends on the goal (Table 1): interpolation vs extrapolation × with/without new structure.
+
+**Evidence.**
+- Box 1 (spatial sim, 50×50 grid, 4 autocorrelated predictors, RF, 100 landscapes): resubstitution and random CV ≪ true RMSE; spatial blocks (10×10, 20×20, 25×50) and buffered LOO (r = 5/8/10) close to true, especially when non-analogue test points removed. **Blocks must be substantially larger than residual autocorrelation range** (~10 cells); buffered LOO needs buffer ≈ autocorrelation range.
+- Box 2 (43 elk, GLMM RSF, random-intercept per individual): resubstitution and random-fix CV suggest outstanding performance (ρ near 1); blocking by individual drops performance and raises fold variance; spatially separated individuals → no further drop. **Random effects don't fix CV optimism.**
+- Box 3 (phylogenetic sim, 50 spp, true quadratic): random CV/LM pick over-complex models (correct only 12–18%); GLS best for selection (60%); blocked/phylo-buffered LOO good for both selection and realistic error.
+- Box 4 (Douglas-fir SDM, RF, AUC): spatial and environmental blocking both induce extrapolation; bigger blocks → lower AUC, and AUC keeps falling well beyond the ~220 km residual-autocorrelation range — attributed to changing underlying structure that the full-data model had overfit (so variograms on full-model residuals underestimate needed block size).
+
+**Practical workflow.** (1) Assess dependence in the **raw** data (variograms, intercept-only mixed models); (2) define the prediction target (new places/times/groups/species and/or new predictor space); (3) block accordingly — blocks ≥ autocorrelation range, as small as otherwise possible; assign blocks to folds systematically or by "optimised random" to balance predictor space; consider anisotropy; (4) run CV; (5) final model = refit on all data (CV error is then conservative) or ensemble of fold models. Also: forecast horizons from varying block size; irregular blocks for clustered/unbalanced data.
+
+**Why it matters for this reading list.** Many papers here (UAV/hyperspectral classification on pixels from the same fields, plots of the same genotype, two-campaign pooled CV in the olive paper, pixel-wise splits in UAV-HSI) are vulnerable to exactly this optimism. The olive paper's leave-one-block-out check and the STB paper's independent GABI-panel and other-year validation are partial applications of this logic.
+
+---
+
+## 8. Huang, Guan, Luo, Zhang, Zhao, Liang, Huang & Zhang (2014). New optimized spectral indices for identifying and monitoring winter wheat diseases. *IEEE JSTARS* 7(6):2516–2524. doi:10.1109/JSTARS.2013.2294961
+(file `2.pdf`)
+
+**Question.** Common VIs respond to generic stress (pigment, structure, water), so they can't tell *which* disease. Can disease-specific indices be built to separate healthy, powdery mildew, yellow rust and aphid-infested wheat?
+
+**Data.** Beijing Xiaotangshan precision-agriculture base; susceptible cultivars inoculated in early April (yellow rust, powdery mildew; aphids also on cv. Jingdong 8). Leaf reflectance by ASD FieldSpec + Li-Cor 1800-12 **integrating sphere**, 5 spots/leaf, analysed 400–1000 nm (RELIEF-F search further limited to 400–800 nm because 750–1000 nm bands are highly inter-correlated). Leaf DI from photographed lesion ratio (10 classes). Canopy validation: ASD FieldSpec Pro at 1.3 m, clear sky 10:00–14:00; yellow-rust canopy DI from 20 plants/plot (9-level scale), 55 samples.
+
+**Index form (NSI).** NSI = weighted single most-relevant band + normalized difference of two bands, where one band comes from the top-10% and one from the bottom-10% RELIEF-F-weighted wavelengths, ≥50 nm apart; weights searched (e.g., 0.5).
+- HI (healthy) = f(R403, ND(402, 739))
+- PMI (powdery mildew) = f(R738, ND(515, 698))
+- YRI (yellow rust) = f(R736, ND(419, 730))
+- AI (aphids) = f(R403, ND(400, 735))
+Bands cluster at ~400 nm (blue), ~515–550 nm (carotenoid/green), and ~700–740 nm (red edge).
+
+**Results.**
+- Leaf-scale threshold classification accuracy: HI 86.5% (κ 0.73), PMI 85.2% (κ 0.57), YRI 91.6% (κ 0.83), AI 93.5% (κ 0.75). Beat MSR, NDVI, NRI, PRI, PhRI, SIPI, NPCI, ARI, RVSI, MCARI (e.g., best generic for healthy vs diseased: PRI 84.9%, NDVI 83.6%; rust/mildew with generic VIs ≈ 50%).
+- PMI significantly positively correlated with leaf DI.
+- Canopy (different sensor): PMI 82.4%, YRI 84.7%, AI 87.6% — **but thresholds had to be re-fitted per dataset**, and no healthy canopy samples existed for that date so HI wasn't tested.
+- YRI → canopy yellow-rust DI: calibration/validation split; validation R² = 0.86.
+
+**Contribution.** Early, widely cited template for **disease-specific spectral indices** using RELIEF-F feature ranking + band-combination search. Ancestor of later "spectral disease index" work (and of the ReliefF band-selection used in the 2026 ornamental paper).
+
+**Limitations.** Small leaf sample (DI spectra on 43 leaves); single site/season; only middle-stage infections; per-dataset threshold re-optimisation (so "transferability" is partial); one-vs-rest thresholds rather than a true multi-class classifier; classification accuracy reported on the same data used to pick bands/thresholds (no independent test for the leaf indices); indices can't handle mixed infections; aphids are a pest not a disease; formula weights partly lost in PDF extraction — check the original equations (2)–(5) before reuse.
+
+---
+
+## 9. Apan, Held, Phinn & Markley (2004). Detecting sugarcane 'orange rust' disease using EO-1 Hyperion hyperspectral imagery. *Int. J. Remote Sens.* 25(2):489–498. doi:10.1080/01431160310001618031
+(file `3.pdf`; short Letter)
+
+**Question.** Can **satellite** hyperspectral imagery (EO-1 Hyperion, 30 m) discriminate sugarcane affected by orange rust (*Puccinia kuehnii*)? Which indices work, and can new ones be formulated?
+
+**Data.** One Hyperion scene, 2 April 2002, Mackay, Queensland. Pre-processing: recalibration, band selection, de-streaking, bad-pixel repair → ACORN 4.10 atmospheric correction → MNF smoothing → EFFORT polishing. Diseased fields rated 4 on a 1–5 canopy scale by Mackay Sugar field officers. Polygons → 142 rust pixels + 159 healthy pixels, same variety (Q124) and age. Discriminant function analysis (SPSS); 30% hold-out of pixels for accuracy.
+
+**Indices.** 40 SVIs targeting pigments, leaf structure and water — including 5 new **Disease–Water Stress Indices**: DSWI-1 = R800/R1660; DSWI-2 = R1660/R550; DSWI-3 = R1660/R680; DSWI-4 = R550/R680; DSWI-5 = (R800 + R550)/(R1660 + R680).
+
+**Results.**
+- Raw spectra: largest separability in NIR (750–880 nm, 1070 nm), then SWIR (1660, 2200 nm), green (550) and red (680). Rust → lower green and NIR, higher red and SWIR.
+- Ranking by structure coefficient with the discriminant function: DSWI-1 (|0.839|), DSWI-2 (0.835), DSWI-5 (|0.811|), MSI (0.803), NDWI-Hyp, NDWI. Single-index hold-out accuracies ~93–95% for the top ones (e.g., DSWI-1 94.9%, NDWI-Hyp 94.9%).
+- VNIR-only indices (SIPI, R800/R680, OSAVI, TCARI…) moderate; **red-edge inflection indices (REIP) were poor** (~48–59%).
+- Final discriminant function (DSWI-2 + SR695/420 + NDWI-Hyp): **96.9%** hold-out accuracy.
+- Interpretation: rust pustules rupture the leaf epidermis → water loss → SWIR (1660 nm) moisture signal is key.
+
+**Contribution.** First (per the authors) hyperspectral mapping of sugarcane disease; origin of the **DSWI family**, which later appears as a disease-sensitive index in the STB temporal study (Anderegg et al. 2019).
+
+**Limitations.** Single image/date; only severe infection (rating 4); pixel-level hold-out from the same polygons → spatially autocorrelated train/test (optimistic, cf. Roberts et al. 2017); healthy vs severely diseased only; authors acknowledge DSWIs would also flag plain water stress (non-specific); 30 m pixels mix canopy and other surfaces; Hyperion SNR limitations.
+
+---
+
+## 10. Ren, Guo, Qian, … & Huang W. (2026). [Wheat stripe rust monitoring by integrating RTM-inverted plant functional traits, vegetation indices and texture features from UAV hyperspectral + thermal imagery]. *Artificial Intelligence in Agriculture* 16:206–223. doi:10.1016/j.aiia.2025.10.006
+(file `4.pdf`; exact title not in extracted text — check PDF title page)
+
+**Question.** Are RTM-retrieved **plant functional traits (PTs)** better disease indicators than VIs and GLCM texture features (TFs), and does fusing all three improve stripe rust (*Puccinia striiformis*) severity estimation?
+
+**Data.** Lueyang County, Shaanxi (Qinling southern slopes; overwintering inoculum zone). ~1250 m² field of susceptible cv. 'Mianyang 19', no fungicide, natural infection. **90 ESUs** (60×60 cm). DI from 10 destructively sampled plants/ESU, top 5 leaves, 8-level scale (GB/T 15795-2011); ESUs grouped mild (n=20), moderate (45), severe (25). Ground PTs: SunScan LAI, SPAD → LCC, Dualex Chl/Flav/NBI. **Single date**: thermal + ground on 26 Apr 2024, hyperspectral on 28 Apr (2-day gap justified by hot weather stalling the disease).
+- Hyperspectral: Corning microHSI 410 SHARK push-broom, 400–1000 nm, 150 bands, 5 nm FWHM, 40 m → 3.01 cm GSD, on DJI M350 RTK.
+- Thermal: Workswell WIRIS Pro Sc, 640×512, 7.5–13.5 µm, 30 mK, ε=0.95, 35 m → 4.45 cm; factory calibration only (DN·0.025 − 100).
+
+**Features.**
+- **VIs**: 48 from literature → keep |r| ≥ 0.40 with DI → iterative VIF < 10 → 6 retained: Macc01, TCARI, CRI550, PRIm1, WI, HI_2014 (note NDVI, |r| = 0.728, was dropped for collinearity).
+- **TFs**: GLCM (8 stats, 4 directions) on PC1–PC3 (94.5% variance), windows 3×3 to 17×17; correlations rose with window size, **17×17 optimal**; after VIF, 9 TFs (Mea1, Sem1, Mea2, Var2, Con2, Sem2, Mea3, Var3, Con3).
+- **PTs** via **hybrid inversion** (PROSPECT-PRO + 4SAIL → simulated LUT → GPR on 5 PCs, ARTMO): CCC, LAI, LCC fitted with **active learning** (Euclidean-diversity sampling) against field measurements (best R²: LCC 0.350, LAI 0.577, CCC 0.596 — CCC > LCC); non-measured Car, Anth, CBC (carbon-based constituents) from a 10,000-spectrum LUT; plus thermal **Tc**. (Water/protein not retrievable — sensor stops at 1000 nm.)
+
+**Results.**
+- Ground truth: LCC (R² 0.494), NBI (0.364), LAI (0.249) fall with DI; Tc rises (R² 0.487). Tc vs LAI R² 0.669.
+- Inverted PTs trend monotonically mild → severe: CCC 0.752 → 0.533 → 0.402; Car 5.69 → 5.27 → 4.76; LAI 2.89 → 2.34 → 1.87; Tc 27.0 → 28.3 → 29.6 °C; CBC rises.
+- 28 models (RF, AdaBoost, GBRT, LASSO × 7 feature sets), 6-fold CV (15 samples/fold, equal-width DI binning).
+  - Single sources: PTs best for every algorithm (LASSO: PTs R² 0.593; VIs 0.541; TFs 0.529).
+  - **Best: LASSO with PTs+TFs+VIs: R² = 0.628, RMSE = 8.03%, MAE = 6.57%.** Gains over single/paired sources are small (2–19% relative).
+  - LASSO > AdaBoost ≈ GBRT > RF (tree ensembles worse at n = 90).
+- SHAP by stage; bias: severe cases underestimated, mild/moderate overestimated (regression to the mean).
+
+**Contribution.** Brings forest-disease ideas (Zarco-Tejada/Hornero: PT retrieval + thermal) to crop disease; shows physiological traits beat empirical VIs/textures and combine additively. Useful template for "physiological–spectral–morphological" fusion.
+
+**Limitations.** Single field, single date, single susceptible cultivar, natural infection (DI confounded with spatial position — no spatial-block CV, cf. Roberts et al.); n = 90 with 21+ candidate features and two-step feature screening done on the full dataset before CV (selection leakage → optimistic); modest absolute R² (0.63); 2-day gap between thermal and hyperspectral; PT inversions for LCC weak (R² 0.35) and Car/Anth/CBC unvalidated; thermal uncalibrated beyond factory equation and no weather normalisation; Tc partly a proxy for LAI/soil exposure (as in Zhang et al. 2019).
+
+## 11. Lin, F., Li, B., Zhou, R., Chen, H., Zhang, J. (2024). Early Detection of Rice Sheath Blight Using Hyperspectral Remote Sensing. *Remote Sensing* 16:2047. (file `5.pdf`)
+
+**Question.** Can ground-based canopy hyperspectral reflectance detect rice sheath blight (ShB, *Rhizoctonia solani*) at very early severity (levels 1–3) and tell it apart from healthy canopies? Which wavelengths and indices carry the signal?
+
+**Data.**
+- Site: Zhenjiang, Jiangsu, China.
+- 2022 (jointing stage, cv. Wuyunjing24): 21 plots (5 inoculated, 3 fungicide-protected, 13 natural); 70 samples.
+- 2023 (tillering stage): three cultivars, Wuyunjing24, Huruan1212 and the hybrid Yongyou1245; 38 plots plus 3 naturally diseased fields; 84 samples.
+- 154 samples in total, labelled healthy (level 0) or early ShB (levels 1–3) per NY/T 2720-2015.
+- Extra check set: 10 leaf-blast and 15 mixed leaf-blast + ShB samples.
+- Instrument: ASD FieldSpec 3 held 1 m above the canopy, 5–7 days after inoculation, 10:00–14:00.
+- Ground truth: LAI-2200 for LAI; SPAD converted to Cab with Cab = 6.343·e^(0.04379·SPAD) − 6.106.
+
+**Method.**
+- Preprocessing:
+  - Water-absorption regions removed; kept 400–1319, 1501–1769 and 2021–2337 nm.
+  - Each spectrum divided by its mean reflectance.
+  - 2023 spectra rescaled to 2022 with a ratio curve from healthy spectra, to remove the between-year offset.
+- Stage 1, wavelength selection with three methods:
+  - CARS with PLS-DA: 21 bands, best 10-fold CV accuracy 0.85; mostly blue–green, ~995 nm, ~1290 nm and ~2050/2300 nm.
+  - SPA: 22 bands, mostly SWIR around 2020–2336 nm.
+  - PCA loadings: 10 bands (671, 707, 741, 745, 1224, 1501, 1640, 1700, 2074, 2328 nm).
+- Stage 2, refinement:
+  - The 51 bands were pooled with 22 disease-related VIs.
+  - RF-RFE kept 13 features; these were ranked by Jeffries–Matusita (JM) distance.
+  - Correlation analysis then removed any feature with r > 0.9 to a higher-JM feature.
+  - Result: **7 features: PSRI, NWI-2, PPR, ARI, R400, R1073, R1149.**
+  - The conclusion text says "1049 nm", but the results section says 1149; this looks like a typo in the conclusion.
+- Classifiers:
+  - SVM: RBF kernel, C = 20, γ = 0.07.
+  - RF: 30 trees, max depth 4.
+  - LDA: run on the 7 features and on the first 4 PCs.
+- Evaluation: precision, recall, F1 and specificity from 10-fold CV.
+
+**Results.**
+- ANOVA: ShB significantly lowered Cab (p = 0.037) and LAI (p = 0.001) even at early stages.
+- Correlations with growth traits:
+  - All 7 features correlated with LAI (p < 0.001); |r| > 0.5 for NWI-2, R1073, R1149 and ARI.
+  - Only NWI-2 correlated significantly with Cab (|r| ≈ 0.5).
+- Classifier comparison:
+
+  | Model | Recall | F1 | Specificity | Overall accuracy |
+  |---|---|---|---|---|
+  | SVM | 0.85 | 0.88 | 0.78 | 87% |
+  | RF | 0.80 | 0.84 | 0.74 | – |
+  | LDA on PCs | 0.76 | 0.76 | 0.68 | – |
+
+  - LDA on PCs did better than LDA on the 7 features.
+- Specificity (correctly calling healthy samples healthy) was the weakest metric for every model.
+- SVM by cultivar:
+
+  | Cultivar | Recall | Specificity |
+  |---|---|---|
+  | Huruan1212 | 0.96 | 0.90 |
+  | Wuyunjing24 | 0.83 | 0.82 |
+  | Yongyou1245 (hybrid; taller, fewer tillers) | – | 0.50 |
+
+- The model separated ShB from leaf blast. In the mixed-infection samples the spectral differences shrank, remaining visible mainly in 900–1300 nm when blast was mild.
+
+**Contribution.**
+- A transparent two-stage feature pipeline: supervised plus unsupervised band selection, then importance (RFE), then separability (JM), then redundancy (correlation).
+- Physiological interpretation:
+  - Early ShB acts through **canopy structure/LAI**: NIR plateau bands and NWI-2. This fits the disease starting on lower sheaths, below the visible top canopy.
+  - It also acts through **carotenoid/anthocyanin pigments** (ARI, PSRI), more than through total chlorophyll.
+
+**Limitations / critique.**
+- Small sample (154). With 51 + 22 candidate features, CARS, SPA, RFE, JM and correlation filtering were all run on the full dataset, and the same 10-fold CV was then used to report accuracy. This is **selection leakage**: the 87% is optimistic.
+- Not a nested CV. Folds are random rather than blocked by plot, field or year (cf. Roberts et al. 2017). No independent test year or site.
+- The year-to-year "healthy ratio" adjustment needs labels to compute, so it would not be available in a real deployment.
+- Cultivar dependence is strong (specificity 0.50 on the hybrid), so a single model does not generalize across genotypes.
+- Severity levels 1–3 are pooled. There is no severity regression and no time-to-detection analysis; "early" means 5–7 days after inoculation rather than presymptomatic.
+- Point spectrometer at 1 m: no imaging and no UAV scale-up demonstrated.
+- The leaf-blast check used only 10 + 15 samples.
+
+## 12. Zhang, J., Wang, C., Yang, C., Xie, T., Jiang, Z., Hu, T., Luo, Z., Zhou, G., Xie, J. (2020). Assessing the Effect of Real Spatial Resolution of In Situ UAV Multispectral Images on Seedling Rapeseed Growth Monitoring. *Remote Sensing* 12:1207. doi:10.3390/rs12081207 (file `7.pdf`)
+
+**Question.** What ground sampling distance (GSD) is good enough for UAV multispectral monitoring of crop growth? Most earlier GSD studies degraded one image by resampling instead of actually flying higher; does that difference matter?
+
+**Data.**
+- Site: Huazhong Agricultural University, Wuhan.
+- Three seedling-rapeseed experiments: straw incorporation × N timing; 2 cultivars × 3 sowing dates; 2 cultivars × 3 densities.
+- 90 plots, 180 sampling points.
+- Five flights on one day (13 Dec 2018, 8–10-leaf stage): DJI M600 + MicaSense RedEdge 3 at 22, 29, 44, 88 and 176 m, giving GSD 1.35, 1.69, 2.61, 5.73 and 11.61 cm.
+- Ground references:
+  - GreenSeeker NDVI (GS-NDVI; active sensor).
+  - AccuPAR LP-80 LAI (0.41–6.15; CV 38%).
+  - Ruler plant height (PH).
+  - ASD HandHeld 2 spectra, convolved to the camera bands.
+- 7 RTK GCPs; 3-panel empirical-line calibration.
+
+**Method.**
+- Nine VIs: NDVI, GNDVI, DVI, OSAVI, NDRE, ExG, ExR, ExG−ExR, NDI. Extracted as the mean in a 50 cm buffer.
+- Simple linear and exponential regressions against GS-NDVI and LAI, reporting R² and RMSE.
+- PH_DSM = DSM minus a constant bare-soil level (Otsu soil mask at 1.35 cm).
+- VI×PH_DSM products used for LAI.
+- Compared VI_true (flown at a height) with VI_res (1.35 cm image resampled by nearest neighbour).
+- Semivariograms (Co/Sill ratio) to diagnose mixed pixels.
+- Logged acquisition and processing time per flight.
+
+**Results.**
+- RGB-only indices were poor (R² < 0.4). NIR and red-edge indices were good.
+- NDRE was best for LAI (R² 0.717 at 1.69 cm) and NDVI was best for GS-NDVI (0.826).
+- VI performance was almost flat from 1.35 to 5.73 cm and dropped at 11.61 cm (NDRE–LAI R² 0.670; NDVI–GS-NDVI 0.664).
+- Plant height from the DSM:
+
+  | GSD (cm) | PH_DSM vs measured PH, R² |
+  |---|---|
+  | 1.35 | 0.87 |
+  | 2.61 | 0.86 |
+  | 5.73 | 0.80 |
+  | 11.61 | 0.35 |
+
+- NDRE×PH_DSM for LAI:
+  - R² ≥ 0.75 at ≤ 2.61 cm (best 0.757).
+  - 0.717 at 5.73 cm.
+  - 0.412 at 11.61 cm, worse than NDRE alone.
+- Flown versus resampled:
+  - NDRE_res ≈ NDRE_true at 2.61–5.73 cm (R² > 0.956, nRMSE < 4.1%).
+  - They diverge at 11.61 cm (R² 0.789, nRMSE 9%).
+  - Semivariogram Co/Sill < 25% at ≤ 5.73 cm but > 75% at 11.61 cm, indicating mixed pixels and a compressed NDRE distribution.
+- Efficiency: 1.35 cm took 7.5 min to fly and 100 min to process; 2.61 cm took 2 min and 35 min, about 3× faster overall.
+- Recommendation: about 2.6 cm GSD with NDRE×PH. At coarse GSD, use NDRE alone.
+
+**Contribution.**
+- Uses truly flown resolutions instead of synthetic degradation, and shows that **resampling can be over-optimistic at coarse GSD**.
+- Quantifies the accuracy–efficiency trade-off.
+- Shows that structural (height) information depends on GSD more than spectral VIs do.
+
+**Limitations.**
+- One date, one site, one growth stage. Seedling canopy is sparse, so soil fraction drives the results.
+- Simple univariate regressions with goodness of fit only; no independent validation set.
+- GS-NDVI as a target partly mirrors the UAV NDVI itself (same bands), so it is not a true biophysical variable.
+- Auto-exposure darkened the visible bands near bright field edges, which may have unfairly penalised the RGB indices.
+- Different flight heights were flown at different times between 10:00 and 14:00, so illumination is confounded with GSD.
+- Relevance to disease work: the GSD findings bear on detecting lesions or foci, but disease is not tested here.
+
+## 13. Yue, J., Yang, G., Tian, Q., Feng, H., Xu, K., Zhou, C. (2019). Estimate of winter-wheat above-ground biomass based on UAV ultrahigh-ground-resolution image textures and vegetation indices. *ISPRS J. Photogramm. Remote Sens.* 150:226–244. doi:10.1016/j.isprsjprs.2019.02.022 (file `8.pdf`)
+
+**Question.** Optical VIs saturate at high cover and miss vertically distributed biomass (stems, ears). Can GLCM texture from cheap UAV RGB images at very fine resolution fix the under-estimation of winter-wheat above-ground biomass (AGB) across growth stages?
+
+**Data.**
+- Site: Xiaotangshan, Beijing, 2014–15. Two cultivars × 3 irrigation × 4 N levels.
+- Three dates: jointing, flag leaf (vegetative) and flowering (reproductive).
+- Platform: DJI S1000 + Sony QX100 RGB at 50 m (1.1 cm, resampled to 1 cm), plus ASD FieldSpec 3 canopy spectra per plot.
+- Destructive AGB from 20 plants. Calibration = plant groups 2 and 3 (96 samples); validation = group 1 (48 samples).
+
+**Method.**
+- 8 Haralick GLCM textures (VAR, EN, DR, HOM, SE, DIS, CON, COR) on R, G and B bands.
+- Windows 3×3, 5×5 and 9×9. Images mean-aggregated to 1, 2, 5, 10, 15, 20, 25 and 30 cm.
+- 18 VIs: RGB indices (r, g, b, ExR, VARI, GRVI) and hyperspectral indices (NDVI, LCI, EVI2, OSAVI, MCARI, single bands).
+- Regressions: multiple stepwise (MSR), PLSR and RF.
+
+**Results.**
+- VIs alone:
+  - Validation R² 0.59–0.78 (hyperspectral VIs) and 0.65–0.76 (RGB VIs); RMSE 1.2–1.6 t/ha.
+  - High-AGB flowering samples were under-estimated: NDVI range was almost the same at flag leaf and flowering while AGB nearly doubled.
+- Textures:
+  - Resolution mattered much more than window size; the blue band was the best band.
+  - Texture–AGB correlations **change sign between 10 and 15 cm**: positive at 1–5 cm (pure leaf/shadow/soil pixels), negative at 15–30 cm (mixed pixels).
+  - 5–15 cm textures were weakly informative.
+  - Textures alone: R² 0.69 at 1 cm, 0.67 at 30 cm, 0.71 with multiple resolutions combined.
+- Best model:
+  - Textures + VIs: DIS1, SE30, B460, B560, B670 and EVI2 with MSR gave R² 0.89, RMSE 0.82 t/ha, MAE 0.67 t/ha.
+  - No under-estimation at high AGB.
+  - nRMSE improved by about 22% versus VIs only and about 21% versus textures only.
+  - A UAV-only combination (SE30, r, VARI) gave R² 0.84 and was used for the maps.
+
+**Contribution.**
+- Shows that spatial texture carries canopy-structure information complementary to spectra, which reduces VI saturation.
+- Shows that the **meaning of texture depends on pixel size relative to row spacing and organ size**. This bears directly on transferring texture features between UAV and satellite scales.
+
+**Limitations.**
+- One season, one site, small plots. Validation is a different plant group from the same field, not an independent year or site.
+- Stepwise regression over many candidate textures × resolutions × VIs means selection optimism; the validation set mitigates this only partly.
+- The hyperspectral VIs come from a ground ASD, not the UAV, so the "combined" model mixes platforms.
+- Coarser resolutions were simulated by aggregation, not flown (cf. Zhang et al. 2020, entry 12).
+- RGB DN values were used for textures; radiometric consistency across dates is unclear.
+- Not a disease paper, but its methods are reusable: texture for lesion patterns and canopy thinning, and the resolution caveat for disease texture features.
+
+## 14. Veys, C., Chatziavgerinos, F., AlSuwaidi, A., Hibbert, J., Hansen, M., Bernotas, G., Smith, M., Yin, H., Rolfe, S., Grieve, B. (2019). Multispectral imaging for presymptomatic analysis of light leaf spot in oilseed rape. *Plant Methods* 15:4. doi:10.1186/s13007-019-0389-9 (file `9.pdf`)
+
+**Question.** Can a low-cost *active* multispectral imager detect light leaf spot (LLS, *Pyrenopeziza brassicae*, hemibiotrophic) on oilseed rape (*Brassica napus*) before symptoms are visible? How much do leaf orientation and plant structure affect detection? (A Brassica disease, so close to mustard.)
+
+**Data (controlled environment).**
+- Canopy assay: cv. Charger; 18 inoculated + 5 mock plants; scans at 3–31 days after inoculation (DAI). Visible symptoms appeared at about 24 DAI.
+- Detached-leaf assay: 4 cultivars of differing resistance (Bristol 2, Charger 4, Cracker 9, Temple 7); 6 inoculated + 6 mock each; 26–34 DAI. Visible symptoms at about 31 DAI.
+- Imager:
+  - 36 narrowband LEDs (365–960 nm, FWHM 10 nm) lit in sequence inside a BaSO₄-coated dome; broadband silicon camera.
+  - 0.1–0.2 mm/pixel.
+  - Photometric-stereo (PS) LEDs give leaf surface normals and 3D shape.
+
+**Method.**
+- Background removed with an OSAVI + Otsu mask.
+- Infection regions of interest located by thresholding an index:
+  - CTR1 = R700/R420 for whole plants, because it is less angle-sensitive.
+  - New **LLSI = (R720 − R530 − R830)/(R720 + R530)** for flat leaves.
+- Pixel spectra sampled within the ROIs: 690 for plants, 435 for leaves.
+- Preprocessing: Savitzky–Golay (window 7, 5th order), then SNV.
+- Correlation-based feature selection (CFS).
+- Classifiers:
+  - RBF-SVM: 50/50 train/test, 10-fold CV for tuning, averaged over 100 runs.
+  - **One-class SVM novelty detection (ND-SVM)**: trained on controls only, calibrated with isotonic regression.
+
+**Results.**
+- Mean whole-plant spectra did not differ from controls, because early infection covers only about 15% of leaf area and inoculated leaves become occluded. ROI-targeted spectra did show differences.
+- Selected wavelengths: 520, 540, 580, 610, 630, 650 and 770 nm (chlorophyll and carotenoid regions).
+- Conventional SVM (cv. Charger, all dates pooled):
+  - Plants / leaves: indices 37–60% / 55–75%; LLSI 59.5% / 75%.
+  - Full spectra 60% / 72%; CFS-selected bands 62% / 75%.
+- ND-SVM versus SVM over time on whole plants:
+
+  | DAI | SVM | ND-SVM |
+  |---|---|---|
+  | 3 | 62% | 83% |
+  | 9 | 67% | 88% |
+  | **12** | 73% | **92%** |
+  | 24 | 92% | 94.5% |
+
+  - ND-SVM therefore reached 92% at 12 DAI, about 13 days before visible symptoms.
+- Detached leaves with ND-SVM at 26 DAI: 81–83% for three cultivars, 51% for Charger.
+- Flat, orthogonal leaves were classified about 15% better than leaves at their natural angles. Leaf inclination (10° versus 50°) changes spectral shape, not only brightness. Hence the photometric-stereo work.
+
+**Contribution.**
+- Presymptomatic detection of a stealthy Brassica pathogen.
+- Shows that **targeting likely-infected pixels (index-based ROI) matters more than whole-plant averages**.
+- Introduces novelty detection, needing only healthy training data, as a practical early-warning approach. Its caveat: it flags any deviation, so a second classifier is needed to attribute the cause.
+- Shows that leaf orientation degrades early detection. This is the same structure problem that grows at canopy and UAV scale.
+
+**Limitations.**
+- Lab chamber with active illumination; not transferable to field light without redesign (the authors say so).
+- Tiny replication: 5 mock plants versus 18 inoculated; cultivars too few to link to resistance ratings.
+- Pixel-level samples come from a few plants and are split randomly, so pixels from the same plant appear in both training and test sets. This is pseudo-replication and inflates accuracy.
+- Early ND-SVM "detection" at 3 DAI may partly reflect **inoculum residue** on leaves (the authors warn of this), not infection.
+- No other stresses were present, so specificity is untested.
+- The ROI index was tuned on the same data.
+
+## 15. Lu, J., Huang, J., Han, X., Wang, W., Lan, Y., Tong, H. (2025). Fusion of Multisensor and Multitemporal Data for Early Diagnosis of Litchi Downy Blight Disease. *IEEE Sensors Journal* 25(13):25647–25660. doi:10.1109/JSEN.2025.3532312 (file `10.pdf`)
+
+**Question.** Can fusing leaf hyperspectra, UAV multispectral canopy texture and IoT weather/soil data detect litchi downy blight (*Peronophythora litchii*) earlier and more reliably than any single source?
+
+**Data.**
+- Site: Conghua, Guangzhou. 12 trees in a low-lying, previously diseased area; 10 trees for training, 2 for validation; 10 tagged leaves per tree, so 120 leaves.
+- Six dates, 7 March to 25 April 2024. Outcome: 46 leaves became diseased, 74 stayed healthy.
+- Leaf spectra: ASD FieldSpec HandHeld 2 (325–1075 nm; 350–900 nm used); 10 readings per leaf.
+- UAV: DJI Mavic 3M (G, R, RE, NIR) at 10 m above the crowns.
+- IoT station: 10 variables (air temperature and humidity, light, soil temperature, moisture, EC and pH, wind, rainfall, daily rainfall). Linear interpolation to align the dates.
+
+**Method.**
+- Hyperspectral: Savitzky–Golay (21, 2) then SPA, giving 22 bands. Fourteen are in the 353–419 nm region, where the HandHeld 2 is noisy; the others are 565, 691, 699, 711, 725, 745 and 881 nm.
+- Multispectral: GLCM texture of canopy ROIs.
+- Environment: "Monte Carlo + Pearson" (bootstrap correlation CIs). Top 5 kept: air temperature, humidity, soil temperature, rainfall, daily rainfall; humidity r ≈ 0.7–0.8.
+- CAMF-Net:
+  - Three pairwise cross-attention Transformer blocks.
+  - Adaptive weight fusion: softmax over each feature's average rate of change.
+- Compared with LSTM, GRU, BERT, TCN, ResNet50, a Transformer and Bayesian decision-level fusion. 5-fold CV.
+
+**Results.**
+- Leaf spectra: no difference on 7 March. First separation 22 March; strongest 25 April. Early infection lowers NIR (700–950 nm) and raises red edge.
+- Single sources:
+  - SPA bands + SVM: 89% accuracy.
+  - Selected environmental factors: 82%.
+  - UAV multispectral pixel classification (SVM): 80%.
+- Fusion (CAMF-Net), accuracy over time:
+
+  | Collection | Accuracy | Note |
+  |---|---|---|
+  | 22 March (3rd) | 70% | first successful separation |
+  | 29 March (4th) | 88.8% | before most symptoms |
+  | 25 April (final) | 92.7% | F1 91.9% |
+
+  - Date-4 data predicted final incidence with 88.6% accuracy.
+- Feature-level fusion beat Bayesian decision fusion on 2023 and 2024 data (90.8% and 91.6%).
+- Claim: predicts the disease 10–15 days in advance.
+
+**Contribution.**
+- A **three-tier fusion** design (leaf spectrum + canopy image + microclimate) for early warning, which is conceptually useful.
+- A clear timeline of when spectral separability appears relative to symptoms.
+- Uses a cross-attention fusion architecture.
+
+**Limitations / critique.**
+- Very small, nested sample: 120 leaves on 12 trees; validation on only 2 trees. 5-fold CV likely mixes leaves from the same tree and date across folds.
+- **The environmental data are orchard-level**: every leaf on a given date has identical values. They cannot separate healthy from diseased leaves within a date; their apparent skill comes from encoding *time*, which is confounded with disease progression. This inflates the "environment" and fusion results.
+- The mapping from UAV canopy texture to individual leaves is unclear. The multispectral image was histogram-equalised, which destroys radiometric meaning.
+- Most SPA bands are in a region at the instrument's noise floor, suggesting overfitting to noise.
+- A deep Transformer was trained on about 120 samples with no ablation of overfitting. The baselines (BERT, ResNet50) are mismatched to tabular data.
+- Interpolating spectra between visits fabricates samples.
+- "2023" data are mentioned without being described.
+- Lesson for your own design: separate disease *risk* drivers (weather) from disease *presence* sensing, and validate on held-out trees, fields or seasons.
+
+## 16. Xiao, J., Aggarwal, A.K., Rage, U.K., Katiyar, V., Avtar, R. (2023). Deep Learning-Based Spatiotemporal Fusion of Unmanned Aerial Vehicle and Satellite Reflectance Images for Crop Monitoring. *IEEE Access* 11:85600–85614. doi:10.1109/ACCESS.2023.3297513 (file `11.pdf`)
+
+**Question.** UAV flights are sparse in time, and near-daily satellites are coarse. Can a deep spatiotemporal fusion (STF) model predict a centimetre-scale UAV image on a date with no flight, using a UAV + PlanetScope pair from an earlier date plus the PlanetScope image of the target date? The scale ratio is about 150× (2 cm versus 3 m), far beyond the usual satellite–satellite STF (< 16×).
+
+**Data.**
+- One maize field, Iwamizawa, Hokkaido, 2021 season.
+- UAV: DJI P4 Multispectral and MicaSense RedEdge-MX, about 2 cm; B, G, R, NIR used.
+- PlanetScope 3 m: B, G, R, NIR.
+- 32 cross-paired image sets (each = UAV/Planet at t1 + Planet at t2 → UAV at t2).
+- 30 sets for training (10% of patches for validation); 2 test sets (31 July and 7 August).
+
+**Method.**
+- UAV-Net encoder–decoder:
+  - Modified ResNet encoder (max-pool removed, stride-2 first convolution; 18, 34 or 50 layers).
+  - Feature Pyramid Network (no batch norm, which caused colour patches).
+  - Transposed-convolution decoder.
+- PlanetScope bilinearly upsampled to the UAV grid; 512×512 patches.
+- Loss = SSIM + L1. Metrics: SSIM, CC, SAM, RMSE per band, plus NDVI error maps.
+- Compared against EDCSTFN (deep learning STF) and HISTIF/IHISTIF (non-deep-learning sub-field STF).
+
+**Results** (tables not recoverable from the text; qualitative):
+- MResNet-50 was slightly better than 18 or 34 layers, with about 4 h more training time (18.5 h).
+- FPN ablation: effects were mixed across the two test dates (noisy NDVI errors on one, a biased soil NDVI on the other).
+- **The NIR band was consistently the worst reconstructed** (lower SSIM, higher RMSE). That matters because NIR drives NDVI and canopy-structure signals.
+- UAV-Net beat EDCSTFN, which got relatively high SSIM in RGB but poor CC and SAM, i.e. weak capture of spectral change.
+- HISTIF/IHISTIF essentially copied the reference UAV image instead of tracking change.
+- UAV-Net has about 23.7 M parameters versus 0.45 M for EDCSTFN.
+
+**Contribution.**
+- First deep-learning STF at a UAV–satellite (~150×) scale gap. A route to dense cm-scale time series from occasional flights plus daily PlanetScope.
+
+**Limitations.**
+- One field, one season, one crop. Only 2 test dates, close to training dates (temporal interpolation, not extrapolation).
+- Random patch-level validation within the same images is spatially autocorrelated (cf. Roberts 2017).
+- No independent site and no benchmark dataset (the authors acknowledge both).
+- Mosaic distortions in the UAV inputs propagate to the output.
+- At 150×, fine detail at t2 must be largely *hallucinated* from t1 structure. New, sub-pixel events such as **disease foci appearing between flights cannot be reconstructed** unless they change the 3 m signal. This is a key caveat for disease monitoring.
+- Red-edge bands were not fused.
+
+## 17. Zhao, J., Zhou, C., Huang, L., Yang, X., Xu, B., Liang, D. (2018). Fusion of Unmanned Aerial Vehicle Panchromatic and Hyperspectral Images Combining Joint Skewness-Kurtosis Figures and a Non-Subsampled Contourlet Transform. *Sensors* 18:3467. doi:10.3390/s18103467 (file `12.pdf`)
+
+**Question.** UAV snapshot hyperspectral cameras are coarse (the Cubert UHD-185 is about 1 Mpx). Can they be pan-sharpened with a simultaneous high-resolution RGB/PAN photo while keeping their spectral information?
+
+**Data.**
+- Site: Xiaotangshan, Beijing. 64 wheat plots (9 × 15 m); 2 varieties × N × water treatments.
+- Platform: eight-rotor UAV with Cubert UHD-185 (450–950 nm, 125 bands, 8 nm) plus Sony QX100 (5472×3648) as the PAN source.
+- Two stages: flag leaf (21 April 2015) and grain filling (22 May 2015). Low- and high-cover scenes give experiments A–D.
+
+**Method (JSKF-NSCT).**
+1. Band selection: **joint skewness–kurtosis figure** JSKF = S·K per band. The idea is that background is roughly Gaussian and informative targets deviate from it. Bands are split by the sign of JSKF and the 3 bands with the largest |JSKF| are picked to form a false-colour image.
+2. IHS transform; take the intensity I.
+3. Non-subsampled contourlet transform (shift-invariant, multi-directional) of I and PAN.
+4. Fusion rules: low frequency weighted by regional energy; high frequency chosen by centre–neighbour correlation.
+5. Inverse NSCT, then inverse IHS.
+- Baselines: IHS, PCA, NMF, Gram–Schmidt.
+- Evaluation:
+  - Spatial: entropy, SD, average gradient, mean.
+  - Spectral: CC, RMSE, ERGAS, bias.
+  - Agronomic: linear fit of fused-image values to leaf chlorophyll and LAI.
+  - RX anomaly detection (ROC) for band selection; k-means clustering accuracy.
+
+**Results.**
+- JSKF band selection gave a better anomaly-detection ROC than three other band-selection methods.
+- JSKF-NSCT had the best spatial metrics in all four experiments. Example, experiment B: entropy 4.60 versus 3.70 for GS; average gradient 20.7 versus 17.7.
+- Spectral fidelity (best of the five methods, though modest in absolute terms):
+
+  | Method | CC | RMSE | ERGAS | Bias |
+  |---|---|---|---|---|
+  | JSKF-NSCT | 0.69 | 3.17 | 2.7 | 0.03 |
+  | Gram–Schmidt | 0.67 | – | – | – |
+  | IHS | 0.59 | – | – | – |
+
+- Stage I agronomic fits: chlorophyll R² 0.865 (versus 0.78–0.83 for the others); LAI R² 0.885 (versus 0.84–0.86).
+- Highest k-means clustering accuracy.
+
+**Contribution.**
+- A practical UAV-borne PAN + hyperspectral sharpening pipeline with an unsupervised, noise-robust band selection (JSKF).
+- Shows the fused product still tracks agronomic variables.
+
+**Limitations.**
+- The output is a **3-band** false-colour image, not a full sharpened hyperspectral cube, so most of the spectral dimension is discarded. That limits its value for disease spectroscopy, which needs specific narrow bands such as the red edge or PRI.
+- Spatial metrics (entropy, SD, gradient, mean) reward added contrast and artefacts, not fidelity. No Wald-protocol reduced-resolution test and no QNR (no-reference quality index), although the authors cite both.
+- The agronomic R² values come from single-stage plot fits with no validation set.
+- Using an RGB photo as the "PAN" image means its spectral response overlaps only part of the hyperspectral range (450–950 nm). This risks spectral distortion in the NIR.
+- See Yokoya et al. 2017 (next entry) for a rigorous comparison framework.
+
+## 18. Yokoya, N., Grohnfeldt, C., Chanussot, J. (2017). Hyperspectral and Multispectral Data Fusion: A comparative review of the recent literature. *IEEE Geoscience and Remote Sensing Magazine* 5(2):29–56. doi:10.1109/MGRS.2016.2637824 (file `13.pdf`)
+
+**Type.** Review plus a controlled benchmark. It is the methodological reference for hyperspectral–multispectral (HS–MS) sharpening, including a satellite hyperspectral sensor (EnMAP/PRISMA, 30 m) with Sentinel-2 or another MS sensor.
+
+**Scope.**
+- Ten methods in four families:
+  - Component substitution (CS): GSA.
+  - Multiresolution analysis (MRA) adapted by "hypersharpening" (one high-resolution band synthesised per HS band by regression of the MS bands): SFIM-HS, GLP-HS.
+  - **Unmixing**: CNMF, HySure, ECCV'14 (Akhtar), ICCV'15 (Lanaras).
+  - **Bayesian**: MAP-SMM, FUSE, FUSE-S.
+- The unmixing and Bayesian families are subspace methods.
+- Eight datasets: AVIRIS Indian Pines, Cuprite and Moffett; HYDICE DC; Hyperspec Chikusei; ROSIS Pavia; CASI Houston; HyMap Rodalquilar, plus a simulated EnMAP + Sentinel-2 case.
+- **Wald protocol**: the reference HS image is spatially degraded to make the input, MS is simulated with SRFs, and the fused output is compared with the original.
+- Metrics: PSNR (spatial), SAM (spectral angle), ERGAS, Q2ⁿ, plus downstream classification accuracy.
+- Robustness tests: noise, SRF overlap (VNIR versus VNIR–SWIR), GSD ratio (3, 6, 10), misregistration (0, 3, 6 px).
+- Fairness: public code with each method tuned per dataset. Relative SRFs were estimated by non-negative least squares; the PSF was taken as a Gaussian with FWHM equal to the GSD.
+
+**Key findings.**
+- **HySure** was the most consistently good across visual, statistical and classification tests, followed by **CNMF**, then GLP-HS and SFIM-HS.
+- Hypersharpened pan-sharpening methods are very competitive when the MS bands cover the HS range evenly (VNIR HS + VNIR MS).
+- Unmixing methods win when spectral overlap is limited, e.g. a VNIR–SWIR HS sensor with a VNIR-only MS sensor. Reconstructing both inputs (not only the MS) is key.
+- All methods degrade as the GSD ratio rises; CNMF and HySure degrade least.
+- Subspace methods denoise implicitly, so post-denoising helps only the CS and MRA methods.
+- Misregistration: pan-sharpening methods are more robust to global shifts than subspace methods. Subspace methods force consistency with the misregistered HS input.
+- **Good statistical scores do not guarantee good classification.** Some methods with strong statistical scores did poorly in the downstream task, so evaluate fusion on the application.
+- Open problems: realistic noise and registration models, clouds or partial coverage, seasonal differences between acquisitions, validation on real (not simulated) pairs, and hybrid MRA + unmixing methods.
+
+**Relevance to your work.**
+- Gives the right evaluation protocol (Wald + SAM/ERGAS/Q2ⁿ + task-based metrics) for any HS or UAV fusion step. This contrasts with weaker ad hoc metrics, e.g. Zhao et al. 2018 (entry 17).
+- For disease work: fusion can introduce spectral distortion exactly in the narrow bands that carry subtle stress signals. Check SAM in the red edge and the bands used for disease indices, not just overall PSNR.
+
+**Limitations.**
+- All experiments are simulated (synthetic degradation, perfect co-registration and timing unless deliberately perturbed). Real cross-sensor or cross-date fusion is harder.
+- Deep-learning fusion, which came later, is not covered.
+
+## 19. Elamin, A., El-Rabbany, A. (2022). UAV-Based Multi-Sensor Data Fusion for Urban Land Cover Mapping Using a Deep Convolutional Neural Network. *Remote Sensing* 14:4298. doi:10.3390/rs14174298 (file `14.pdf`)
+
+**Question.** Does fusing low-cost UAV LiDAR (DSM + intensity rasters) with RGB or multispectral orthomosaics, classified by a deep CNN, improve urban land-cover mapping over image-only data and classical classifiers?
+
+**Data.**
+- Dataset 1 (training): DJI M600 carrying a Velodyne VLP-16 mechanical LiDAR, a Sony a7R II RGB camera and a MicaSense RedEdge-M multispectral camera. Urban Toronto site with snow cover.
+- Dataset 2 (validation): DJI Zenmuse L1 (solid-state LiDAR + RGB) at a second urban site in a different season.
+- Six classes: building, road, vegetation, snow, cars, unclassified.
+
+**Method.**
+- Pix4D orthomosaics.
+- LiDAR point cloud from an optimised LOAM SLAM, rasterised to DSM and intensity layers.
+- Six image/LiDAR band-stack combinations (feature-level fusion by layer stacking).
+- Classifiers: maximum likelihood (ML), SVM, and U-Net with a ResNet-101 backbone (about 52 M parameters). For the CNN, each orthomosaic was split into 25 tiles.
+- Metrics: producer's/user's accuracy, OA and kappa for ML/SVM; OA, precision, recall and F for the CNN.
+
+**Results.**
+- ML and SVM performed alike. Example: RGB-only ML gave OA 63%, kappa 49%, with buildings and roads confused and snow-covered roofs read as snow.
+- Adding LiDAR improved OA by about 20% and kappa by about 25% versus images alone. Height separates roofs from roads.
+- The CNN beat ML/SVM by about 30% OA (RGB) and 15% (RGB + LiDAR).
+- Within the CNN, fusion added 7% OA and 18% precision/recall/F.
+- The model trained on dataset 1 transferred to dataset 2 (different sensor and season) with broadly similar results; fusion also reduced seasonal effects.
+
+**Contribution (transferable lessons).**
+- Structural data (height) resolves spectrally ambiguous classes; this is analogous to plant height or canopy structure in crop monitoring (cf. entries 12 and 13).
+- Simple layer-stacking fusion with a CNN is a strong baseline.
+- Shows a train-on-one-site, test-on-another protocol.
+
+**Limitations.**
+- Urban, not agricultural.
+- Small number of training tiles (25 per combination) for a 52 M-parameter network; risk of tile-level spatial autocorrelation between training and test.
+- The validation site used a different LiDAR and lacked a multispectral camera, so the multispectral fusion was not cross-validated.
+- Accuracy figures are reported as relative gains; absolute per-class numbers are modest for some classes.
+- Relevance is mostly methodological, as an example of multi-sensor UAV fusion design.
+
+## 20. Pantazi, X.E., Moshou, D., Oberti, R., West, J., Mouazen, A.M., Bochtis, D. (2017). Detection of biotic and abiotic stresses in crops by using hierarchical self organizing classifiers. *Precision Agriculture* 18:383–393. doi:10.1007/s11119-017-9507-8 (file `15.pdf`)
+
+**Question.** Can a few broad hyperspectral bands tell wheat yellow rust (biotic) apart from nitrogen deficiency (abiotic) and healthy canopy? Separating disease from nutrient stress is a central specificity problem.
+
+**Data.**
+- Rothamsted, UK, cv. Madrigal (rust-susceptible). Six plots of 10 × 9 m.
+- 40 inoculated rust patches; N-stressed areas that missed the main N dressing (150 kg/ha applied elsewhere 5 days earlier); healthy controls.
+- Specim V10 line spectrograph (400–1000 nm, 20 nm resolution) on a ground platform at spray-boom height.
+- Measurement stage: flag leaves symptomless, underlying leaf with about 5% rust.
+- 12,120 spectra: 9,058 training and 3,062 test.
+
+**Method.**
+- Light-intensity normalisation and spatial averaging over a window spanning one plant (300 pixels).
+- Stepwise waveband selection (from Moshou et al. 2006) kept **725, 680 and 475 nm** (±10 nm), plus 750 and 630 nm for NDVI and soil masking.
+- Three supervised self-organising map classifiers (30×30 grid): counter-propagation ANN (CP-ANN), supervised Kohonen network (SKN) and XY-fused network (XYF).
+- 4-fold CV (75/25).
+
+**Results.**
+- Accuracy above 95% for every class and network:
+
+  | Network | Healthy | N-stressed | Rust |
+  |---|---|---|---|
+  | XYF | 97.3% | 99.6% | 99.8% (best) |
+  | SKN | 97.8% | 100% | 95.2% |
+  | CP-ANN | 96.4% | 99.6% | 94.3% |
+
+- Errors were almost all healthy ↔ rust. N stress was cleanly separated.
+- Band behaviour:
+  - Rust lowered 725 and 750 nm (red edge / NIR; cell collapse) and raised 630 nm (orange).
+  - N stress behaved oppositely at 725 and 680 nm but overlapped rust at 475 nm.
+- SOM component planes give interpretable maps of band–class relationships, including a sub-cluster within the diseased class.
+
+**Contribution.**
+- Shows that 5 broad bands, an affordable multispectral configuration, can separate disease from N stress at canopy level, with the red edge (725 nm) as the key discriminator.
+- Uses interpretable SOM-based classifiers.
+
+**Limitations.**
+- Pixel/spectrum-level random CV across only 3 rust patches, 3 control plots and a few N plots. The 12,000 spectra are highly pseudo-replicated, so the >95% figures mostly measure within-patch similarity, not generalisation to new fields.
+- One site, one date, one cultivar.
+- N stress was mild and short (5 days without fertiliser), and only one abiotic stress was tested; drought, other diseases and senescence are absent.
+- Band selection used the same dataset; no independent test.
+- Ground platform with artificial normalisation; not tested at UAV or satellite scale.
+
+## 21. Alexandridis, T.K., Tamouridou, A.A., Pantazi, X.E., Lagopodi, A.L., Kashefi, J., Ovakoglou, G., Polychronos, V., Moshou, D. (2017). Novelty Detection Classifiers in Weed Mapping: *Silybum marianum* Detection on UAV Multispectral Images. *Sensors* 17:2007. doi:10.3390/s17092007 (file `16.pdf`)
+
+**Question.** Can one-class (novelty-detection) classifiers trained only on the target class map a weed (milk thistle) among other vegetation from cheap UAV multispectral imagery?
+
+**Data.**
+- A 10.1 ha abandoned cereal field near Thessaloniki, colonised by grasses and other weeds (*Avena sterilis*, *Bromus*, *Solanum elaeagnifolium*, …).
+- senseFly eBee fixed-wing UAV with a Canon S110 NIR camera (G 560, R 625, NIR 850 nm; broad bands). 115 m altitude, 4 cm GSD **resampled to 0.5 m** (an earlier study found this optimal for patch mapping).
+- Six RTK targets; Pix4D processing; 19 May 2015.
+- Features: 3 bands + NIR local-variance texture (7×7 window).
+- GPS-outlined weed patches.
+- Balanced set of 2,868 pixels (1,434 per class): 70% training, 30% test (860 pixels).
+- UniSpec-DC field spectra for the species' signatures.
+
+**Method.**
+- Four one-class classifiers:
+  - OC-SVM (SVDD; RBF σ = 2.5; 5% outlier threshold).
+  - OC-SOM (8×8; quantisation-error threshold).
+  - Autoencoder (8 hidden units).
+  - OC-PCA.
+- Whole mosaic (782,838 pixels) classified into weed maps.
+
+**Results.**
+
+| Classifier | Overall accuracy | Note |
+|---|---|---|
+| OC-SVM | 96.05% | user's/producer's ≈ 94–98% |
+| OC-SOM | 94.65% | 8.4% weed omission |
+| Autoencoder | 94.3% | – |
+| OC-PCA | 90.0% | 11.6% omission, 8.4% commission |
+
+- For comparison, on the same dataset: maximum likelihood gave 87% (earlier study); supervised SOMs gave up to 98.9%.
+- **Texture was decisive**: the thistle forms large, uneven rosettes, whereas the grass sward is smooth.
+- Autoencoder and OC-PCA confused green *A. sterilis* with thistle. In late spring most vegetation had senesced, which made spectral separation date-dependent.
+
+**Contribution.**
+- Shows that the **one-class / novelty-detection framing** works for patchy targets with simple RGB + NIR cameras when spectra are combined with texture.
+- The same idea underlies presymptomatic disease detection trained on healthy plants only (Veys 2019, entry 14).
+- Local, boundary-based methods (SVDD, SOM) handle multimodal backgrounds better than global projections (PCA, autoencoder).
+
+**Limitations.**
+- One date, one field. The random pixel split within the same patches inflates accuracy (spatial autocorrelation).
+- Despite the "one-class" label, the 50/50 balanced labelled test set is not representative of the real class prevalence in the field.
+- The phenological contrast (thistle green while the rest senesced) may drive the separation, so transfer to other dates is unclear.
+- No map-level validation against independent patches.
+
+## 22. Das, P.K., Laxman, B., Kameswara Rao, S.V.C., Seshasai, M.V.R., Dadhwal, V.K. (2015). Monitoring of bacterial leaf blight in rice using ground-based hyperspectral and LISS IV satellite data in Kurnool, Andhra Pradesh, India. *International Journal of Pest Management* 61(4):359–368. doi:10.1080/09670874.2015.1072652 (file `79a08884-…pdf`; the earlier `95b52b67` upload was only the library catalog page)
+
+**Why it matters for you.** An NRSC/ISRO study and the classic Indian **ground-hyperspectral → simulated-satellite-band → LISS-IV** upscaling template. It is cited in your leaf-to-satellite document (S6, Link 2).
+
+**Question.** Which narrow bands and indices separate bacterial leaf blight (BLB, *Xanthomonas oryzae* pv. *oryzae*) from healthy rice? Can those indices be rebuilt from Resourcesat-2 LISS-IV broad bands to map BLB at village level?
+
+**Data.**
+- Kurnool district, Andhra Pradesh, kharif 2011.
+- Five villages in three mandals; 6–7 fields per village (about 4 for calibration, the rest for validation); 3 replicate readings per site.
+- Varieties: Sona Masuri (susceptible) and Improved Sona Masuri (BLB-resistant).
+- ASD FieldSpec Pro (350–2500 nm) at 1 m, 25° FOV, BaSO₄ panel; 10 spectra averaged; resampled to 10 nm.
+- Measured at **maturity / grain filling**, because the disease was reported late.
+- Ancillary: CCM-200 chlorophyll content index (CCI) and plant moisture (fresh/dry weight).
+- Satellite: LISS-IV scene of 9 November 2011 (5.8 m; G 520–590, R 620–680, NIR 770–860 nm).
+
+**Method.**
+- Stepwise discriminant analysis (SDA, Wilks' λ) on the bands, then on 12 narrow-band indices: SR, NDVI, ND705, PSSRa/b, PSNDa/b, ARI, REP (four-point linear interpolation), PSRI, MCARI, SumGreen.
+- LISS-IV bands simulated from the ASD spectra by averaging (ENVI). Narrow-band indices re-computed with the simulated bands and correlated with the originals.
+- The good-agreement indices were mapped on LISS-IV and checked visually against GPS-located validation fields.
+
+**Results.**
+- Healthy canopies had NIR around 0.40 versus < 0.30 for diseased; the red absorption well flattened in diseased fields; CCI and moisture were lower.
+- SDA bands: **760, 990, 680 and 540 nm**.
+- SDA indices: **PSRI, PSSRb and REP**.
+- Simulated versus narrow-band index: PSRI r = 0.997; PSSRb r = 0.998. REP cannot be simulated from 3 broad bands.
+- LISS-IV maps: PSRI had a wider working range than NDVI or PSSRb and separated severity levels in Manikantapuram (severe, dried leaves). It failed in Isukapalle (early, mild BLB: green leaves with brown stripes).
+- Confounding: **diseased versus naturally maturing healthy rice could not be separated** at that date.
+
+**Contribution.**
+- A clear, reproducible pipeline: ground spectra → sensitive bands and indices → spectral-response simulation → satellite deployment.
+- Shows that pigment-ratio indices (PSRI, PSSR) survive broad-band simulation, whereas red-edge-position metrics do not.
+
+**Limitations / critique (useful in an interview).**
+- **Sample size**: the SDA tables show about 18 observations (df2 = 16) against more than 100 candidate bands. SDA on that many bands overfits badly, and no cross-validated or independent accuracy is reported.
+- **PSRI = (R680 − R500)/R750 needs a blue band at about 500 nm, but LISS-IV has none.** The "simulated PSRI" must substitute green, so it is a different index. Its r = 0.997 with the narrow-band PSRI is then a property of these particular spectra, not of the sensor.
+- The high simulated-versus-actual r values measure **spectral transferability, not disease discrimination**. No confusion matrix or accuracy is reported for the satellite maps; validation is visual.
+- **Phenology confounding**: late-season data mean senescence looks like disease. Early-season, multi-date imagery is needed (the authors say so).
+- Mild or early BLB was not detected at 5.8 m and 3 bands, consistent with the signal dilution discussed elsewhere in these notes.
+- No atmospheric correction is described for the LISS-IV data (DN or TOA versus surface reflectance is unclear), so absolute index thresholds cannot be transferred.
+- Directions this suggests for the user: use Sentinel-2 (red edge + blue) or a UAV for the intermediate scale; multi-date phenology normalisation; quantitative validation with stratified field plots.
+
+## 23. Shukla, K.K., Birah, A., Nigam, R., Kanojia, A.K., Khokhar, M.K., Bhattacharya, B.K., Chander, S. (2023). Selection of sensitive bands for assessing Alternaria blight disease severity grades in mustard crops using hyperspectral reflectance. *Journal of Agrometeorology* 25(2):274–279. doi:10.54386/jam.v25i2.2057 (file `mustard_alternaria.pdf`)
+
+**Why it matters for you.** Directly on mustard. An ICAR-NCIPM + **SAC-ISRO** study (SUFALAM project, "hyperspectral signatures of major crop pests from field to landscape"), and the first report of hyperspectral bands for Alternaria blight (*Alternaria brassicae*) in *Brassica juncea*.
+
+**Data.**
+- Bharatpur, Rajasthan (the largest mustard district); 6 locations; rabi seasons 2016–17 and 2017–18.
+- Disease severity grade (DSG) on a 0–5 scale of infected leaf area: 0 none; 1: ≤25%; 2: 25–50%; 3: 50–75%; 4: >75%. The analyses actually use 0–4.
+- Scored at 45, 60 and 75 days after sowing.
+- ASD FieldSpec 4 (350–2500 nm), held 0.5 m above the **leaf**, 25° FOV, 11:00–14:30.
+- 20 samples per DSG × 4 replicates per site, giving 600 spectra.
+
+**Method.**
+- Removed 350–400, 1350–1450, 1790–1960 and 2360–2500 nm; Savitzky–Golay smoothing (5-point).
+- Sensitivity analysis: Pearson r between DSG and reflectance, first derivative and second derivative at each wavelength. Regions with |r| > 0.65 kept.
+- Continuum removal (Kokaly & Clark 1999) to find the absorption regions that change with DSG.
+- Common bands from both methods treated as sensitive.
+
+**Results.**
+- As DSG rose: visible (especially red) reflectance rose as chlorophyll was destroyed; NIR and SWIR changed with loss of photosynthetic area and leaf water.
+- Sensitive regions where reflectance and both derivatives agree:
+  - **636–649, 676–684, 690–693, 717–728, 757–760 and 766–769 nm**.
+  - Representative bands: about 648, 682, 692, 720, 757 and 767 nm, i.e. red trough, **red edge** and NIR shoulder.
+- Reflectance (not derivatives) also correlated in 1140–1350 and 1440–1790 nm (SWIR, water and structure).
+- Continuum removal: features in 400–560, 561–750, 750–760, 930–1100 and 1110–1350 nm; band centres at 424, 712 and 757 nm. The 400–560 nm region varied most between grades.
+- Both methods gave nearly the same regions.
+
+**Contribution.**
+- Gives a candidate red / red-edge band set for mustard Alternaria, suited to multispectral cameras (e.g. a 717 nm red-edge band) and to Sentinel-2 B4/B5/B6.
+- Shows that derivatives sharpen the red-edge signal.
+
+**Limitations / critique.**
+- **Band selection only, with no classification or regression model and no accuracy, CV or validation**. The paper calls itself a "methodology" but does not test whether the bands separate grades on new data.
+- Leaf-level measurements at 0.5 m; canopy, UAV and satellite scaling is suggested but not done.
+- The r > 0.65 threshold is described as "65% significance", which is statistically confused. Correlating an ordinal grade with each of about 1,900 bands, with no multiple-testing correction, inflates false regions.
+- Spectra are pooled over sites, years and dates (45–75 DAS), so phenology and senescence are confounded with DSG. Lower-leaf senescence is itself part of the Alternaria symptom course.
+- No co-occurring stresses (white rust, aphids, N or water) are tested, so specificity is unknown.
+- The claim that the bands are unrelated to the pigment absorption bands at 660 nm is debatable: 636–684 nm lies on the chlorophyll red trough.
+- **Research gap you could fill**: canopy and UAV validation of these bands, a severity model with grouped (site/season) CV, separation from white rust and senescence, and a link to Sentinel-2 red edge.
+
+## 24. Singh, M., Savary, S., Nain, A.S. (2023). Effect of sowing dates and of intercropping on disease severity of white rust in mustard caused by *Albugo candida*. *Journal of Plant Pathology* 105:793–804. doi:10.1007/s42161-023-01363-8 (file `white_rust_intercropping.pdf`)
+
+**Type.** Field epidemiology, not remote sensing. It is essential context for any spectral white-rust work.
+
+**Design.**
+- GBPUA&T Pantnagar (Uttarakhand), rabi 2020–21; mustard cv. Pant Rai 19 intercropped with wheat. Agromet observatory 50 m away.
+- Treatments: 3 sowing dates (1, 11 and 21 November) × 4 row ratios (sole mustard; wheat:mustard 2:1, 5:1, 8:1), 3 replicates, 4 × 3 m plots.
+- Extra east–west-oriented plots at the first sowing date (all other plots north–south).
+- Weekly severity (%) on the 3rd leaf (top), 5th leaf (middle) and last living leaf (bottom) of 5 tagged plants per plot.
+- Two-way ANOVA (Shapiro–Wilk and Levene checks); t-tests for row direction.
+
+**Findings.**
+- **Strong vertical gradient**: white rust is concentrated at the canopy bottom, less in the middle, and nearly absent at the top. Example, sole mustard, 1 Nov sowing: top 2%, middle 19%, bottom 29%.
+- Epidemic onset 58–68 days after sowing. It coincided with the post-solstice period of cold (Tmax 15–20 °C, Tmin 5–10 °C), foggy, cloudy, high-humidity weather (afternoon RH > 75%, morning RH near saturation), which gives long dew and leaf-wetness duration.
+- **Earlier sowing → more disease**: early-November crops spent longer in the conducive fog window and were at flowering when it began.
+- Intercropping lowered severity, sole mustard ≫ 2:1 > 5:1 > 8:1. At the first sowing date all intercrops were similar to each other but well below sole mustard.
+- Sowing date and row ratio were significant (P < 0.01) for the middle and bottom leaves; only row ratio mattered at the top.
+- East–west rows had somewhat more disease than north–south rows: noon microclimate about 8% RH more humid and 0.9 °C cooler. Mostly not significant.
+- Mustard yield per metre of row was highest at 5:1.
+
+**Implications for remote sensing of white rust.**
+- A **nadir sensor sees mainly the top of the canopy, where severity is lowest**. Early white rust is hidden in the lower canopy, exactly as with rice sheath blight (entry 11). Expect canopy and satellite signals to lag field severity. This argues for oblique views, structural or LAI proxies, or risk modelling.
+- Weather-driven risk (fog, RH, leaf wetness after the winter solstice) can be combined with remote sensing for early warning; see Gleason et al. on leaf wetness, later in these notes.
+- Sowing date and intercropping change both disease and canopy spectra (mixed wheat–mustard pixels), so they must be controlled or stratified in any satellite model.
+
+**Limitations.**
+- One season, one site, one variety. Small plots with 1 m paths allow spore exchange between treatments.
+- Severity was visual. Row-direction plots existed only for the first sowing date, and most of those tests were not significant.
+- Microclimate was inferred, with no in-canopy leaf-wetness sensors.
+
+## 25. Zheng, Huang, Cui, Shi & Liu (2018). New spectral index for detecting wheat yellow rust using Sentinel-2 multispectral imagery. *Sensors* 18:868. doi:10.3390/s18030868 (file `df344efa-sensors-18-00868.pdf`)
+
+**Question.** Can Sentinel-2's bands, especially its red-edge bands, separate healthy wheat from slight and severe yellow rust? Can a purpose-built broadband index carry from canopy to region?
+
+**Data.**
+- **Canopy:** CAAS Langfang, cv. Mingxian 169 (moderately susceptible), inoculated 13 Apr 2017. 39 inoculated and 12 pesticide-protected control plots.
+- ASD FieldSpec at 1.3 m, 25° FOV, on 15, 18 and 25 May (grain filling only).
+- 113 spectra: 29 healthy (DI = 0), 39 slight (0 < DI ≤ 20%), 45 severe (DI > 20%). DI follows GB/T 15795-1995 (9 incidence levels, 10 leaves per plot).
+- **Region:** Chuzhou/Hefei, Anhui. Sentinel-2 L2A image of 12 May 2017 (Sen2Cor; all bands resampled to 10 m).
+- 27 field plots of 10 × 10 m, five 1 m² subplots each, surveyed 9 May: 8 healthy, 19 infected.
+
+**Method.**
+1. Simulate Sentinel-2 bands from the ASD spectra by integrating over the sensor's relative spectral response (RSR).
+2. t-tests (p < 0.001): B3, B4, B5, B6, B7, B8 and B8a are significant.
+3. Nine standard indices kept (R² ≥ 0.5 with DI): NDVI, EVI, RGR, VARIgreen, NDVIre1, NREDI1–3, PSRI.
+4. RF importance ranks B4 (red) > B7 (Re3, 783 nm) > B5 (Re1, 705 nm).
+5. New index from the triangle area of those three points (TVI logic), divided by red to boost the slight class:
+   **REDSI = [(705−665)(R_Re3 − R_Red) − (783−665)(R_Re1 − R_Red)] / (2·R_Red)**
+6. Canopy: Fisher LDA with leave-one-out CV. Region: optimal threshold, scanning 50 cut-offs and keeping the one with the highest OA (threshold 59.7).
+
+**Results.**
+- **Canopy:** REDSI OA 84.1%, κ 0.76. Next best: NREDI1 81.4%, then VARIgreen and NREDI2 (79.6%). Recall: severe 97.8%, healthy 79.3%, slight only 71.8%. Errors fall as severity rises.
+- **Region:** REDSI OA 85.2%, κ 0.67 (healthy 7/8, infected 16/19). NREDI1 81.5%; NDVI and EVI 66.7%.
+- **Spectral signature:** red rises and NIR falls with severity; SWIR (2000–2400 nm) rises. The largest healthy/diseased ratio is at 640–680 nm, with secondary differences at 630–800, 1420–1490 and 2000–2100 nm.
+
+**Contribution.** A widely cited template for the "simulate satellite bands from canopy spectra via the SRF → design index → apply to real imagery" chain. It is step 3→4 of your leaf-to-satellite pipeline. It also shows that Sentinel-2's Re1 and Re3 bands add information that NDVI/EVI lack.
+
+**Limitations / critique.**
+- **The regional accuracy is circular.** The threshold was chosen to maximise OA on the same 27 plots it is then validated on. With n = 27 (8 healthy), the 85.2% is an optimistic in-sample figure, and the 95% CI is roughly ±14 points. A held-out set, or at least LOOCV of the threshold, was needed.
+- **Canopy LOOCV is at spectrum level.** The 113 spectra come from about 51 plots on 3 dates, so spectra from the same plot sit on both sides of a split (pseudo-replication, see Roberts 2017 in entry 7).
+- **Canopy and region differ.** Different site, cultivar mix and date (Hebei, 15–25 May versus Anhui, 12 May image). The index is used without recalibration, but its threshold is re-fit, so "transferability" of the index is shown only in a ranking sense, not in absolute terms. The authors concede the threshold varies with cultivar, date and site.
+- **Single phenostage (grain filling).** Red up and NIR down also describe senescence, N deficiency and drought. Without healthy-but-senescing controls, REDSI may partly track canopy senescence. Other diseases (powdery mildew, FHB) are flagged as untested.
+- **Scale mismatch.** B5 and B7 are natively 20 m and were resampled to 10 m, so a 10 × 10 m plot is effectively a quarter of a 20 m red-edge pixel. Mixed pixels at field edges are not discussed. Atmospheric-correction error in Sen2Cor red (which REDSI divides by) is not propagated.
+- **Weak slight class.** The 71.8% recall for slight infection is the operationally important number for early warning. Satellite REDSI reports only a binary map.
+
+**Relevance to your mustard / LISS-IV work.**
+- LISS-IV has green (520–590), red (620–680) and NIR (770–860 nm) but **no red-edge band**. REDSI cannot be computed from LISS-IV, and of the three it needs, only red is available.
+- For a LISS-IV path, the analogue is limited to red/NIR/green indices (NDVI, GNDVI, RGR, VARIgreen), which this paper shows to be weaker (66.7–74.1% at regional scale).
+- That argues for Sentinel-2 (or AWiFS/Resourcesat-3 successors) for the red edge, possibly fused with LISS-IV for spatial detail.
+- The method transfers directly: simulate LISS-IV and Sentinel-2 bands from your mustard ASD spectra using the published SRFs.
+- Avoid the circular-threshold trap: fix the threshold on canopy or UAV data, or on half the field plots, before scoring.
+
+## 26. Verma, Negi, Annu, Kaur, Singh & Kumar (2023). Effect of weather variables on white rust disease of Indian mustard. *Int. J. Stat. Appl. Math.* SP-8(5):01–05 (file `31e858ce-Effect_of_weather_variables_on_white_rust…pdf`)
+
+**Question.** How do weather and sowing date drive white rust (PDI, AUDPC, apparent infection rate r) and yield in Indian mustard?
+
+**Data.**
+- BUAT Banda (UP), rabi 2020–21, a single season.
+- Four varieties (Ganga, Varuna, Giriraj, RH-0749) for the weather analysis.
+- Sowing-date trial: Varuna and Ganga sown 27 Oct, 7 Nov, 17 Nov and 27 Nov; RBD, 3 replicates, 5×3 m plots.
+- Weekly PDI (AICRP scale, McKinney formula). Weather from the on-farm observatory: Tmax, Tmin, RHmax, RHmin, rainfall.
+
+**Method.** Pearson correlation; multiple linear regression of PDI on the 5 weather variables per variety; AUDPC (Wilcoxson); Vanderplank's r.
+
+**Results.**
+- **Onset:** first symptoms at the 2nd standard meteorological week (about 12 WAS), with mean Tmax 20.3 °C, Tmin 7.6 °C, RHmax 99.6%, RHmin 66.3% and 9.75 mm rain.
+- **Spread:** exponential from 14 to 17 WAS at Tmax 21.7–29.5 °C, Tmin 9.4–14 °C and RHmax > 90%.
+- **Correlations:** PDI is positively correlated with Tmax (r 0.88–0.93) and Tmin, and negatively with RHmax and RHmin (r −0.73 to −0.91). Rainfall is not significant.
+- **Regression:** MLR R² 0.97–0.98.
+- **Sowing date:** 27 Oct sowing gives the lowest mean PDI (8.6–8.8%) and AUDPC (528–533). 27 Nov sowing gives PDI 17.8–18.7%, AUDPC 1126–1190 and a peak PDI of about 35%. Yield 21.2 → 13.5 q/ha (Ganga). Disease appears at 9 WAS in late sowings versus 12 WAS in the first sowing.
+
+**Limitations / critique.**
+- **Overfitted regression.** Five predictors on about 7–10 weekly points from one season leaves only 2–5 residual df. An R² of 0.98 is expected by construction and says nothing about prediction. There is no validation on another year or site.
+- **Weather is confounded with time.** Cumulative PDI rises monotonically while Tmax rises and RH falls through Jan–Mar. The "positive Tmax / negative RH" correlations largely encode calendar time, not biology. This is the same trap as the orchard-level weather in Lu 2025 (entry 15).
+- **Multicollinearity.** RH is negatively correlated with PDI, yet its MLR coefficients are positive. Signs flip between univariate and multivariate fits, so individual coefficients cannot be interpreted.
+- **Wrong modelling target.** Weekly PDI is cumulative and autocorrelated. The appropriate target is the weekly increment, or r, with lagged weather (cf. Chattopadhyay 2011, which used lags).
+
+**Use for your work.**
+- Sowing date is a strong, mappable risk factor: late-sown fields reach about 2× AUDPC. Sowing or emergence date can be retrieved from a Sentinel-2/LISS-IV NDVI time series (green-up date) and used as a covariate or prior in satellite disease maps.
+- It gives the weather window (Tmax about 20–29 °C, Tmin > 9 °C, morning RH > 90%) for timing UAV and satellite acquisitions, about 13–17 WAS.
+- Cite it as a risk driver, not as evidence that weather measures disease presence.
+
+## 27. Ram & Awasthi (2018). Comparative assessment of white rust disease in improved varieties of Indian mustard. *Int. J. Curr. Microbiol. App. Sci.* 7(5):1431–1438. doi:10.20546/ijcmas.2018.705.170 (file `429e5749-Disease_index.pdf`)
+
+**Question.** How do 9 improved *B. juncea* varieties differ in leaf PDI, staghead incidence and staghead severity under protected versus unprotected conditions?
+
+**Data.**
+- GBPUA&T Pantnagar, 2011–12 and 2012–13. Split-plot RBD with 3 replicates: varieties in main plots; protected (alternate Mancozeb 0.2% / Ridomil MZ 0.25% weekly) versus unprotected in sub-plots.
+- Leaf PDI at 80, 90, 100 and 110 DAS from 15 random leaves per treatment, using the **0–6 scale** (Conn et al. 1990): 0 = none, 1 = 1–5%, 2 = 6–10%, 3 = 11–20%, 4 = 21–30%, 5 = 31–50%, 6 = > 50% of leaf area with pustules.
+- PDI = Σratings × 100 / (n × 6), after Wheeler 1969.
+- Staghead incidence (% of plants) and severity (% of racemes) recorded one week before maturity.
+
+**Results.**
+- Unprotected PDI at 110 DAS (2011–12): 54–83%. PR-2006-14 is the most susceptible; NDRE-4 is lowest on leaves (54%).
+- PRB-2008-5, PRE-2009-12 and PRB-2004-3-4 are relatively tolerant in 2012–13 (about 50%).
+- Staghead incidence 1–23%, with no staghead in protected plots. Leaf susceptibility and staghead susceptibility rank differently: NDRE-4 has high leaf PDI in 2012–13 but the lowest staghead severity.
+
+**Limitations / critique.**
+- **Coarse PDI.** With 15 leaves on a 7-class scale, PDI takes very few distinct values (8.33, 54.15, 62.48… recur across varieties), which limits resolution of varietal differences.
+- **Data-integrity flags.**
+  - 2012–13 staghead *incidence* values duplicate the 2011–12 *severity* values almost exactly (8.30, 13.11, 3.74, 15.05…).
+  - In 2011–12 protected plots, PDI goes from 8.33 at 100 DAS to 0 at 110 DAS, which is implausible for a cumulative rating unless leaves were shed.
+  - Treat the tables with caution.
+- **Protection was incomplete in 2012–13.** Protected-plot PDI was 33–40% at 110 DAS, so "protected" is not "healthy".
+
+**Use for your work.**
+- The **protected/unprotected split-plot of the same variety** is the cleanest way to get paired healthy-versus-diseased canopies for spectral work. It removes the cultivar and phenology confounds that plague satellite studies (Zheng 2018, entry 25).
+- Use the 0–6 Conn scale with % area classes for ground truth. Record more leaves, or use image-based % area, to get a continuous target.
+- Leaf PDI and staghead are partly decoupled. A leaf-level spectral model will not predict staghead (inflorescence), which needs separate canopy-top or pod-stage sensing.
+
+## 28. Dev, Daniel, Upadhyay & Tewari (2019). Pathogenicity diversity in *Albugo candida* isolates causing white rust disease in rapeseed-mustard. *Int. J. Curr. Microbiol. App. Sci.* 8(12):621–627. doi:10.20546/ijcmas.2019.812.081 (file `ab55ebe3-Devanshu_Dev_et_al_species_to_be_innoculated.pdf`)
+
+**Question.** Do 44 Indian *A. candida* isolates (17 states, 10 hosts) differ in symptom type on a common susceptible cultivar?
+
+**Method.**
+- Glasshouse inoculation on *B. juncea* cv. Varuna. The protocol is directly reusable for controlled experiments:
+  - Sporangial suspension 2.5×10⁵ zoosporangia/mL, chilled overnight at 10 °C to release zoospores.
+  - 10 µL per cotyledon lobe at 7–8 DAS.
+  - 72 h dark at > 90% RH and 18 ± 2 °C, then glasshouse at 18 ± 2 °C and > 80% RH.
+  - Symptoms appear at 10–15 DAI.
+- Scored: pustule pattern (5 classes), pustule diameter (10 leaves, DMRT) and colour.
+
+**Results.**
+- All isolates produced creamy-white pustules, 0.5–2.5 mm (mean 1.59 mm).
+- Five pattern groups: separate circular (9), coalesced circular (16), scattered pin-head (12), restricted to veins (4), and veins plus separate/coalesced (3).
+- Includes IARI New Delhi isolates (Ac-VND on Varuna, Ac-PbND on Pusa Bahar, Ac-BcND on *B. carinata*).
+
+**Limitations / critique.**
+- Symptomatology only. There is no differential host set, latent-period or aggressiveness measure, so "pathotypes" from pustule pattern alone are speculative.
+- Inconsistencies: the text says 33 isolates were grouped, the table sums to 44, and Ac-VMP appears in two groups.
+- Pustule sizes are recorded in 0.5 mm steps, so DMRT on them is crude.
+
+**Use for your work.**
+- Pustule pattern (scattered pin-head versus coalesced) changes the fraction of leaf area covered at the same pustule count. That alters the leaf spectral signal and the per-pixel abundance at UAV GSD.
+- If you inoculate, use a local isolate (e.g. the IARI/Delhi ones) and report it. Spectral thresholds calibrated on one isolate type may shift elsewhere.
+- Symptoms appear first on the **abaxial (lower) leaf surface**, which is another reason nadir sensors see white rust late (see entry 24).
+
+## 29. Mehta (2019/2020). Development of prediction models for the management of rapeseed-mustard diseases – current scenario. *Plant Disease Research* 34(2):81–. doi:10.5958/2249-8788.2019.00018.0 (file `47d28d6a-Development-of-prediction-models…pdf`)
+
+**Type.** Review / presidential address (CCS HAU Hisar). It covers disease-progress growth models and weather-based prediction models for the 5 major rapeseed-mustard diseases.
+
+**Key content.**
+- **Growth-curve models:** exponential, monomolecular, logistic, Gompertz and Weibull, with linearised forms and R snippets for fitting disease-progress curves.
+- **Conducive weather:**
+  - Alternaria blight: Tmax 20–25 °C, Tmin about 15 °C, RHmorning > 90%, RHevening > 50%. Another study: Tmax 18–27 °C, Tmin 8–12 °C, RHmor > 92% in the *preceding week*.
+  - White rust: Tmean > 15 °C, RH > 65%, intermittent rain. Leaf severity is correlated with afternoon RH > 40%. Staghead is linked to Tmax 20–29 °C, 2–6 h/day sunshine and up to 161 mm rain at flowering.
+  - Downy mildew: 15–20 °C; leaf wetness 4–6 h at 20 °C or 6–8 h at 15 °C.
+  - Powdery mildew: 16–28 °C, RH < 60%, dry Feb–Mar.
+  - Sclerotinia: RH > 80%, Tmax ≤ 25 °C, Tmin 5–12 °C.
+- **Models:**
+  - Autoregressive weekly models, e.g. ALT_next = f(ALT_current, ALT_previous, weather).
+  - Gompertz-based prediction (2006).
+  - Multi-location work (Chattopadhyay et al. 2005: 8 locations × 10 sowing dates on Varuna) predicting crop age at first appearance about 1 week ahead.
+  - Variety- and location-specific regression (Mehta et al.).
+
+**Critique.**
+- The author concedes models fitted at one location often fail elsewhere, and calls for multi-year, multi-location validation and for including variety, pathotype and microclimate.
+- Most reported R² values are in-sample fits on weekly series. The time-confounding issue of entry 26 applies.
+- There is no remote-sensing component.
+
+**Use for your work.**
+- This is the epidemiological layer of your framework: weather-driven risk models give the *prior* (when and where disease is likely). Remote sensing gives the *observation* (where it actually is).
+- A Bayesian or ensemble combination, with weather risk × spectral evidence, is a defensible novel step for ISRO and IARI work.
+- Lagged (preceding-week) weather terms and autoregressive disease terms are the standard; any satellite-plus-weather model should use them, not same-week weather.
+
+## 30. Guo, Huang, Dong, Ye, Ma, Liu, Wu, Ren, Ruan & Geng (2021). Wheat yellow rust detection using UAV-based hyperspectral technology. *Remote Sensing* 13:123. doi:10.3390/rs13010123 (file `5f89566d-remotesensing-13-00123_3.pdf`) — *prep-doc study*
+
+**Question.** At field scale, do UAV hyperspectral vegetation indices (VIs), GLCM texture features (TFs) or both best estimate yellow rust DI across infection stages? What spatial resolution is optimal?
+
+**Data.**
+- Langfang (Hebei), cv. Mingxian 169 (susceptible).
+- **Three plots of 220 m² each:** two inoculated (A, B; NY/T 1443.1 protocol) and one healthy (C). All plots had the same N and water.
+- Cubert UHD 185 snapshot hyperspectral camera (450–950 nm, 4 nm) on a UAV at 30 m: **1.2 cm GSD**, pan-sharpened.
+- Six flights (7, 16, 23, 30, 36 and 42 DPI), 24 samples per flight (8 healthy + 16 inoculated), giving 144 samples (57 healthy, 87 infected).
+- DI from 40 plants per 1 m² sample. Sample ROI = 50×50 pixels.
+- Images **resampled** to 3, 5, 7, 10, 15 and 20 cm.
+
+**Method.**
+- Candidate VIs: NDVI, SIPI, PRI, NPCI, PSRI, PhRI, RVSI, TCARI, ARI, MSR, MCARI, YRI, GI, TVI, NRI.
+- TFs: 8 GLCM statistics × 3 bands.
+- Correlation filter; the top 5 VIs (NDVI, SIPI, PRI, PSRI, MSR) and top TFs are kept.
+- PLSR per stage (early = 7 and 16 DPI, mid = 23 and 30 DPI, late = 36 and 42 DPI; n = 48 each), validated by **LOOCV**.
+
+**Results.**
+
+| Model | Early | Mid | Late |
+|---|---|---|---|
+| VI | ≤ 0.5 | best R² 0.75 (15 cm; 0.69–0.75 at most GSDs) | ~0.6 |
+| TF | weak (R² as low as 0.28) | 0.65 | 0.82 |
+| VI + TF | 0.55 (10 cm) | 0.79 (15 cm; 0.76 at 10 cm) | **0.88** (10 cm) |
+
+- **Effect of GSD:** VI accuracy is nearly insensitive to GSD, but TF accuracy depends strongly on it. The authors call **~10 cm** optimal for VI+TF.
+- **Interpretation:** VIs capture internal pigment changes early and mid; texture captures visible pustule and stripe patterns only once symptoms show.
+
+**Contribution.**
+- The canonical "UAV hyperspectral VI + texture, stage-wise" yellow rust paper; the UAV level of your 4-level chain.
+- It shows texture adds value late, and that the best GSD is not the finest one.
+
+**Limitations / critique.**
+- **Plot = class confound.** All healthy samples come from one plot (C) and all infected from two (A, B). Any plot-level difference (soil, edge, sowing, illumination across the swath) is perfectly aliased with disease. With n = 3 plots, the effective replication for health status is about 1 versus 2.
+- **Pseudo-replication in LOOCV.** Leaving out one sample keeps its neighbours from the same plot and date (and the same sample location on the other date of the stage) in training. Grouped CV by plot or date was needed (Roberts 2017, entry 7).
+- **Resampled, not flown, resolutions.** Pixel-aggregated images ignore real changes in sensor MTF, BRDF and mixing with altitude. Zhang 2020 (entry 12) showed flown and resampled GSD can differ. The authors list this as a limitation.
+- **"Optimal 10 cm" is within noise.** Mid-stage accuracy is 0.79 at 15 cm versus 0.76 at 10 cm, and there is an unexplained dip at 7 cm (0.53 for VI). With n = 48 and LOOCV, differences of about 0.03–0.05 R² are not meaningful; no CIs or repeated CV are reported.
+- **Selection leakage.** Feature screening by correlation with DI is done on all samples before LOOCV.
+- **Narrow conditions.** One cultivar, one season, inoculated (high-pressure) plots; no confounding stresses.
+
+**Use for your mustard pipeline.**
+- Plan for ≥ 3 healthy and ≥ 3 diseased plots in a randomised layout (e.g. the protected/unprotected split-plot of entry 27) so that plot is not class.
+- Fly at 2–3 real altitudes rather than resampling.
+- Expect texture to help mainly for late or visible symptoms: Alternaria lesions are larger and more textured than white rust pustules. VIs (PRI, PSRI, SIPI) carry the early signal.
+- At a UAV GSD of about 10 cm, an Alternaria lesion of a few mm is sub-pixel, so detection is spectral mixing, not object detection.
+
+## 31. Chattopadhyay, Agrawal, Kumar, Meena, Faujdar, Chakravarthy, Kumar, Goyal, Meena & Shekhar (2011). Epidemiology and development of forecasting models for white rust of *Brassica juncea* in India. *Archives of Phytopathology and Plant Protection* 44(8):751–763. doi:10.1080/03235400903458571 (files `63b2f5d9-…` and `667ded8c-…_1.pdf`, identical)
+
+**Question.** Can weather-based models forecast, a few weeks after sowing, (Y1) crop age at first white rust appearance, (Y2) crop age at peak severity and (Y3) peak leaf severity or staghead count?
+
+**Data.** This is the most substantial white rust epidemiology dataset in India.
+- NRCRM Bharatpur, IARI New Delhi and CSKHPKV Kangra; 9 rabi seasons (1999–2000 to 2007–08).
+- cv. Varuna plus a local cultivar (Rohini, BIO-902, RCC-4).
+- **10 weekly sowing dates** (1 Oct – 3 Dec); plots 1.5 × 5 m; natural infection only, with no disease control.
+- PDS on leaves and pods, scored twice a week on 10 tagged plants using the Conn et al. 1990 scale.
+- Weather: Tmax, Tmin, morning (07:00) and afternoon (14:00) RH, sunshine and wind; leaf wetness from an AWS at Bharatpur.
+
+**Method.**
+- IASRI composite weather indices: z_i = Σ_w r_iw·x_iw, i.e. weekly weather weighted by its correlation with Y, summed from the pre-sowing week up to the forecast week. Interaction indices z_ij are built the same way.
+- Stepwise MLR per location × cultivar, fitted on years 1–8. Year 9 (2007–08) is used for "validation" (paired t-test).
+
+**Results.**
+- **Timing:** first leaf symptoms at 36–131 DAS (typically about 50–57 DAS); stagheads at 60–123 DAS. Never before 36 DAS.
+- **Sowing date:** later sowing means more disease. Peak leaf severity in 2002–03 at Bharatpur (Varuna) rose from 0% for 1 Oct sowing to 34.7% for 3 Dec sowing.
+- **Leaf severity is favoured by:** afternoon RH > 40%, morning RH > 97%, mean RH > 72%, mean T > 10 °C, Tmax 16–24 °C.
+- **Staghead is favoured by:** Tmax 20–29 °C, Tmin > 12 °C, morning RH > 97%.
+- **Leaf wetness:** more than 10 h of leaf wetness in the preceding 3 days favours both.
+- **Models:** location- and cultivar-specific models have R² 0.67–0.99. Y1 can be predicted from about week 4–5 after sowing (≥ 1 week before onset).
+- **Transferability failed:** a common Varuna model across locations had low R² and was dropped. Staghead-timing models also had low R².
+
+**Contribution.**
+- The reference forecasting framework for mustard white rust from ICAR (NRCRM, IASRI, IARI).
+- It establishes the weather thresholds and the strong sowing-date effect. The weighted weather index method is widely reused in Indian forewarning systems.
+
+**Limitations / critique.**
+- **The validation is not independent.** The authors state that, out of the candidate models fitted in the initial years, *only those whose predictions matched the 2007–08 observations closely are presented*. Choosing models on the validation year turns it into a selection set, which explains near-perfect residuals of 0–2 days in Tables 5–6. A true hold-out year (or leave-one-year-out) was needed.
+- **Circular weights.** The index weights r_iw are correlations computed on the same training data, and stepwise selection follows. Both inflate R², with roughly 8 seasons × 10 sowings per model and strongly autocorrelated sowings.
+- **No spatial transfer.** The models are location- and cultivar-specific, and the common model failed. This argues against applying them at satellite scale without local recalibration.
+- **Reporting inconsistency.** The text says models were built "using data of the initial 8 years" but later "each of the 4 initial years".
+
+**Use for your work.**
+- Sowing date gives a 0 → 35% gradient in peak severity: retrieve it from the satellite NDVI time series and use it as a risk covariate.
+- The thresholds (morning RH > 97%, afternoon RH > 40%, Tmax 16–24 °C, > 10 h leaf wetness over 3 days) can define a daily infection-risk layer from IMD gridded or ERA5-Land data. This is the "weather prior" in a Bayesian satellite + weather fusion.
+- Validate any such model with leave-one-year-out and leave-one-site-out CV, which are exactly the failures above.
+- Timing: leaf symptoms appear from about 50 DAS, so schedule UAV and satellite acquisitions between about 50 and 110 DAS. Stagheads (60–123 DAS) need a pod or inflorescence-stage acquisition.
+
+## 32. Bal & Kumar (2014). Studies on the epidemiology of white rust and Alternaria leaf blight and their effect on the yield of Indian mustard. *African J. Agric. Res.* 9(2):302–306. doi:10.5897/AJAR2013.7352 (file `a494842d-epidemology_of_white_rust.pdf`)
+
+**Design.**
+- PAU RRS Gurdaspur (Punjab), rabi 2011–12, one season, cv. RLM 619.
+- 10 plots, sprayed versus unsprayed, for yield loss.
+- PDI on a 0–5 scale (Wheeler formula); simple correlation with weekly weather.
+
+**Results.**
+- White rust appeared at **42 DAS** (late December) and Alternaria leaf blight at about 61 DAS.
+- Progress was slow until about 11 WAS, then rapid, peaking around 16 WAS (mean Tmax about 23 °C, RH > 75%).
+- Both diseases are favoured by mean T of about 11–18 °C with RH > 70%. PDI is positively correlated with Tmax and Tmin, and negatively with RH and rain.
+- Yield loss from both diseases combined is **about 36%**.
+
+**Critique.**
+- One season, one site, simple correlations: the same time-confounding as entry 26.
+- Yield loss mixes white rust and Alternaria and cannot be attributed to either.
+
+**Use.**
+- Adds timing for Punjab: white rust onset about 6 weeks after sowing, Alternaria about 3 weeks later.
+- **The two diseases overlap in time.** A spectral classifier for mustard must handle co-infection, or at least treat "disease present" as a combined class, before attempting disease-specific discrimination.
+- The about 36% combined loss is a useful headline figure for motivating the work.
+
+## 33. Baranowski, Jedryczka, Mazurek, Babula-Skowronska, Siedliska & Kaczmarek (2015). Hyperspectral and thermal imaging of oilseed rape (*Brassica napus*) response to fungal species of the genus *Alternaria*. *PLoS ONE* 10(3):e0122913. doi:10.1371/journal.pone.0122913 (file `a4a5ae0e-Hyperspectral_and_Thermal_Imaging_of_Alternaria_Mustard.pdf`)
+
+**Question.** Can thermal imaging (8–13 µm) and VNIR + SWIR hyperspectral imaging detect *Alternaria* infection early in *B. napus*? Can they tell the days after inoculation (DAI) and the *Alternaria* species apart?
+
+**Data.**
+- Glasshouse, cv. Monolit (tissue-culture-derived, so very uniform), 6-week plants at the 3rd-leaf stage. Four replicates × 14 pots.
+- Spray-inoculated with 2 isolates each of:
+  - *A. brassicae* (the main Alternaria blight pathogen of mustard; 1×10⁵ spores/mL),
+  - *A. brassicicola* and *A. alternata* (5×10⁵ spores/mL),
+  - non-host *A. dauci*,
+  - plus water controls.
+- 72 h at 85% RH. Disease severity on a 0–9 scale at 3, 7, 14 and 21 DAI.
+- **Thermal:** FLIR SC620 (640×480, NETD 40 mK), 20 leaves per class × date, measured at 21 °C and 70% RH.
+- **Hyperspectral:** SPECIM V10E (400–1000 nm, 6.8 nm) and N25E (1000–2500 nm, 10 nm) line scanners over **excised leaves** on a conveyor, under halogen diffuse light.
+- 279 leaf-mean spectra resampled to 61 channels (430–2376 nm, about 32 nm steps). Savitzky–Golay 2nd derivative.
+
+**Method.**
+- Eight Weka classifiers: NB, simple logistic, SVM, LibLINEAR, BNN/MLP, functional trees, RF and J48.
+- 251 spectra for training/testing (10× random CV) and 28 for validation.
+- Temperature: pixel-distribution statistics per class.
+
+**Results.**
+- **Disease course:** no symptoms at 3 DAI. At 7 DAI about 25% of plants were symptomatic with host species (severity about 0.5). At 14 DAI 90–100%; at 21 DAI severity 5.6–5.9 with yellowing and wilting. *A. dauci* gave only traces.
+- **Thermal:** at 7 DAI infected areas are **cooler** irregular patches with a wider temperature range and a lower median than at 3 DAI. Distributions are non-normal. *A. dauci* differed from the host species.
+- **Spectral:**
+  - Lesion versus healthy tissue differs most in VIS at **545–700 nm** (chlorophyll and red edge) and, most strongly, in **SWIR and the water bands (about 1470 and 1900 nm)**.
+  - 740–1250 nm differs between treatments.
+  - 1400–2400 nm separates the *A. dauci* (non-host) response.
+- **Classification:**
+  - DAI: BNN about 90.5% (training/testing), 93.3% on the validation set; RF lowest at about 75%.
+  - Species (5 classes including control): BNN 80.5% (training/testing), with other classifiers much lower on validation (some about 53%). Per-class accuracy: control 84%, other species 72–86%.
+
+**Contribution.**
+- The only paper in the set imaging *A. brassicae* on a *Brassica* host across VNIR, SWIR and thermal.
+- It gives leaf-level evidence for the chlorophyll/red-edge and SWIR/water signals of Alternaria lesions, plus a thermal response, which are the first two levels of your chain.
+
+**Limitations / critique.**
+- **Not early detection in the presymptomatic sense.** The claim of "early" detection rests mostly on 7 DAI, when symptoms were already visible on about 25% of plants. There is no presymptomatic test at 3 DAI against controls.
+- **DAI classification is confounded with leaf age.** All plants age between measurement days, so separating "3 versus 7 versus 14 versus 21 DAI" may partly be separating leaf age, and severity at 14–21 DAI is obvious. This is not evidence of infection-stage sensing.
+- **Pseudo-replication.**
+  - Thermal statistics pool about 10⁶ pixels from 20 leaves, so significance tests are trivially passed. The unit should be the leaf or plant.
+  - Spectral CV is random over leaves, so leaves from the same plant or pot can fall on both sides of a split.
+  - The 28-spectrum validation set is too small: about ±10% CI.
+- **Lab artefacts.** Excised leaves under halogen light. The **water bands that separate best (1450 and 1940 nm) are unusable in the field and from space** because of atmospheric water vapour. Excision also starts dehydration, which shifts the SWIR signal.
+- **Thermal confounds.** Leaves were measured at constant 21 °C and 70% RH, with no leaf energy-balance normalisation (despite citing it) and no reference surfaces. Cooler lesions at 7 DAI (from membrane leakage or evaporation) can reverse to warmer once tissue is necrotic or stomata close. The sign is stage-dependent, so a single threshold is unsafe.
+
+**Relevance to your mustard work.**
+- The VIS signal (545–700 nm) matches the Alternaria bands from Shukla 2023 for mustard (entry 23: 636–693, 717–728 and 757–769 nm). The two are complementary: Shukla adds red-edge and NIR specifics; Baranowski adds SWIR.
+- For satellite transfer, use the SWIR windows outside water absorption (about 1550–1750 and 2050–2350 nm; Sentinel-2 B11 and B12). LISS-IV has no SWIR, but AWiFS/LISS-III do (1.55–1.70 µm), at coarser resolution.
+- Thermal is plausible at UAV level but needs CWSI-type normalisation (wet/dry references, air temperature, VPD; see Leinonen & Jones 2004, entry 1). A sign change with lesion stage is expected.
+- **Design lesson:** a presymptomatic claim needs measurements at 1–4 DAI against same-age controls, with the plant as the CV group.
+
+## 34. Liu L., Dong, Huang, Du & Ma (2020). Monitoring wheat Fusarium head blight using unmanned aerial vehicle hyperspectral imagery. *Remote Sensing* 12:3811. doi:10.3390/rs12223811 (file `64bfc9e6-remotesensing-12-03811-v2.pdf`) — *prep-doc study*
+
+**Question.** Can UAV hyperspectral imagery separate slightly from severely FHB-infected wheat canopies at field scale?
+
+**Data.**
+- Lujiang County, Anhui; one 5000 m² field with uniform cultivar and management; natural infection.
+- UAV hyperspectral camera (UHD-type snapshot, 125 bands) at 60 m: 4 cm GSD. Flown 3 and 8 May 2019 (grain filling).
+- **50 plots of 1 m²** (60 × 60 cm canopy area), flagged.
+- Ground truth: ratio of infected plants, from which plots are binarised as **slight (< 30%) versus severe (> 30%)**. There is **no healthy class**.
+
+**Method.**
+1. SVM land-cover mask (OA about 87%) to keep wheat-canopy pixels.
+2. Plot mean of a 15 × 15 pixel window.
+3. Features: original bands, VIs and texture (GLCM, LBP).
+4. Univariate ROC/AUC per feature with optimal thresholds; backward feature selection with AIC.
+5. BP neural network with simulated-annealing weight optimisation, compared against PLSR, FLDA, LR, RF and SVM.
+6. Validation: 80/20 splits repeated 100×; a separate "test set" of **central pixels of the same plots**.
+
+**Results.**
+- Red-region bands are most informative.
+- **MCARI alone gives AUC = 1.0 (SD 0.0)**; texture is moderate and most variable.
+- Improved BPNN reaches OA **98%** on the test set (49/50 per class). FLDA, RF and SVM tie lower; PLSR 91%; LR is worst.
+
+**Contribution.** The UAV hyperspectral FHB study cited in the prep doc. It points to chlorophyll-absorption indices (MCARI, red band) for head-blight severity at grain filling.
+
+**Limitations / critique.** This is one of the weakest validations in the set.
+- **The test set is not independent.** "Test" samples are central pixels of the very plots whose 15 × 15 means trained the model. The same canopy and label appear in both, so the 98% is essentially a resubstitution accuracy.
+- **Perfect univariate separation** (MCARI AUC = 1.0) with n = 100 (50 plots × 2 dates, 5 days apart) from one field suggests the two classes differ in something systematic beyond FHB. Severe plots may cluster spatially, by earlier maturity or by senescence. No spatial map of plot classes is given.
+- **No healthy class, binary threshold at 30%.** Separating slight from severe at grain filling is easier and less useful than detecting presence. Head blight also coincides with natural ear senescence and yellowing.
+- **Incidence, not severity.** The label counts infected plants, not the bleached-spikelet fraction.
+- The SA-BPNN "improvement" over RF/SVM (98% versus about 94–96%) is 1–2 samples out of 100, not significant.
+
+**Use for your work.**
+- Head and pod diseases (FHB here; mustard **staghead** from white rust, and Alternaria on siliquae) are visible from nadir in a way lower-leaf infections are not. A pod-stage UAV flight is worth planning.
+- Do not reuse its validation design. Hold out whole plots, or better, spatial blocks.
+
+## 35. Yu R., Luo, Zhou, Zhang, Wu & Ren (2021). Early detection of pine wilt disease using UAV-based hyperspectral imagery and ground-based spectra (Chinese pine, *Pinus tabulaeformis*). *Forest Ecosystems* 8:44. doi:10.1186/s40663-021-00328-6 (file `f03bb088-s40663-021-00328-6.pdf`) — *prep-doc study (ASD + UAV at the same site)*
+
+**Question.** Can ground spectra and UAV hyperspectral data classify four pine wilt disease (PWD) stages at the tree level (healthy, early, middle, serious)? Which feature family works best?
+
+**Data.**
+- Liaoning, 3 plots, 218 trees: 76 healthy, 54 early, 47 middle, 41 serious. PWN confirmed by the Baermann funnel on a sample of discoloured trees.
+- **Stage assigned visually** from needle colour (dark green → slightly yellow → yellow-brown → reddish-brown), resin flow and vigour, by majority vote of 4 people.
+- Chlorophyll (CCM-300) and water content measured per tree.
+- **Ground:** ASD FieldSpec 4 on representative branches, 12–17 Aug 2019.
+- **UAV:** 281-band VNIR hyperspectral camera (400–1000 nm, 2.1 nm), 18 Aug 2019. Crowns segmented by object-based segmentation plus manual ROIs; shadowed and overlapping crowns discarded, leaving **121 of 218 trees**.
+
+**Method.** RF with VIs, red-edge parameters (REP, SDR, etc.), moisture indices (ground only, since SWIR is needed) and combinations. Ground data used a split; UAV used 10-fold CV on all 121 trees. MDA importance.
+
+**Results.**
+- **Ground, 4 stages:** all features OA 80.2% (κ 0.73); REPs 79.3%; VIs 75.2%; MIs 74.4%.
+- **Healthy versus early (ground):** REPs best, OA 80.3%, but κ only 0.58.
+- **UAV, 4 stages:** combined features OA 74.4% (κ 0.66). Healthy versus early: REPs 71.7%, **κ 0.40**.
+- **Top variables:** green-peak height (ground) and red-edge derivative sum (UAV). REPs > VIs > MIs.
+
+**Contribution.**
+- One of the few studies to compare **ground ASD and UAV hyperspectral data on the same trees and dates**, which is the leaf/canopy → UAV link in your chain.
+- It quantifies the accuracy lost on scaling up (about 6 points OA; healthy-versus-early κ falls from 0.58 to 0.40) and confirms the red edge as the most transferable early signal.
+
+**Limitations / critique.**
+- **"Early" is not presymptomatic.** Early-stage trees are defined by *slightly yellowed needles*, so the classifier predicts a visually scored colour from spectra. That is partly circular, and it is not detection before visible change.
+- **Selection bias in the UAV set.** 45% of trees were dropped (overlap and shadow), probably not at random: larger, isolated or dead crowns survive segmentation.
+- **Weak healthy-versus-early agreement** (κ 0.40 from UAV) is the operationally relevant number, and the authors concede it needs improvement.
+- **Spatial dependence.** Random CV over trees in 3 plots, where infected trees cluster (vector spread), means spatially autocorrelated samples. Plot-wise CV would be fairer.
+- **No SWIR on the UAV**, so the water signal (a key PWD mechanism) was unavailable at the UAV level. The feature sets therefore differ between scales.
+- Single date.
+
+**Use for your work.**
+- A good template for the canopy → UAV comparison: same plants, consecutive days, with accuracy loss reported per feature family. Do this for mustard, with paired ASD and UAV measurements on the same tagged plots.
+- Expect κ for early versus healthy to fall noticeably from ground to UAV.
+- Red-edge parameters (REP, SDR) are the most robust early features across scales, consistent with Zheng 2018 (entry 25) and Shukla 2023 (entry 23).
+
+## 36. Juneja, Dhaliwal & Srivastava (2025). Healthy–Disease Mustard Leaf Set (HDMLS): a dataset for mustard disease detection. *J. Information Systems Engineering & Management* 10(18s) (file `d8d19828-mustard_disease_detection.pdf`)
+
+**What it is.**
+- An RGB field-photo dataset of *B. juncea* leaves (Haryana/NCR region; about 350 person-hours of smartphone and camera photography).
+- 2889 images in 5 classes: **white rust early, middle and late stage; Alternaria blight; healthy**. Augmented to 5663.
+- 80/20 split. ResNet-50, Xception and DenseNet trained for 20 epochs and compared on HDMLS and PlantDoc.
+
+**Results.** ResNet-50 and Xception reach accuracy 0.88. ResNet-50 has mAP 0.70 and mIoU 0.52; DenseNet 0.84 accuracy, mIoU 0.35.
+
+**Critique.**
+- **Labelling expertise and protocol unstated.** There is no plant pathologist verification and no stage criteria for "early/middle/late" white rust (no link to the Conn 0–6 scale of entry 27).
+- **Augmentation before the split?** The paper reports the augmented total (5663) and then an 80/20 split. If augmented copies of the same leaf land in both train and test, accuracy is inflated. Not clarified.
+- **Probably image-level random split.** Multiple photos of the same plant or field on the same day leak across sets. No site or date hold-out.
+- mAP and mIoU are reported without box or mask annotation details.
+- Accuracy of 0.88 on 5 classes is modest, but not comparable to anything without a proper protocol.
+
+**Use for your work.**
+- **Directly relevant:** one of the few public mustard datasets with white rust stages and Alternaria. It could serve as a symptom-stage reference at leaf level (level 1 of your chain) or for an RGB smartphone ground-truth app.
+- If you use it, re-split by acquisition session or field, and report the expert-validated subset.
+- RGB leaf photos say nothing about canopy reflectance. Pair them with ASD and hyperspectral measurements to link visual stage to spectral stage.
+
+## 37. Revill, Florence, MacArthur, Hoad, Rees & Williams (2020). Quantifying uncertainty and bridging the scaling gap in the retrieval of leaf area index by coupling Sentinel-2 and UAV observations. *Remote Sensing* 12:1843. doi:10.3390/rs12111843 (file `e72007ad-remotesensing-12-01843-v2.pdf`) — *prep-doc study (the UAV-as-bridge template)*
+
+**Question.** Can UAV data, with bands matching Sentinel-2, act as an intermediate scale for calibrating Sentinel-2 LAI retrievals, compared with calibrating Sentinel-2 directly from ground plots?
+
+**Data.**
+- Two commercial winter-wheat farms in SE Scotland, 2017/18. 80 ground LAI points (SunScan, 3 replicates in a 2 m square, bias-corrected against destructive leaf-area-meter samples) over several growth stages.
+- **MAIA multispectral camera with 9 band-pass filters matched to Sentinel-2 B1–B9**, about 4.7 cm GSD resampled to 5 cm, reflectance-panel calibration.
+- Six cloud-free Sentinel-2 L2A images within **±5 days** of the UAV flights, used at native 20 m.
+
+**Method.**
+1. Compare CI_red-edge from UAV (aggregated to the 20 m grid) and from Sentinel-2, per growth stage.
+2. GPR with only B5 (705 nm) and B8a (865 nm), chosen from earlier work.
+3. **Single-stage:** ground LAI → Sentinel-2 20 m reflectance.
+4. **Two-stage:** ground LAI → UAV GPR model (1 m window) → UAV LAI map aggregated to 20 m → train the Sentinel-2 GPR on those many 20 m UAV-LAI pixels.
+5. Random 40/40 split of the 80 ground points for calibration and validation.
+
+**Results.**
+- **Platform agreement grows with canopy closure.** UAV versus Sentinel-2 CI_red-edge R² rises from 0.32 at stem elongation to 0.75 at milk development.
+- **Systematic offset.** UAV CI_red-edge is always higher (mean NRMSE 27%), and UAV within-field CV (17%) exceeds Sentinel-2 (12%).
+- **LAI retrieval:** single-stage Sentinel-2 calibration R² 0.29 (NRMSE 17%); **two-stage R² 0.88 (NRMSE 8%)**. Errors and biases fall by more than 50%. The two-stage model explains about 3× more variance among 20 m pixels.
+- **Mechanism:** ground points sample 2–3 m heterogeneity non-randomly. The UAV supplies wall-to-wall, area-matched training targets for each 20 m pixel.
+
+**Contribution.**
+- The methodological backbone of your step "UAV → satellite": use UAV maps, calibrated on ground plots, to train satellite models at the satellite's own pixel support. This removes the point-versus-pixel scale mismatch.
+- A sensor with spectrally matched bands removes band-definition differences, leaving only scale and illumination effects.
+
+**Limitations / critique.**
+- **LAI is a continuous, spatially smooth variable;** disease is patchy and low-prevalence. Aggregating a UAV disease map to 20 m (or LISS-IV 5.8 m) dilutes foci. Expect the two-stage gain to be smaller and threshold-dependent for disease.
+- **Constant UAV–Sentinel-2 bias** (CI_red-edge 27% higher from UAV) means radiometric and BRDF differences remain. The UAV-to-satellite step needs cross-calibration, not just aggregation.
+- **±5-day mismatch** between UAV and Sentinel-2 is tolerable for LAI but not for fast-moving epidemics, where severity can double in a week (e.g. white rust r ≈ 0.1–0.3/week; entry 26).
+- **Validation is light.** n = 40 validation points; random split across farms and dates (no farm-wise or date-wise hold-out); one season. It is not fully clear whether the two-stage validation compares Sentinel-2 to ground LAI or to UAV-derived LAI at 20 m. If the latter, part of the gain is shared-model agreement. Check Section 2.4 before quoting R² 0.88.
+- Early growth stages, when canopy cover is low and the soil background is high, give poor cross-scale agreement. That is exactly when early disease detection is wanted.
+
+**Use for your mustard pipeline.**
+- Fly a multispectral camera with LISS-IV-like and Sentinel-2-like bands (e.g. MicaSense RedEdge-MX or Parrot Sequoia, whose bands roughly match green/red/red-edge/NIR) close to the satellite overpass, ideally the same day.
+- Use the UAV disease-index or severity map as the training target at the 5.8 m (LISS-IV) or 10–20 m (Sentinel-2) pixel level. Report the cross-platform bias.
+- Expect better agreement after mustard canopy closure (flowering to pod), which coincides with the main white rust and Alternaria window.
+
+## 38. Mishra, Kolte, Nashaat & Awasthi (2009). Pathological and biochemical changes in *Brassica juncea* (mustard) infected with *Albugo candida* (white rust). *Plant Pathology* 58:80–86. doi:10.1111/j.1365-3059.2008.01939.x (file `5e8adab2-Plant_Pathology_-_2009_-_Mishra…pdf`)
+
+**Design.**
+- GBPUA&T Pantnagar with Rothamsted. Controlled-environment inoculation of 6 *B. juncea* genotypes: susceptible Varuna and Kranti, plus resistant or moderate EC-399296, EC-399299, EC-399301 and EC-399313.
+- Two stages: cotyledon and true leaf.
+- Measured: incubation period, pustule type, sporulation, DI (0–100%), and leaf protein (Lowry), total phenols (Folin–Ciocalteu), and total, reducing and non-reducing sugars at several days after inoculation.
+
+**Findings.**
+- Protein content is **highest in the most susceptible genotypes** (Varuna at cotyledon stage, Kranti at true leaf) and lowest in resistant EC lines. Protein is generally higher in uninoculated than inoculated cotyledons.
+- Phenols and sugars are generally **negatively** correlated with DI, but inconsistently when DI differences are small.
+- Resistance shows as longer incubation, smaller or fewer pustules and lower sporulation.
+
+**Critique.** Controlled environment only; few genotypes; correlations across 6 genotypes (tiny n); constitutive versus induced changes only partly separated.
+
+**Relevance to remote sensing.**
+- White rust alters leaf protein, phenolics and sugars as well as chlorophyll. That gives a biochemical basis for SWIR absorption features (protein and N at about 1510, 2054 and 2172 nm; phenolics in the visible/UV and SWIR) in leaf-level hyperspectral work.
+- Genotype-dependent biochemistry means **spectral disease signatures may be cultivar-specific**. Include at least 2 cultivars (e.g. Varuna plus a tolerant line) when building indices.
+
+## 39. Singh M., Savary, Nain, Setiya & Tewari (2023/2024). Multivariate analysis of the effects of weather variables on white rust epidemics and yield reduction of mustard over multiple growing seasons. *Plant Pathology* 73:791–809. doi:10.1111/ppa.13851 (file `b8fa2cf7-Plant_Pathology_-_2023_-_Singh…pdf`)
+
+**Question.** Which modelling approach best predicts white rust epidemiological variables and yield from weather indices?
+- Approaches: ANN, LASSO, Elastic Net, ridge and RF.
+- Targets: P1 crop age at first appearance, P2 crop age at peak severity, P3 peak severity, P4 AUDPC, P5 yield.
+
+**Data.**
+- GBPUA&T Pantnagar. **14 seasons × 8 sowing dates = 112 epidemics**, with an agromet observatory within 100 m.
+- Weekly weather indices (IASRI weighted-correlation type, as in entry 31): Tmax, Tmin, RH I and II, rainfall, sunshine and interactions.
+
+**Method.**
+- **One model per sowing date per response:** 5 methods × 5 responses × 8 sowing dates, giving about 200 models.
+- Random split: 20% test, then the remaining 80% split 70:30 into training and validation.
+
+**Results.**
+- All methods fit well in calibration.
+- At validation, ANN is reported with **R²val ≈ 1.00, nRMSE ≈ 0.00, MBE ≈ 0.00 in most cases**. RF and LASSO are acceptable for AUDPC and yield; ENET and ridge are unsatisfactory.
+- PaD sensitivity analysis ranks the top weather predictors.
+
+**Critique.** This needs to be quoted carefully.
+- **n per model ≈ 14** (one value per season for a given sowing date). A 20% test set is about 3 points, and a 30% validation of the rest is about 3 more, leaving about 8 points to train an ANN on dozens of weather indices.
+- R²val ≈ 1.00 with nRMSE ≈ 0 on 3 points is a red flag for overfitting, leakage (the correlation-weighted indices are computed on all years before splitting) or a reporting artefact. It is not evidence of a robust forecaster.
+- A random split, not leave-one-season-out, ignores the temporal structure. Reporting no uncertainty across random splits worsens this.
+- Positive: 14 seasons is the longest white rust record here. Linking disease variables to measured yield is valuable. The Savary co-authorship brings a solid epidemiological framing.
+
+**Use for your work.**
+- Cite it for the dataset scale and the weather → epidemic → yield chain. Do not cite the ANN accuracy as achievable.
+- For any weather prior in your fusion model, use leave-one-season-out validation and pool across sowing dates, with sowing date as a covariate rather than a separate model.
+- Pantnagar (GBPUA&T) is the source of several white rust datasets in this collection (entries 24, 27, 28, 38, 39). It is a possible field partner or ground-truth site for a remote-sensing campaign.
+
+---
+### Reading log: duplicate uploads (no separate entry)
+- `40b19e7c-17.pdf` is the same file as `256ed962-agronomy-16-02344.pdf`.
+- `21a539d2-Deep_Learning-Based_Spatiotemporal_Fusion…` is the same file as `711f5230-11.pdf`: Xiao 2023 (entry 16).
+- `8a158547-Artificial_Intelligence_multi_class…` is the same file as `698e8dea-…Drone_multiclass…`: Albattah 2022.
+- `667ded8c-Epidemiology…_1.pdf` is the same file as `63b2f5d9-…`: entry 31.
+- `29ced19e-Ladhu_Ram_and_R.P._Awasthi_white_rust.pdf` is the same file as `429e5749-Disease_index.pdf`: entry 27.
+- `8a8b96bb-` and `c4f6c6bc-powdery_mildew_by_hyper_spectral.pdf` are identical (Zhang J. 2012, COMPAG 85:13–23).
+- `6d99ecc2-` and `789ea893-Lands-DSS…` are the same paper (different PDF bytes).
+- Same paper as an existing entry, different PDF copy:
+  - `cec97824-Fusion_of_Multisensor…Litchi…_1.pdf`: entry 15.
+  - `00dc2562-Hyperspectral_and_Multispectral_Data_Fusion…`: entry 18.
+  - `efb3a221-PAN_and_HS_fusion.pdf`: entry 17.
+  - `09b8213d-light_leaf_spot…` and `cedddb82-s13007-019-0389-9.pdf`: entry 14.
+  - `bf0f0bf2-rust_through_sentinel_2.pdf`: entry 25.
+  - `b8a4cf11-RGBLIDAR.pdf`: entry 19.
+  - `a0f6ab17-resolution.pdf`: entry 12.
+  - `52c899cb-resolution2.pdf`: entry 13.
+- `8234518b-weather_based_prediction_of_white_rust.pdf` is the same paper as entry 39.
+- `136693f8-tomato_bacterial_leaf_spot.pdf` is identical to `05816038-s41598-024-78650-6_1.pdf`.
+- `15f976c6-wheat_strip_rust.pdf` is identical to `bd87f64a-RUSTQNET.pdf`.
+- `49c7d975-yield_prediction_using_sensor_fusion.pdf` is identical to `5af7ba5d-s11119-022-09938-8.pdf`.
+- `2b072644-remotesensing-18-02800.pdf.crdownload` is a truncated download and cannot be read. Please re-upload.
+---
+
+## 40. Shrivastava, Tripathi, Tiwari, Singh, Tripathi, Tiwari, Parihar, Singh & Chauhan (2023). Screening of Indian mustard genotypes against white rust disease based on disease indexing. *Biological Forum* 15(4):268–272 (file `f4c552fe-Screening-of-Indian-Mustard-Genotypes…pdf`)
+
+**Design.**
+- RVSKVV Gwalior (MP), rabi 2021–22, one season. 75 genotypes in an RBD with 2 replicates under natural epiphytotic conditions.
+- **0–9 leaf scale** with % leaf area classes: 0 immune; 1 < 5% (HR); 3 = 5–10% (R); 5 = 11–25% (MR); 7 = 26–50% (S); 9 > 50% (HS). PDI by the McKinney formula.
+
+**Results.**
+- No genotype was free of white rust. Only 3 were resistant; 26 moderately resistant (e.g. Vasundhara, Pusa Jagannath, Kiran, PM-27, several WRR lines, GSL-1, GSC-7 and other non-*juncea* types); most were susceptible (e.g. Pusa Bold, Rohini, RH-749, Vardan, NRC-DR-2).
+
+**Critique.** One season, 2 replicates, a single assessment; no inoculum check or spreader rows reported. A breeding screen, not epidemiology.
+
+**Use for your work.**
+- It lists cultivar reaction classes you can use to pick contrasting cultivars for spectral experiments, e.g. susceptible Rohini or Pusa Bold versus moderately resistant Pusa Jagannath or Vasundhara.
+- It gives the standard AICRP 0–9 scale. Note that **three white rust scales co-exist** in this collection: Conn 0–6 (entries 27 and 31), the AICRP 0–9 here, and 0–5 (entry 32). Fix one and report its % area class bounds, so PDI is comparable to the spectral data.
+
+## 41. Mahlein, Rumpf, Welke, Dehne, Plümer, Steiner & Oerke (2013). Development of spectral indices for detecting and identifying plant diseases. *Remote Sensing of Environment* 128:21–30. doi:10.1016/j.rse.2012.09.019 (file `c80222bf-RELIEF.pdf`) — *method paper: spectral disease indices (SDIs)*
+
+**Question.** Can disease-*specific* two-band indices be designed, rather than generic VIs, that both detect and identify individual diseases? Do they transfer to independent data?
+
+**Data.**
+- Glasshouse sugar beet (cv. Pauletta), 15 plants per class: healthy, *Cercospora* leaf spot (CLS), sugar beet rust (*Uromyces betae*) and powdery mildew (*Erysiphe betae*).
+- ASD leaf-clip spectra daily to 21 DAI. Severity 1–30% used for index development.
+- Constraints: 450–950 nm only, resampled to 6 nm, minimum band separation.
+- **Independent tests:** (a) field ASD canopy spectra at 1 m over 50 geo-referenced points (Klein-Altendorf, Sept 2008); (b) laboratory hyperspectral imaging (ImSpector V10E).
+
+**Method.**
+1. RELIEF-F feature weighting of single bands and normalised band differences, one-versus-all per class.
+2. Exhaustive search over the top 25% of features for an index of the form ND(λ1, λ2) ± a·R(λ3).
+3. Stratified 8-fold CV. Comparison with NDVI, PRI, ARI, mCAI, PSSR and others.
+
+**Resulting indices (known in the literature as Mahlein SDIs).**
+- **CLSI** = (R698 − R570)/(R698 + R570) − R734
+- **SBRI** = (R570 − R513)/(R570 + R513) + R704/2
+- **PMI** = (R520 − R584)/(R520 + R584) + R724
+- **Healthy index HI** = (R534 − R698)/(R534 + R698) − R704/2
+
+**Results.**
+- Balanced accuracy for healthy, CLS, rust and powdery mildew: **89%, 92%, 87%, 85%**.
+- HI separates healthy from all diseased leaves at 89% (class precision 93.5%).
+- SDIs outperform NDVI and pigment indices; mCAI, ARI and PRI come next for CLS (89.5%, 84%, …).
+- Symptom-specific shapes:
+  - CLS: blue shift of the red edge; reflectance up at 550–700 nm and down at 700–900 nm.
+  - Powdery mildew: a near-parallel upward shift (white mycelium), so normalised differences work best.
+  - Rust: opposing changes at different ranges.
+- At 1–2% severity, classification is difficult.
+- Indices ran on both the imaging and the field data (qualitatively successful).
+
+**Contribution.** The reference method for building **disease-specific indices** (feature relevance → constrained band search → index → independent transfer test). This is exactly what a mustard Alternaria/white rust index would need.
+
+**Limitations / critique.**
+- Development is at leaf-clip level with its own illumination. Canopy, field and imaging transfer is shown largely qualitatively, and the field test has only 50 points.
+- One host and one cultivar; diseases inoculated separately, so no mixed infections or abiotic stresses (N, drought, senescence) in the "all other" class.
+- 6 nm narrow bands; not directly computable on broadband satellites (cf. Zheng 2018, entry 25, for a satellite-band equivalent).
+- One-versus-all CV over leaves from 15 plants per class: leaves from the same plant probably appear in both folds.
+
+**Use for your mustard pipeline.** A ready recipe for two indices:
+- A **mustard white rust index (MWRI)**: white pustules give a powdery-mildew-like brightening, so expect normalised visible differences to work, as for PMI.
+- A **mustard Alternaria index (MAI)**: necrotic and chlorotic lesions give CLS-like red-edge shifts. Start from Shukla 2023's bands (entry 23).
+- Build them from leaf ASD data with RELIEF-F, then test transfer at canopy (ASD at 1 m), UAV hyperspectral, and simulated Sentinel-2/LISS-IV levels.
+- Include abiotic stress and senescence in the negative class: this paper's main gap.
+
+## 42. Sanjana Veni, Rao, Patil & Kulkarni (2024). Evaluation of efficacy of new fungicides and bio-agents for the management of white rust of mustard. *The Pharma Innovation Journal* 13(4):45–50 (file `8b940442-staghead.pdf`)
+
+**Design.**
+- UAS Dharwad (Karnataka), rabi 2022–23 (sown 2 Nov 2022).
+- Lab: poisoned-food and dual-culture tests (*Trichoderma harzianum*, *Pseudomonas fluorescens*, *Bacillus subtilis*).
+- Field: fungicide trial, with 2 sprays 7 days apart starting at **disease onset, 50 DAS**.
+
+**Results.**
+- Best: **azoxystrobin 18.2% + difenoconazole 11.4% SC at 0.1%**, and **metalaxyl 8% + mancozeb 64% at 0.2%**. Both had lowest PDI and staghead with the best yield and returns.
+- Unsprayed control had **staghead incidence of about 61%**.
+
+**Critique.** One season and one site; management only.
+
+**Use for your work.**
+- Onset at about 50 DAS in peninsular India agrees with northern data (entries 31 and 32: 42–57 DAS).
+- The 61% staghead in unsprayed plots shows how large the inflorescence phase can be: canopy-top imaging at flowering and pod stage should capture it.
+- Sprayed versus unsprayed plots (as here and in entry 27) are a ready-made source of contrasting canopies for spectral calibration.
+- For a remote-sensing project, the decision being supported is when to make the first spray around onset. Detection must come *before* about 50 DAS to add value over calendar spraying.
+
+## 43. Flowering in *Brassica* canopies: four UAV papers read as a cluster
+Files:
+- `d05fc7c6-` and `3b844891-Flowering_Index_for_Canola_Yield_Modelling.pdf` (identical): HrFI paper, U. Saskatchewan, 2022.
+- `ebfd8df7-Flower_segmentation_using_NDYI_thresholding.pdf`: Zhang T. et al. 2021, *Front. Plant Sci.* 12:686332.
+- `156d0d83-automatic_counting_of_rapeseed.pdf`: Li J. et al. 2023, *Front. Plant Sci.* 14:1101143.
+- `a5aae299-semi-supervised_semantic_for_flower.pdf`: Li J. et al. 2025, *Plant Methods* 21:54 (DM_CorrMatch).
+
+**What they show.**
+- **Zhang 2021.** 56 *Brassica* genotypes (53 *B. napus*, 2 *B. carinata*, **1 *B. juncea***), Saskatchewan, 2016–18, multiple sites. UAV multispectral and RGB imagery through flowering.
+  - **NDYI = (G − B)/(G + B)** tracks flower number and cover. Thresholded NDYI segments flowers.
+  - Cumulative flowering (area under the NDYI curve) predicts seed yield.
+  - Yellow petals strongly raise green and red reflectance and absorb blue (carotenoids, flavonoids).
+- **HrFI paper.** 192 plots (6 row spacings × 8 seeding rates × 4 replicates); 0.15 cm GSD RGB (100 MP iXU 1000).
+  - Compares NDYI, RBNI, MYI and a new **High-resolution Flowering Index (HrFI)** via LDA for flower-pixel segmentation.
+  - HrFI and MYI handle within-canopy shadow better than NDYI and RBNI.
+  - Flower area versus yield: R² 0.82 at peak flowering, 0.72 early; cumulative flower area explains 75% of yield. 70/30 split.
+- **Li 2023.** Inflorescence counting recast as object detection (YOLO-type) on UAV RGB at OCRI-CAAS Wuhan; low-cost counting for yield estimation.
+- **Li 2025.** Semi-supervised segmentation (CorrMatch + DDPM-generated samples + Mamba-DeepLabv3+) on 720 UAV images (RFSD dataset). Addresses scarce labels and irregular inflorescence shapes for flower-coverage estimation.
+
+**Critique (shared).**
+- Mostly single-region (Saskatchewan or Wuhan) *B. napus*. Only one *B. juncea* line in Zhang 2021, and Indian mustard has smaller, denser, longer-lasting flowering.
+- Random plot splits within a year; yield models not transferred across seasons or sites.
+- RGB-only work cannot separate flower from senescent or chlorotic yellow tissue.
+
+**Why this matters for your mustard disease work. This is a major confounder that the disease papers ignore.**
+1. **The flowering signal swamps the disease signal.** From about 45 to 90 DAS, yellow petals dominate nadir canopy reflectance, raising green and red and lowering NDVI. That window overlaps the white rust and Alternaria epidemic window (onset about 42–57 DAS, rapid increase at about 11–17 WAS; entries 26, 31, 32). Disease indices built on red increase or chlorophyll loss (PSRI, REDSI, MCARI, NDVI) will respond to flowering as if it were disease. Most published "disease" indices were calibrated on cereals with no such phase.
+2. **Mitigations:**
+   - Segment and mask flower pixels at UAV scale (NDYI, HrFI or MYI thresholds; DL segmentation).
+   - Stratify models by phenostage (pre-flowering, flowering, pod).
+   - Include flowering fraction as a covariate at satellite scale, where flowers cannot be masked. Sentinel-2 or LISS-IV NDYI-type green–blue contrasts are possible, but LISS-IV has no blue band.
+3. **Disease effects on flowering are themselves a signal.** Staghead (systemic white rust; up to about 61% incidence in unsprayed plots, entry 42) deforms and sterilises inflorescences. That should *reduce or alter* yellow flower cover and its timing. Flower cover is also the best single yield proxy (R² 0.75–0.82). A "flowering deficit" relative to healthy or protected plots is a candidate disease-impact metric.
+4. **Satellite timing:** in the Indo-Gangetic plain, mustard flowering is visible from space (the canola/mustard "yellow" signal is used for crop mapping). Plan acquisitions before flowering (about 35–45 DAS, for early leaf infection) and after petal fall (pod stage).
+
+## 44. Jiang J. et al. (2023). Combining UAV and Sentinel-2 satellite multispectral images to diagnose crop growth and N status in winter wheat at the county scale (Xinghua, Jiangsu) (file `2e3f1814-Combining_UAV_and_Sentinel_2…pdf`; accepted-manuscript version) — *prep-doc study*
+
+**Question.** Can UAV maps of plant dry matter (PDM) and N accumulation (PNA), aggregated to the Sentinel-2 grid, calibrate Sentinel-2 models that map wheat N status (NNI) across a whole county?
+
+**Data.**
+- 7 experiments at 4 farms, 2017–2021, with multiple cultivars (Yangmai 23, Yangmai 25, Nongmai 88) and N rates.
+- eBee fixed-wing UAV with Parrot Sequoia at 100 m: **10 cm GSD**.
+- Sentinel-2 L2A with 20 m bands downscaled to 10 m.
+- Ground: 20 plants per 10 × 10 m sampling point (GPS) at jointing and booting. Local station weather.
+
+**Method.**
+1. Ground → UAV models give UAV-PDM and UAV-PNA maps.
+2. **Pixel aggregation to 10 m.**
+3. Sentinel-2 indices plus weather → upscaled PDM and PNA, using RF, elastic net (glmnet), ANN and PLS with 10-fold CV on experiments 1–6.
+4. **Independent validation on experiment 7.**
+5. NNI computed indirectly: predicted PNA / (predicted PDM × critical-N curve).
+
+**Results.**
+- RF is best: PDM R² 0.69–0.93, PNA 0.60–0.77. Indirect NNI R² **0.46–0.54** at jointing and booting.
+- County-scale NNI maps produced.
+- UAV and Sentinel-2 spectra correlate well after aggregation (see also Revill 2020, entry 37).
+
+**Contribution.**
+- An operational demonstration of the **UAV-bridged satellite calibration** (two-stage approach) at administrative (county) scale, with a held-out experiment. It is exactly the level-3 → level-4 step of your chain, in an Indian-style small-holder setting with fragmented fields (Jiangsu).
+
+**Limitations / critique.**
+- **Error propagation.** Three models in series (ground → UAV → Sentinel-2 → ratio for NNI) compound errors. NNI R² of about 0.5 is modest; uncertainty is not propagated to the map.
+- **Weather predictors** come from one local station and are near-constant across space at a given date, so they mainly encode date or season (the same issue as entries 15 and 26).
+- The county map is not validated beyond the experimental farms (no random field sampling across the county).
+- **Fragmented fields.** 10 m pixels straddle field boundaries in small-holder landscapes, and the paper gives no field-boundary masking or mixed-pixel analysis. This matters even more for Indian mustard fields (often < 0.5 ha).
+
+**Use for your work.**
+- The design of holding out a whole experiment, farm or year for independent validation is the minimum for your satellite step.
+- For mustard: fly the UAV over several IARI/ICAR plots and a few farmer fields, aggregate to the LISS-IV (5.8 m) and Sentinel-2 (10 m) grids, and keep one site or year completely out.
+- Mask field edges; consider object (field)-level rather than pixel-level satellite predictions.
