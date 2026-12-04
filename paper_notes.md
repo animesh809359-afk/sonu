@@ -2131,7 +2131,7 @@ Files:
 - The authors note that the number of plots barely meets the minimum for their tests.
 
 **Use.**
-- **Its design contrast is directly useful:** fungicide randomised plot by plot, not a separate healthy block. Cite it when you explain why you protect the healthy plots with a no-spray window instead.
+- ~~Fungicide randomised plot by plot~~ **Wrong, see the full-text correction below:** the fungicide treatment was a separate side-by-side block, the same layout as your design.
 - The **stage dependence of the best features** supports your stage strata (S26, S38).
 - It also covers the UAV → satellite step for your satellite add-on.
 
@@ -2257,7 +2257,7 @@ Files:
 ## S5. Design changes the papers suggest (ranked)
 
 1. **Mock-inoculate the healthy plots and pots** on 30 Dec with water + surfactant, covered the same way (Zhang X. 2024; Yu 2025).
-2. **No fungicide from DAI −1 to 8; state the protection plan in the deck** (Abdulridha 2023, Liu 2024 show the confound; Blasch 2023 randomises fungicide instead).
+2. **No fungicide from DAI −1 to 8; state the protection plan in the deck** (Abdulridha 2023, Liu 2024 and Blasch 2023 all have a separate fungicide block and show the confound; see the Blasch full-text correction).
 3. **Confirm latent infection in inoculated leaves** at 2, 5 and 8 DAI (microscopy or staining), not only absence in healthy leaves (Zhang X. 2024 used pathogen counts).
 4. **Flowers:** use percentile spectra (Liu 2024) or an explicit flower class with a flower-fraction covariate, instead of NDVI > 0.6 alone.
 5. **Leave-one-plot-out healthy reference** for Δ healthy and the Version 1 baseline (fixing Lv 2023's leak).
@@ -3256,3 +3256,124 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 3. **Never drop plants because symptoms came early or late.** Keep them and report the latent-period spread. That spread is information (early detection should be per plant, not per calendar DAI).
 4. **Feature screening (correlation, band selection, outlier removal) goes inside the CV loop** (S36, S38).
 5. **Do not frame Objective 3 as "classify DAI".** Inoculated vs healthy at each DAI, with grouped CV and CIs, answers the earliest-detection question. DAI-class confusion matrices confuse time with infection.
+
+## + Entry 61, Zhu H. et al. 2017: full methods, results and discussion read
+
+**Corrections to the entry above.**
+1. **"Spectra plus texture beat either alone" is not what the tables show.**
+   - Best prediction-set accuracy: **spectra only (8 SPA bands): 98.33%** (ELM), 96.67% (BPNN).
+   - Texture only (32 GLCM variables): 93.33% (BPNN).
+   - **Fusion: 96.67%** (LS-SVM), 95.00% (BPNN).
+   - Fusion raised the *worst* models (PLS-DA 75% → 81.7%) but lowered the best. The authors admit this ("the highest classification rate was not improved but lowered").
+   - So the paper does **not** support fusion as a gain for the best classifier.
+2. **The prediction set is small and the accuracy steps are coarse.** There are 60 leaves (30 healthy, 10 each at 2, 4 and 6 DPI), so each infected class moves in 10% steps and 98.33% = 1 error.
+   - The split is systematic: every third sample in sequence. There is one leaf per plant, so leaves are independent, which is good.
+3. **Hyperparameters were probably tuned on the prediction set.** ELM nodes were searched 1–120, BPNN neurons 3–10, and RF trees 50–200, with the "optimal" value chosen by the reported success rate. Only LS-SVM states LOO on calibration.
+4. **Controls were not mock-inoculated.** Inoculation was mechanical: leaves were rubbed with fine sand as an abrasive plus PBS with ground infected tissue. Controls had no rubbing and no buffer.
+   - **The inoculated and control plants were in different growth chambers** (same 24 °C, 90% RH).
+   - So the "48 h detection" is confounded with *wounding* and with *chamber*.
+5. **ROIs were biased toward the target.** About 900 pixels were hand-drawn per leaf. For inoculated leaves "the ROIs were located in the symptom areas", i.e. on the rubbed patch, even at 2 DPI. For healthy leaves the ROI was in "corresponding areas".
+6. **Healthy leaves are pooled across dates** (90 healthy vs 30 per DPI), so the healthy class mixes three sampling dates while each DPI class has one.
+7. **Timeline:** visible symptoms on inoculated leaves at 5 DPI, systemic mosaic at 11 DPI. Selected bands: 460, 639, 697, 719, 750, 875, 938, 972 nm (red edge plus the water bands near 970 nm).
+8. **Minor:** the methods call the samples "rape leaves" (a copy-paste error), and the abstract says "data fusion manifested better results", which Table 3 does not support for the best models.
+
+**What to take into v3.**
+1. **Cite Zhu 2017 for SPA plus leaf-scale GLCM texture, not for a fusion gain.** If you report TF/TTFI fusion (S29), test it against spectra-only with the same folds and a paired test, and expect that fusion may not help. That is a legitimate result.
+2. **Wounding is a confound in mechanical inoculation.** Your *A. candida* zoospore spray does not wound, which is an advantage. Your mock still needs the same water + surfactant + cover (S13 and entry 59).
+3. **No hand-placed ROIs on inoculated areas.** Use the whole-plot vegetation mask, or a pre-registered fixed sub-plot, chosen without seeing the treatment.
+4. **Balance time in the healthy class.** Compare healthy and inoculated at the *same* DAI, not a pooled healthy class against date-specific infected classes.
+5. **Tune hyperparameters only inside training folds** (nested CV, S38). Then a single test split cannot be "optimal" by construction.
+6. **Leaf-scale texture is not UAV texture.** At 0.1–0.3 mm per pixel GLCM sees lesions; at 1–3 cm GSD it sees canopy structure. Say so when citing.
+
+## + Entry 62, Fei S. et al. 2023: full methods, results and discussion read
+
+**Corrections and additions to the entry above.**
+1. **Design:** 30 cultivars × 3 irrigation levels × 2 replicates = 180 plots of 8 × 1.4 m. **One flight date** (grain filling, 11:00–13:00, 30 m altitude) with an M210 carrying a RedEdge-MX and a Zenmuse XT2 (RGB + TIR).
+2. **The splits are random over plots, repeated 80 times** (4:1 train/test).
+   - Inside training: 5-fold outer CV for out-of-fold predictions and 10-fold inner CV for hyperparameters. That is a correct nested stacking scheme, but it **ignores cultivar and irrigation block.**
+   - Each cultivar has 6 plots, so the same cultivar sits in train and test.
+3. **The yield signal is largely the irrigation treatment.** Irrigation strongly separated yield, canopy temperature and crop height (all P < 0.001). TIR alone reached R² ≈ 0.60, mostly by telling the irrigation levels apart.
+   - This is the yield-side version of your "healthy = fungicide block" risk: a sensor that separates the *treatment blocks* looks predictive.
+4. **Numbers (mean of 400 test results):**
+   - Best single-sensor model: RGB 0.606 (DNN), TIR 0.599 (RF), MS 0.509 (RF)
+   - RGB + TIR: 0.670 (RF)
+   - All three sensors: 0.670 (DNN); stacked ridge (StRR) 0.692
+   - **Stacking added only ≈ 0.02–0.03 R²; fusion added up to 31% relative.**
+   - Leave-one-sensor-out (Table S1): dropping MS barely changed RF or StRR. The authors conclude **RGB + TIR is enough.**
+5. **Two useful diagnostics.**
+   - (a) The **same splits for every model and data source**, which makes the comparisons paired.
+   - (b) **VIF of out-of-fold predictions:** between sensors VIF < 5 (they complement each other), between ML models VIF > 10 (they are redundant). That is why stacking models gained little and fusing sensors gained more.
+6. **Preprocessing details.**
+   - Plot edges were trimmed in the shapefile. Plot means were taken over *all* pixels with **no vegetation mask**; the authors themselves blame MS's weakness on mixed soil pixels.
+   - RGB VIs come from uncalibrated DN.
+   - Thermal was calibrated by a linear DN-to-temperature fit on a blackboard measured with a handheld thermometer. The paper states the XT2 has "5 °C thermal sensitivity", which is a typo for ≤ 50 mK NETD.
+   - Crop height comes from a bare-soil DEM (October) subtracted from an April DSM, R² = 0.84 against field height.
+
+**What to take into v3.**
+1. **Keep using this paper for stacking**, but cite the realistic size of the gain: ≈ 0.02 R² from stacking vs much more from adding a sensor.
+2. **Adopt two of its analyses:**
+   - (i) Run every model and fusion level on **identical grouped folds**, so comparisons are paired (S38).
+   - (ii) Do a **leave-one-sensor-out ablation** plus the **correlation or VIF of out-of-fold predictions between sensors.** That directly answers your committee's "does thermal add anything?"
+3. **Check the treatment-block confound for thermal.** If inoculated and protected (fungicide) plots differ in CT for reasons other than disease (different spray days, leaf wetness, block position), a thermal model can learn block identity.
+   - Report CTD between mock and inoculated *within* block.
+   - Test CT on plot-level residuals after taking out block and genotype.
+4. **Use a vegetation mask** before taking plot means. Unlike Fei, mustard rows at early growth stages leave soil exposed, and soil heats up in thermal images.
+5. **Thermal calibration:** your SOP (warm-up, NUC, blackbody or temperature-measured ground targets with a contact probe) is stronger than a single-board linear fit. State the NETD correctly (≤ 50 mK).
+
+## + Entry 63, Blasch et al. 2023: full methods, results and discussion read
+
+**Corrections to the entry above.**
+1. **Fungicide was NOT randomised plot by plot.**
+   - The 36 plots were laid out as **two side-by-side blocks**: a fungicide-treated block and a non-treated block, separated by a 4 m unplanted strip. Within each block, 6 varieties × 3 replicates were randomised.
+   - So fungicide = block, exactly the "healthy = fungicide block" structure of your design. I had this backwards. The synthesis checklist item is fixed above.
+2. **Protection failed early.** Natural yellow rust arrived from earlier-sown farmers' fields before the first spray (DAS 47). At DAS 46 every variety in the treated block was infected (DI_norm 0.03–0.10; Digelu 0.29). Sprays at DAS 47 and 61 brought this down to ≤ 0.03 by DAS 64.
+   - Stem rust was inoculated (ULV spray plus syringe) with spreader rows of susceptible bulks in every plot.
+3. **All RS–disease analyses are within the non-treated block, across 6 varieties.**
+   - 18 plots are averaged to **n = 6 variety means**. The authors say this "meets the absolute minimum" for their tests.
+   - All the r ≈ 0.9–0.99 and R²adj 0.8–0.97 values use n = 6, with features first screened at |r| > 0.8 and then regressed on the same 6 points. That inflates every reported R²adj.
+   - Each correlation is effectively a ranking of varieties by resistance. That is the genotype–score confound (as in Mandal, entry 47): AUDPC vs yield gave r = −0.99 because the varieties were chosen to span the resistance range.
+4. **Only two UAV flights** (DAS 60 booting and DAS 80 heading), with Sequoia G/R/RE/NIR at 5 cm, and **three scorings** (DAS 46, 64, 80).
+   - The "four sampling dates" in the DAS 60–80 window are **linearly interpolated** for scores, UAV and satellite. The DAS 60 disease scores are interpolated, not observed.
+   - Three SkySat and three Pléiades scenes.
+5. **DAS 60 "early detection" rests on one variety.** At booting, only Digelu was clearly diseased (DI_norm 0.48 against 0.04–0.14 for the rest), and the authors admit the DAS 60 fit "depends on the highly susceptible Digelu".
+   - So "G and R best at booting, NIR VIs at heading" is confounded with the overall severity level, not just with growth stage.
+6. **The DI weight was tuned on the outcome.** The stem-rust weight wc (0–0.9) was chosen because 0.7, 0.6 and 0.5 "yielded more often strongest correlations" with the spectral features. That is circular.
+7. **Satellite details:** Pléiades top-of-atmosphere reflectance was treated as bottom-of-atmosphere ("clear sky"), with Gram–Schmidt pan-sharpening to 0.5 m. SkySat came as a surface-reflectance product. Plot means used a 1 m buffer.
+   - For the satellites, **only one SkySat AUC feature** correlated with AUDPC; Pléiades VI-AUCs were all non-significant.
+
+**What to take into v3.**
+1. **Re-cite Blasch as a block-design example, not a randomised one.** Its two-block layout with failed early protection is what your no-spray window and mock inoculation guard against. The honest within-design analysis (correlations within the non-treated block only) is also what you should report for the severity models (S38).
+2. **Don't let n = 6 (or your number of genotypes) be the unit of a correlation.** Use plots (with genotype as a random effect) and report CIs. A genotype-level r of 0.99 is a resistance ranking.
+3. **Interpolated ground truth is not ground truth.** Score on flight days (±1 day); where you can't, say so and exclude those dates from accuracy, rather than interpolating DI.
+4. **Separate stage from severity.** If you claim stage-specific features (S26), show them on plots with *matched* severity across stages, or include severity × stage in the model.
+5. **Satellite add-on:** this is more evidence that VHRS sees only the severe end. Pan-sharpened 0.5 m pixels on 5 × 5 m plots gave 1 significant feature out of 18.
+
+## + Entry 64, Poblete et al. 2023: full methods, results and discussion read
+
+**Corrections and nuances.**
+1. **"Early" means SEV = 1, a visibly symptomatic tree** (0–4 canopy-symptom scale), not pre-symptomatic.
+   - The three tasks are SEV 0 vs 1 ("early"), 0 vs ≤ 2 ("middle"), and 0 vs ≥ 1 ("all").
+   - None of their numbers measure detection before symptoms.
+2. **The "thermal added on both platforms" CWSI is always airborne.** Even for the satellite models it is airborne crown CWSI at 0.44 m added to WorldView bands; no satellite thermal sensor can provide it.
+   - Gains when it is added to WorldView: Vd-olive early OA 0.72 → 0.78 (κ 0.45 → 0.56); Xf-olive early 0.61 → 0.63 (κ 0.22 → 0.26); **Xf-almond early: no gain** (OA 0.74 → 0.74).
+3. **Thermal matters more as disease advances.** For Vd-olive, CWSI was only the 6th most important trait for early detection (importance 0.08) but the top trait for "all stages" (≈ 0.19).
+   - The authors' explanation: xylem blockage lowers transpiration only once enough of the canopy is affected.
+   - The early-stage leaders were **PRIn** (Vd-olive, Xf-almond) and **NPQI** (Xf-olive), both narrow-band hyperspectral indices.
+4. **Even the full hyperspectral + thermal benchmark is modest for early Xf-olive:** OA 0.65, κ 0.29. Early Vd-olive with hyperspectral reached OA 0.84, κ 0.68.
+5. **Validation:**
+   - Tree-level, with a balanced random 70/30 split repeated 50 times and 10-fold CV with Bayesian tuning inside.
+   - Trees from the same orchard sit in both train and test (no spatial grouping).
+   - Tree counts are large (1,878–7,296 per site), which is a strength.
+6. **Satellite–airborne disagreement was explained by the share of early-stage trees** (Fig. 10). Orchards with many SEV = 1 trees disagreed most; orchards dominated by SEV = 4 agreed. The authors therefore argue that the stage mix, more than spatial resolution, drives satellite error.
+7. **Processing worth copying:**
+   - **Pure sunlit-crown pixels** via Niblack/Sauvola thresholds, removing soil and shadow.
+   - **Thermal vicarious calibration** against measured soil temperature.
+   - **WorldView empirical-line correction** using Sentinel-2 L2A bare-soil targets.
+   - **PRO4SAIL look-up table** (100,000 simulations) with SVR inversion for pigments, LAI and LIDF.
+
+**What to take into v3.**
+1. **Thermal is a hypothesis for white rust, not a given.** The best evidence for early thermal gains comes from **vascular** pathogens that cut transpiration. *A. candida* is a local biotroph with pustules on the leaf underside. Expect CTD effects to be weak before pustules break the epidermis, and test the thermal increment **per DAI** (S38). A null at DAI 2–5 would be biologically sensible, not a failure.
+2. **Be precise about "early".** Report three separate claims: pre-symptomatic (DAI before first pustule, mock-controlled), first-symptom (PDI ≤ 5%), and established disease. Poblete's "early" is your second category.
+3. **For the satellite add-on, copy Fig. 10.** Regress satellite-vs-UAV disagreement on the plot's severity class. It turns "satellite fails early" into a measured relation.
+4. **Narrow-band indices that drove early detection (PRI ≈ 531/570, NPQI ≈ 415/435) need hyperspectral bands.** Check whether your hyperspectral sensor has usable SNR below 450 nm before promising NPQI. PRI is feasible if 531 and 570 nm are resolved.
+5. **Sunlit-pixel masking:** for mustard, use a vegetation mask plus a brightness (NIR) threshold to drop shadowed leaves, then test sensitivity to that threshold.
