@@ -3160,3 +3160,99 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 2. **Flowering.** Nguyen's own discussion makes the case for your flower handling: mask the flower pixels or use flower-robust indices, and analyse pre-flowering and flowering windows separately (A3 in the deck review). Cite it for that.
 3. **One flight mission per date at one fixed altitude and GSD.** If your field needs two batteries, keep altitude, speed and overlap identical, and resample every date to one common GSD before computing texture.
 4. **Repeated ground truth per date.** Nguyen's limitations ask for longitudinal ground truth. Your per-date PDI scoring is exactly that, so cite it as the improvement.
+
+## + Entry 58, Terentev et al. 2023: full methods, results and discussion read
+
+**Corrections to the entry above.**
+1. **Validation is better than I assumed.** There were **two independent repetitions** (a week apart, identical conditions). Each SVM was trained and tested on one repetition and then **evaluated on the other**. That is a cross-experiment test, not a within-pot split.
+2. **"97–100% from 4 DAI" is pooled over DAI 4–7.**
+   - The sample unit is an *image of 10 detached first leaves* (12 images per class per day, DAI 4–7, so 960 leaves per repetition).
+   - Table 2 reports one accuracy for all four days together. **No per-DAI accuracy is given,** and DAI 7 is at the end of the ~7-day latent period, when pustules start.
+   - So the paper shows separability over DAI 4–7, not specifically at DAI 4.
+3. **Controls may not have had the humid chamber.** The inoculated seedlings went into a dark chamber at 100% RH for 10–12 h. The text does not say that controls did. If they did not, treatment is confounded with that stress (exactly why your v3 mock inoculation exists).
+4. **The RH remark in "Use" above is withdrawn.** Pandey et al. 2013 show that 80–90% RH for 72 h at 18–20 °C is a working *A. candida* protocol (corrected in S5 and in `review_of_final_ppt.md`). Terentev's 100% RH for 10–12 h is a *P. triticina* protocol and is not a target for white rust.
+
+**Measurement and model details.**
+- **Imaging:**
+  - Cubert Ultris 20 snapshot camera, 450–850 nm, 100 channels at 4 nm, 410 × 410 pixels.
+  - Two 500 W halogen lamps at 45°, camera 0.5 m above leaves on a white background.
+  - Leaves cut at noon and imaged at once.
+  - Plant pixels separated by threshold, then an NDVI shadow filter.
+- **Feature sets and evaluation accuracy on the other repetition (OA / κ):**
+  - Per-channel mean reflectance, linear SVM: **98% / 0.97** in both directions
+  - Per-channel GLCM texture: 95–97%
+  - VIs: 94% / 0.88
+  - Mean + texture: 93–98%, no better than mean alone
+- **Band selection:** linear-SVM weights from the two repetitions, combined by weighting each with its evaluation κ. 11 bands (502, 466, 598, 718, 534, 766, 694, 650, 866, 602, 858 nm) gave 97–100%; all 104 bands gave 95–99%.
+- **Pigments:**
+  - PSSR-type ratios from the images (Chl a = R800/R675, Chl b = R800/R650, carotenoids = R800/R500) followed the acetone-extract measurements: chlorophyll a and b and carotenoids fell from DAI 4.
+  - **GC-MS metabolomics** showed big early changes (GABA and alanine up, carbohydrates down, phenolics up). Most of these compounds absorb in the UV or SWIR (1100–2500 nm), so they **cannot be seen in VIS-NIR.**
+- **CNNs were not used:** pixel distributions did not differ visually before DAI 7, and the camera resolution was low.
+
+**What to take into v3.**
+1. **Copy the cross-repetition design for the net-house pots.** Grow two batches a week apart (or two benches as blocks), train on one and evaluate on the other. It is cheap and gives you an external test inside Objective 3.
+2. **Report pre-symptomatic accuracy per DAI.** Pooling DAI 4–7 hides when the signal appears. Your S39 already says "earliest detectable DAI with CIs". Cite Terentev as the example of why pooling misleads.
+3. **Pigment ratios as an independent check.** PSSR-Chl a/b and carotenoid ratios from the hyperspectral cube, compared with your SPAD/Dualex or extract values per DAI, form a physiological check analogous to Tian 2021's. Do it on the tagged leaves.
+4. **SWIR limitation.** Your UAV hyperspectral likely covers about 400–1000 nm, so stress metabolites in SWIR are out of reach. Write that as a stated limitation in Objective 3.
+
+## + Entry 59, Zhang X., Vinatzer & Li 2024: full methods, results and discussion read
+
+**Corrections to the entry above.**
+1. **The headline accuracies are close to chance.**
+   - Leaf-level, full-spectrum binary (inoculated vs uninoculated, all dates): VISNIR accuracy **0.61 ± 0.05**, F1 0.47; SWIR 0.57 ± 0.10, F1 0.45.
+   - Early stage (1–3 DAI), best model LDA: 0.55 VISNIR, 0.64 SWIR. The authors say the CV performance "was not high, which means the model was not able to generalize".
+   - So "pre-symptomatic detection is possible" rests on **LDA score plots of all the data**, not on held-out accuracy.
+2. **The LDA plots are not evidence.** Each stage has 36–92 leaf spectra against 298 VISNIR bands (p ≫ n). A supervised LDA fitted on all the data will separate almost any labelled groups.
+   - The "separation 2 h after inoculation" and the "no difference before inoculation" both come from these plots.
+   - Treat 2 hai as a plausible water-soaking hypothesis (1400 nm), not a demonstrated detection.
+3. **The multi-class set-up dilutes accuracy.** Each stage dataset has treatment × day classes: 4 classes at the beginning, 6 early, 4 mid, 4 late. That is why the stage accuracies look low, and also why they are hard to interpret.
+4. **The "26–37% gain from VIs" is in the supplement only** (Table S3), with no numbers in the main text. 14 VIs against ~100 samples is a better p/n ratio, which plausibly explains most of the gain.
+5. **CV details:**
+   - The text first says 10-fold CV with a 60:20:20 split. Leaf-level models were actually run with stratified 3-fold CV repeated 3×; pixel-level models with 10-fold.
+   - Folds are random over leaves. There were 1–6 leaves per unit per day and only 4–5 units per treatment, laid out in contiguous blocks (units 1, 2, 5, 6 vs 3, 4, 7, 8; then 1–5 vs 6–10). Same-unit and same-image leaves therefore sit in train and test together.
+6. **"Accuracy tracks bacterial load (r = 0.96, P = 0.04)" uses n = 4 stage means.** Both rise with time, so the correlation adds nothing.
+7. **Pixel-level results (7 DAI, 9 classes, RF 0.63 VISNIR)** use 72 hand-picked pixels per class from 72 leaves, with pixels of one leaf in several folds. Bacterial spots vs abiotic spots separated well (only 22% confusion at the edge). That is a useful look-alike test, but only at 7 DAI.
+8. **Detached-leaf models failed on whole living plants**: many healthy pixels were called bacterial spots. The authors blame leaf angle and distance.
+9. **Background:** VISNIR spectra on a white tile vs black cloth separated clearly. Thin leaf edges let background light through and caused most pixel confusions. SWIR was unaffected.
+10. **Both groups were sprayed with water and bagged** for 24 h before and 24 h after inoculation. With the MgSO₄ + Silwet mock dip, handling was fully balanced.
+
+**What to take into v3.**
+1. **Never use a supervised projection (LDA, PLS-DA) of the full data set as a detection figure.** Fit it on training folds and plot the held-out scores. Report balanced accuracy against chance with a CI for every DAI (your S39).
+2. **Group CV by experimental unit** (plot or pot), never by leaf or pixel. Zhang's design is the counter-example: clustered treatment units and leaf-level folds.
+3. **Do not correlate per-stage accuracy with per-stage pathogen load or severity.** Both are monotonic in time. If you want that link, model it per plot (accuracy or score vs scored severity at a fixed DAI).
+4. **Train on the data type you deploy.** Their detached-leaf-to-plant transfer failed. For you, leaf-clip or benchtop spectra can explain mechanism, but the UAV model must be trained on UAV pixels and plots.
+5. **Background under a mustard canopy matters.** Early on, soil shows between rows, and thin leaf margins transmit background. Use a vegetation mask with an NDVI threshold, check how sensitive results are to it, and report the threshold.
+6. **Mechanism differs.** Their 1400 nm water-soaking signal is SWIR and specific to *Xanthomonas*. *A. candida* enters through stomata via zoospores and causes no water soaking, and your sensors stop at about 1000 nm. Do not cite this paper for an expected early band.
+7. **Copy their pathogen-load validation** in spirit: for confirmation leaves, use a qPCR or microscopy score rather than only visual symptoms (S13).
+
+## + Entry 60, Yu H. et al. 2025: full methods, results and discussion read
+
+**Corrections and additions to the entry above.**
+1. **The task is classifying days since inoculation, not detection.**
+   - Classes are Heal (pre-inoculation plus all CK and SDG samples), DAI 1, 2, 3, 4, 5, and SIS (DAI 6–7).
+   - Every DAI class comes from the infected chamber only, so the classes are fully aliased with *chamber × date*.
+   - The paper reports "1080 spectra (Heal : DAI 1/2/3/4/5 : SIS = 240 : 120 : 240)", which sums to 600, so the class counts cannot be checked.
+2. **The 94.2% comes from gas-exchange inputs, not from spectra.** From Table 1 (MMCG-MHA):
+   - Full spectrum: < 50%
+   - Best selected bands alone: ≈ 73–76%
+   - Bands + 8 LI-6800/fluorometer parameters: 83–94%
+   - With bands + physiology, GRU alone reached 76–83% and CNN alone 70–79%.
+   - So the gain comes from contact physiology measured on the same leaf. A UAV cannot deliver that.
+3. **Leakage at several steps.**
+   - Outlier removal (MC-PLS, IQR) used the whole data set.
+   - The 8 physiology inputs were chosen by Pearson correlation with ShB on the whole data set (Fig. 5).
+   - Three of the 8 (Y(II), RHsfc, ETR) did *not* differ in ANOVA, yet they were kept.
+   - Then a random 2/3–1/3 split plus 10-fold CV over repeated measurements of the same pots and leaves.
+4. **Outcome-based exclusion.** Four plants whose lesions appeared "too early" (DAI 4) or "too late" (DAI 6) were dropped, so the DAI labels are cleaner than biology. Taking a dozen plants out of a ~40-plant infected group because of their symptom timing is selection on the outcome.
+5. **GASF and GRU are applied to a vector of selected bands plus physiology values.** It is not a time series, so the claim that the GRU branch learns "temporal features" is wrong. The GRU is reading the feature order.
+6. **The mock group is a real strength, but n = 1 chamber per group.** CK and SDG did not differ on any physiological variable (Tukey). Control and mock reflectance *rose* slightly over time while infected reflectance fell. That shows chamber and time drift exist, and with one chamber each they cannot be separated from treatment.
+7. **Spectra and gas exchange were taken next to the inoculated agar block**: three points per leaf with the ASD leaf clip and the LI-6800 2 cm² chamber. That is a targeted lesion-site measurement, not a canopy measurement.
+8. **Leaf–air temperature (Ti − Ta from the LI-6800) changed only slightly, and only late.** This is the one variable related to your thermal CTD. It moved after A, Ci and E did.
+9. **Selected bands** (500–585 and 737–855 nm, with CARS picking 510–530 and 925–982 nm) are all VNIR and within reach of UAV sensors. Their stand-alone power was ~75% on a 7-class problem.
+
+**What to take into v3.**
+1. **Your S31 rule is right, and this paper is the evidence.** The "fusion gain" is contact physiology. The UAV analogue is thermal CTD/CTR plus MS/HS. Test the *increment* of thermal with the same grouped CV, the same folds and a paired comparison (S38). Do not quote 94% as a target.
+2. **Use mock inoculation with replication.** Their CK vs SDG comparison is useful, but one chamber per group gives zero replication of the treatment. In your net-house, put pots of all three groups (healthy, mock, inoculated) on *each* bench, so that bench is a block.
+3. **Never drop plants because symptoms came early or late.** Keep them and report the latent-period spread. That spread is information (early detection should be per plant, not per calendar DAI).
+4. **Feature screening (correlation, band selection, outlier removal) goes inside the CV loop** (S36, S38).
+5. **Do not frame Objective 3 as "classify DAI".** Inoculated vs healthy at each DAI, with grouped CV and CIs, answers the earliest-detection question. DAI-class confusion matrices confuse time with infection.
