@@ -2216,7 +2216,7 @@ Files:
 | Claim | Evidence | Strength |
 |---|---|---|
 | **When and why white rust develops:** morning RH > 97%, afternoon RH > 40%, Tmax 16–24 °C and long leaf wetness drive leaf infection; Tmax 20–29 °C with Tmin > 12 °C favours stagheads; late sowing gives more disease; latent period 9–12 days | Chattopadhyay 2011 (31), Bal & Kumar 2014 (32), Verma 2023 (26), Singh 2023/24 (24, 39), Mehta (29) | Strong, multi-season Indian data |
-| **What infection does to mustard leaves:** chlorophyll and carotenoids fall, phenols and oxidative stress rise; varieties and isolates differ | Mishra 2009 (38), Dev 2019 (28), Ram & Awasthi 2018 (27), Shrivastava 2023 (40) | Strong (lab and field) |
+| **What infection does to mustard leaves:** chlorophyll and carotenoids fall, oxidative stress (SOD, H₂O₂) rises; phenols rise in some studies but *fell* in susceptible Varuna (Chatterjee 2022, entry 74), so the direction depends on host reaction; varieties and isolates differ | Mishra 2009 (38), Dev 2019 (28), Ram & Awasthi 2018 (27), Shrivastava 2023 (40) | Strong (lab and field) |
 | **Visible-symptom disease changes canopy reflectance,** mainly in green, red edge, NIR and water bands, plus temperature | Mahlein 2013 (41), Huang 2014 (8), Guo 2021 (30), Abdulridha 2023 (54), Nguyen 2023 (57), Liu 2024 (52), Baranowski 2015 (33) | Strong for rusts and mildews; **none for white rust at canopy level** |
 | **Fusing sensors helps a little to moderately** (about +0.02 to +0.15 R² or a few OA points), with diminishing returns from redundancy | Maimaitijiang 2020 (56), Fei 2023 (62), Feng 2022 (51), Liu 2024 (52), Deng 2024 (53), Poblete 2023 (64) | Consistent, but most tests are optimistic (see S3) |
 | **Hand-crafted VIs matter most at low severity;** networks help most when there are many features | Deng 2024 (53), Zhang X. 2024 (59), Maimaitijiang 2020 (56) | Moderate |
@@ -2362,7 +2362,7 @@ Files:
 **Data.** Six or more *A. candida* isolates (Pantnagar, Ludhiana, Hisar, **Bharatpur**, **Delhi**, Kangra and Jammu), inoculated on cotyledons 7 days after sowing. Plants were kept in a **propagator at 80–90% RH for 72 h**, then a glasshouse at 18–20 °C.
 
 **Results.**
-- Sporangia ranged from 16.25 µm (Pantnagar) to **22.5 µm (Bharatpur)**; germination 74.6–90.0%.
+- Sporangia ranged from 16.25 µm (Pantnagar) to **22.5 µm (Ludhiana)**; Bharatpur was 19–20 µm (corrected after the full-text read); germination 74.6–90.0%.
 - Incubation period 4–9 days; **latent period 9–12 days.**
 - **The Delhi isolate gave small pustules (0.5–1.5 mm) and the lowest disease index (15.9%)**; Pantnagar gave the highest (22.3%) and large pustules (1–3 mm).
 
@@ -3467,3 +3467,111 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 2. **Report the number of independent units per class** (plots, leaves) next to every accuracy. A pixel count is not a sample size.
 3. **Run the model comparison (ANN or SVM vs a network) on identical grouped splits**, or the "DL vs ML" conclusion is about split leakage, not model capacity.
 4. **Label tissue, not just the leaf, if you do pixel-level work on ASD or benchtop data:** healthy tissue on an inoculated leaf is not "diseased".
+
+## + Entry 46, Mandal et al. 2022: full methods, results and discussion read
+
+**Corrections and additions to the entry above.**
+1. **The scores look like a ranking, not independent ratings.**
+   - In *both* conditions, the 10 genotypes received **exactly one each of scores 0, 1, …, 9** (upland BL-18 = 9 … VL 32475 = 0; lowland DH-79 = 9 … DH-94 = 0; Table 1).
+   - Independent IRRI 0–9 scoring of 10 genotypes would almost never fill every class exactly once, twice. The scores were probably assigned by ranking the genotypes.
+   - That deepens the genotype–score confound already noted: the "severity gradient" *is* the genotype order.
+2. **The regressions use one value per score.**
+   - Table 3 gives a single REV and a single Σ dR(670–780) per score level, so the R² of 0.81 (upland) and 0.91 (lowland) are fits through **10 averaged points** with an ordinal score treated as linear.
+   - Replicate-level spectra (3 replications in RBD) are not analysed. There is no error term, no CI and no validation.
+   - REV is not strictly monotonic: upland scores 4 and 5 give 0.005954 vs 0.005993.
+3. **No red-edge blue shift was observed.** The authors state this explicitly. Only the red-edge *amplitude* (REV) and Σ dR fell with severity: upland REV 0.0094 → 0.0023; lowland 0.0104 → 0.0019; Σ dR 0.45 → 0.14 and 0.49 → 0.10.
+   - The abstract's "upland" label for both pairs is a typo; the second pair is lowland.
+4. **Measurement:**
+   - One date ("peak infection"), natural infection, ASD 25° FOV at 0.5 m above canopy, clear-sky 11:00–13:00, 30 scans averaged, panel re-referenced when light changed.
+   - At 0.5 m a 25° FOV gives a footprint of only **≈ 22 cm diameter**. The number of footprints per plot is not given.
+5. **The sensitive regions** (|r| > 0.6 with score): 690 nm, 700–1000 nm, 1475 nm and 1950–2100 nm upland (the SWIR-1 relation was weak in lowland). In first derivatives: 490–550 and 680–760 nm (positive), 550–680 nm (negative), plus 1100–1200 and 1250–1340 nm.
+   - At score 9 the canopy spectrum approaches soil, because the plants are almost dead.
+
+**What to take into v3.**
+1. **This is your division's paper, so phrase the critique constructively.** For example: "Mandal et al. (2022) identified REV and red-edge amplitude as blast-sensitive across 10 genotypes; because each genotype carried one score, our design separates genotype from disease by crossing varieties with inoculated and healthy plots."
+2. **Keep REV/amplitude and Σ dR(670–780) in the derivative feature set**, since your committee will expect them. **Do not expect a REP blue shift** as the main early signal: none appeared here even at severe blast.
+3. **Analyse at replicate (plot) level, never on per-score means.** Treat the score as ordinal or use PDI (continuous). Report CIs.
+4. **ASD footprint:** at 0.5 m with 25° FOV the spot is about 22 cm across, smaller than one mustard plant's canopy at later stages. In v3, take several spots per plot (e.g. 5–10 on a fixed pattern) and average them, or use a fore-optic and height that cover ≥ 0.5 m. Say which in the SOP.
+5. **Score independently and blind.** Rate plots without the genotype list in hand, so scores are not a ranking. With two raters on a subset, report agreement (ICC or weighted κ).
+
+## + Entry 68, Vickers & Altman 2001: full text read
+
+**Additions.**
+- **Power example:** with baseline–follow-up correlation r = 0.6, a trial needing **85 units** for a follow-up-score analysis needs **68** for change scores and **54** for ANCOVA.
+- **The ANCOVA advantage over change scores is small when r > 0.8.** Change scores are then a "reasonable alternative", especially with restricted randomisation that balances baselines.
+- The ANCOVA group coefficient b equals the difference in mean change between groups, adjusted for baseline. It comes with a CI and P value, and it is unbiased under chance baseline imbalance.
+- Check assumptions (transform, e.g. log, if needed). Extra prognostic covariates can be added.
+
+**What to take into v3.**
+1. **Plot-level spectral features are probably highly correlated between DAI −1 and DAI 2–8** (same plots, days apart). So ANCOVA vs change score will give similar answers. Pre-specify ANCOVA anyway, report the observed baseline–follow-up r, and say why the choice hardly matters if r > 0.8.
+2. **Add the blocking factor and variety as covariates** in the same model (x_DAI = β0 + β1·group + β2·x_DAI−1 + block + variety), as the note allows.
+3. **Use the power numbers for your plot count.** With few plots per group, ANCOVA's efficiency gain is worth stating in the committee response.
+
+## + Entry 73, Pandey, Tewari & Awasthi 2013: full text read
+
+**Corrections and additions.**
+1. **Largest sporangia: Ludhiana (20.5–22.5 µm), not Bharatpur (19–20 µm).** Fixed in the entry above.
+2. **Protocol details:**
+   - Zoospores released by holding the sporangial suspension at 18 °C for 4 h; inoculum **2.5 × 10⁵ zoospores mL⁻¹** sprayed with an atomiser on **cotyledons at 7 DAS**.
+   - Then 72 h in a propagator at **80–90% RH**, followed by a glasshouse at 18–20 °C with soil moisture 80–85%.
+   - Inoculum was multiplied on cv. Varuna. Sporangial germination was tested at 10 °C for 7 h.
+3. **Definitions matter for your DAI windows.**
+   - **Incubation period** = time to *first appearance of symptoms*: **mostly 6 days** (range 4–9).
+   - **Latent period** = time to *complete pustule development*: 9–12 days.
+   - So at cotyledon stage in an 18–20 °C glasshouse, **first symptoms usually appeared around DAI 6**, well before the 9–12-day latent period your notes quote.
+4. Disease index at 13 DAI on a 0–6 leaf-area scale (Conn et al. 1990, an *Alternaria* key), pooled over 2010–11 and 2011–12 and over 13 Brassica genotypes, including immune ones that pull the means down.
+   - GSL-1 (*B. napus*), PBC-9221 (*B. carinata*) and NRCDR-515 were not infected by any isolate.
+   - So the isolate means (Delhi 15.9%, Pantnagar 22.3%) understate severity on susceptible *B. juncea* (up to 46–59% on single genotypes).
+
+**What to take into v3.**
+1. **Re-check the claim that DAI 8 is "pre-symptomatic".** Under Pandey's conditions first symptoms came at about DAI 6. Mishra et al. 2009 (entry 38) report incubation of 10 days (cotyledon) and 13 days (true leaf), and January field temperatures in Delhi are cooler, so DAI 8 may well be pre-symptomatic in your field. **Define "pre-symptomatic" per plot by daily scouting** of tagged leaves (first chlorotic flecks or pustule initials), not by a calendar DAI. Treat 2 and 5 as the safe pre-symptomatic dates and DAI 8 as "conditional on scouting".
+2. **Distinguish incubation (first symptom) from latent period (sporulating pustule)** in the thesis text. They differ by 3–6 days and change what "early detection" means.
+3. **Inoculum concentration:** report yours in zoospores mL⁻¹ with a haemocytometer count, as Pandey did, so it is comparable.
+4. **Severity scale:** Pandey used a 0–6 leaf-area key built for *Alternaria*. For white rust on true leaves, say which key you use (e.g. a 0–9 white-rust scale or % leaf area), with its source, and keep it fixed across dates.
+
+## + Entry 74, Chatterjee et al. 2022: full text read
+
+**Corrections and additions.**
+1. **Inoculation was a 20 µL drop, not a spray.** Two drops of 2.5 × 10⁴ sporangia mL⁻¹ were pipetted onto the adaxial surface of 7-day-old cotyledons or true leaves. Then 24 h dark, followed by 16:8 h light at 18 ± 2 °C and **95% humidity**.
+   - **Controls received 20 µL of sterile water, a mock inoculation.** This is a white-rust-specific precedent for your mock spray.
+2. **Timeline:** pustules (abaxial) began **≈ 10 DAI**, and the incubation period was 10–13 days on cv. Varuna. Disease was scored at 14 and 21 DAI. By 21 DAI there was severe chlorosis and pustules were declining.
+   - Biochemistry sampling: 6 h, **7 DAI ("no symptoms")**, 14 DAI (symptom initiation) and 21 DAI.
+3. **A pre-symptomatic biochemical difference exists.** Total soluble sugar differed significantly between control and inoculated tissue **from 7 DAI**. Protein, phenols, SOD and H₂O₂ diverged progressively after that.
+4. **Phenols fell, they did not rise.** In this susceptible cultivar, inoculated tissue had *lower* total phenols than controls: −17 to −30% in true leaves and −32 to −40% in cotyledons at 21 DAI.
+   - Protein fell 5–38% relative to controls; SOD rose (true leaves +15–41%); H₂O₂ rose 1.1–4.3-fold, all scaling with isolate virulence (Pantnagar > Samastipur > Hisar).
+   - **The S1 synthesis row is corrected** to say the direction of the phenol change depends on host reaction.
+5. **Severity (DI)** on true leaves at 21 DAI: Pantnagar 83%, Samastipur 50%, Hisar 44%.
+   - The scales are a 0–9 cotyledon scale (Williams 1985) and a 0–5 % pustule-area true-leaf scale (Mishra 2009). Table 1 calls the latter 0–6 (Conn 1990), an internal inconsistency.
+   - Design: 15 seedlings × 3 replicates per isolate and stage; two-way ANOVA with Bonferroni tests.
+6. **Pustules form first and mostly on the abaxial (lower) leaf surface.** The upper surface shows flecks, chlorosis and only later pustules.
+
+**What to take into v3.**
+1. **Cite Chatterjee 2022 for the mock control** (sterile water on controls) alongside Zhang X. 2024 and Yu 2025. It shows the practice is standard in *A. candida* work.
+2. **Biological basis for Objective 3:** a significant sugar change at 7 DAI, before symptoms, at leaf level. It supports looking for a canopy signal in DAI 5–8. Note that it was found with drop inoculation at high humidity, not with field spray.
+3. **The nadir view problem is real.** Early pustules sit on the abaxial surface. A nadir UAV sees the adaxial surface, so the pre-symptomatic canopy signal must come from physiology (pigments, water, temperature), not from pustules. Consider one oblique flight or leaf-flip photos of tagged leaves as a check.
+4. **Incubation of 10–13 days on Varuna** (vs ~6 days in Pandey 2013 on cotyledons at a higher zoospore dose) shows how much timing depends on inoculum, stage and humidity. That is one more reason to define symptom onset per plot by scouting (entry 73 addition).
+5. **Optional cheap physiology on tagged leaves:** soluble sugars and H₂O₂ at DAI 2, 5, 8 and 12 in inoculated vs mock plots, as ground truth for the pre-symptomatic window.
+
+## + Entry 80, Rana et al. 2017: full text read
+
+**Corrections and additions.**
+1. **Site and design:**
+   - Palampur, HP (1,290 m). Varieties RCC-4, Kranti and Varuna; sown 10, 20 and 30 Oct and 9 Nov.
+   - RBD with 3 replicates, two seasons pooled. Weather station 60 m from the plots.
+   - **GDD base temperature 5 °C** (Nanda et al. 1996).
+2. **GDD to a stage is not constant across sowing dates.** That matters for using GDD as a stage label.
+   - Emergence → 50% flowering: ≈ 680 °C·d (10 Oct), 640 (20 Oct), 618 (30 Oct) and **≈ 607 (9 Nov)**.
+   - Flower initiation: 493 → 395 °C·d. Maturity: 1,390 → 1,148 °C·d.
+   - The authors attribute this to temperature *and* photoperiod. **Varieties did not differ** (Varuna ≈ RCC-4 ≈ Kranti within ~5 °C·d).
+3. **Days from emergence:**
+   - 50% flowering: 67.5 (10 Oct), 71.4 (20 Oct), 81.0 (30 Oct), **91.0 (9 Nov)**.
+   - Pod initiation: 75.9 / 81.2 / 93.4 / 99.2.
+   - Maturity (from sowing): 158 → 138 days.
+   - Emergence took 7–11 days.
+4. **Regression:** GDD, HTU and PTU explained 83–85% of dry-matter variation (n = 48 plot-seasons), "verified" on the same data (RMSE 88.5 kg ha⁻¹).
+
+**What to take into v3.**
+1. **Record BBCH on every flight date; don't rely on GDD alone.** Rana shows a ~70 °C·d spread in GDD-to-flowering across sowing dates. A GDD-based stage label is approximate by about a week.
+2. **Check the flowering overlap with your DAI windows.** From these durations (hill site, cooler than Delhi), sowings in late October to November reach 50% flowering about 70–90 days after emergence.
+   - Calculate, for each of your sowing dates, the expected stage at inoculation (30 Dec) and at DAI 2–25. If any sowing enters bolting or flowering inside the pre-symptomatic window, flowering will confound the canopy signal. Plan the flower covariate or percentile spectra for exactly those sowings (S5 item 4).
+3. **Use base 5 °C and state it.** It is the common Brassica base, and this paper is a citable source for it. Compute GDD from the IARI observatory and include it as a covariate in the stage-stratified models (S26, S38).
