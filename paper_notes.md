@@ -4303,3 +4303,76 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
   1. **A clear, citable example of the early-stage generalisation gap.** A model trained on obvious (late) symptoms drops to near chance on slight infections. v3 should (a) include early and low-severity plots in training, not only peak-symptom dates, and (b) **report performance stratified by severity class or DAS stage**, not only pooled. This directly supports our per-stage reporting for Task C.
   2. **For mustard white rust, a*/b* thresholding is the wrong colour axis.** White rust pustules are white or cream: high L*, low chroma. They are not yellow or orange like rust. A Lab green–yellow split would miss them, and chlorotic halos would be confused with senescence. If we use proximal RGB leaf images for ground-truth severity, segment on L* and chroma (or train a small segmenter) and **validate the pixel ratio against visual PDI scores** before using it as a label.
   3. Colour-ratio severity is only a valid label after it has been checked against the reference scoring. This paper shows the failure mode: no validation at all.
+
+### ee17403f: Xie, Shao, Li & He 2015, tomato early/late blight by leaf hyperspectral imaging (Sci. Rep. 5:16564, full text)
+- **Material:** detached leaves of one cultivar (Zheza 809) inoculated with agar plugs. Mock-inoculated healthy controls were **kept in a separate growth chamber** (same 24 °C and 90% RH settings). Leaves were collected at about 48 h, **once small spots had appeared**: 120 healthy, 120 early blight and 70 late blight.
+- **Imaging:** a 380–1023 nm line-scan (Specim V10E) under halogen light, Teflon white reference, analysed over 400–1000 nm.
+  - Each sample is a **manually placed 20×20 px ROI on the lesion** (or the corresponding area for healthy leaves), averaged.
+  - Split: every third consecutive sample goes to the test set (207 train / 103 test).
+  - SPA picked 5 wavelengths: 442, 508, 573, **696 and 715 nm**.
+- **Results:**
+  - Full-spectrum ELM: 100% train and test.
+  - SPA-5 ELM: 97.1% test. All 3 errors were late blight.
+  - Single bands: 715 nm was best at 77.7%; the others 57–60%.
+  - **GLCM texture** from the same 20×20 px ROI was weak: individual features 53–72%, and all 40 features combined only 60.2%.
+  - Reflectance was lower in the NIR for diseased leaves, and the 970 nm water feature was weaker.
+- **Reading:** the near-perfect spectral accuracy is for *visibly lesioned tissue vs healthy tissue*, from ROIs chosen by eye on the symptoms. It is symptom recognition, not early detection.
+  - The controls came from a different chamber, which is the "same-environment controls" confound already in our list.
+  - Leaves from one inoculation batch are pseudo-replicates, so a systematic every-third split does not test generalisation.
+- **What to take into v3:**
+  1. The red-edge picks (696/715 nm) agree with the other HSI papers. Cite them as supporting evidence for red-edge features, not for accuracy.
+  2. **Texture computed on tiny lesion-centred ROIs carries little information.** In v3, texture or heterogeneity features are computed over the whole masked plot canopy (within-plot STD/GLCM), which is a different and more defensible use.
+  3. A further citation for why healthy and diseased material must share the same environment. In our field design, healthy (protected) plots are interspersed in the same blocks.
+
+### cb4d7aad: peach bacterial shot-hole severity grading by leaf HSI (Agriculture 2026, 16:2314, full text)
+- **Material:** 163 detached leaves from one orchard (Beijing) in one season, imaged within 2 h of picking.
+  - Imager: SOC710 (400–950 nm, 218 bands) in a dark box under halogen light.
+  - Grades 0–4 follow the industry standard (lesion % of leaf area: 0, ≤5, 5–25, 25–50, >50). The lesion area was **delineated in ENVI and graded independently by two assessors, with disagreements re-examined**.
+  - Each leaf gives 6–10 ROIs **on the chlorotic halo around the holes**, 1,270 ROI spectra in total.
+- **Validation (the reason this paper is worth reading):**
+  - The split is **leaf-disjoint**: 129/17/17 leaves stratified by grade. Every scaler, wavelength selection and hyperparameter is fitted on the training leaves only.
+  - The authors measure the **within-leaf ROI-spectrum correlation at 0.998**, so the effective test n is **17 leaves, not 127 spectra**.
+  - They report spectrum-level, leaf-vote and leaf-mean accuracy, plus a **cluster bootstrap over leaves** and **repeated grouped 5-fold CV over all 163 leaves**.
+  - Pairwise model rankings are explicitly called descriptive. The best feature-subset pairings were picked on the test set, and the authors say so.
+- **Results:**
+  - Best full spectrum: SNV + Elman RNN at 77.2% spectrum-level, 100% leaf-vote and 94.1% leaf-mean. SNV + LR scored the same 77.2% / 94.1%.
+  - **Linear models (LR, LDA) matched the deep nets.**
+  - SG + first derivative clearly beat raw spectra for the SVM (+8.7 points).
+  - Errors are almost all between **adjacent grades**. Grade 4 was the worst under the full spectrum, but with only 3 test leaves it is not interpretable.
+  - **Reduction to 10 bands cost 10.2 points at spectrum level and 5.9 at leaf level.** The best subset was SISS at 66.9%; SPA and IRIV were weakest, at about 50–55%.
+  - **With 10 bands, Grade 0 (healthy) became the hardest class** (mean 0.45 and sometimes 0.00), because band selection discarded the visible bands that separate healthy from mild.
+  - The red edge around 731–736 nm was picked by 5 of the 8 selectors.
+  - The authors note the "much lower than ROI-as-independent" numbers themselves.
+- **What to take into v3:**
+  1. **A model for our reporting section.** Use the grouping unit (our plot, their leaf) as the statistical unit. State the effective n. Use a cluster bootstrap over plots for the CIs and repeated grouped k-fold over all plots. Call model rankings within the CI "descriptive". Cite it alongside the LLO/plot-grouped CV references, because it shows in one dataset how ROI-as-independent inflates performance.
+  2. **Ordinal structure:** severity grades get confused with their neighbours. For Task C (severity), report the adjacent-grade confusion, and consider ordinal or cost-sensitive loss or regression on PDI instead of nominal multi-class.
+  3. **Band reduction has a measurable cost, and it lands first on healthy-vs-mild.** That is exactly our early-detection boundary. Do not assume a 5–10-band subset preserves early discrimination; test the reduced band set against the full set within the same plot-grouped folds.
+  4. The reference grading (planimetric lesion % plus two independent assessors and reconciliation) is a good template for our leaf-level PDI ground-truth protocol.
+
+### d48d33f5: Yuan et al. 2022, mouldy peanut detection by SWIR HSI with an embedded band-selection CNN, "PCNN-FS" (Comput. Electron. Agric. 197:106963, full text)
+- **Material:**
+  - Three market peanut varieties. "Mouldy" kernels were incubated at 37/28 °C and **90% RH** for 20 days (short-term) or 30 days (long-term). The **healthy controls were stored dry and ventilated**.
+  - Imaging used a HySpex SWIR-320 (960–2568 nm, 288 bands).
+  - Training images held 2,510 kernels; a **separately scanned mixed tray of 1,078 kernels** served as validation. This is a better split than most papers, because it uses different images.
+  - Aflatoxin B1 test strips confirmed the labels: every healthy kernel was negative and every incubated kernel positive.
+- **Method:** a patch-based CNN with a first depthwise layer whose per-band weights are L1-penalised, so band selection is learned jointly with the classifier. The penalty t trades accuracy against band count, and the authors track the stability of the selection over epochs with a "differential spectral angle".
+  - At t = 10⁻² the selected bands were 988, 1321, 1933, 2234 and 2563 nm.
+- **Results (pixel/patch-level, validation set):**
+  - Short-term mouldy vs healthy: PCNN-FS on 5 bands 97.3%, full-band PCNN 98.0%, 1D-CNN 91.9%, SPA-SVM 83.2%.
+  - Long-term mouldy vs healthy: 98.75% (PCNN-FS on 5 bands).
+  - Adding GLCM texture to SPA/CARS bands gave about +4%.
+- **Critique:**
+  - The treatment differs from the control in **moisture history** (90% RH vs dry storage), and 2 of the 5 "key" bands are water bands (988 nm O–H, 1933 nm O–H). Part of the separation may therefore be kernel moisture, not mould.
+  - Accuracy is per patch, not per kernel. The paper is off-topic for crop canopies (stored kernels, SWIR).
+- **What to take into v3:**
+  1. **Embedded (learned) band selection with an L1-penalised input layer** is a neat alternative to filter selectors (SPA/CARS). For our pseudo-image networks in Tasks A/B, a per-band gating layer gives built-in band importance. It must still be fitted inside each training fold.
+  2. Another clear treatment-environment confound: healthy and diseased material kept under different humidity. Add it to the confound citations alongside Xie 2015.
+
+### e4bdc228: Wang Xinming et al. 2023, YOLOv4 vs YOLOv7 for leaf disease (AgBioForum 25(1):58–67, full text)
+- **Data:** PlantVillage only (lab images of single leaves on a plain background), using its own train/test lists. The class table is inconsistent: for example "Cedar apple rust" has 220 training and **5** test images.
+  - The paper never describes how bounding boxes were annotated for an image-classification dataset.
+  - Training: 224×224 input, LR 0.001, up to 3,000 epochs.
+- **Results:** a single summary table. YOLOv4: precision 0.74, recall 0.62, F1 0.70, mAP 0.79. YOLOv7: 0.82, 0.78, 0.80, 0.82.
+  - There are no per-class results, no IoU threshold for the mAP, no confidence intervals and no field test.
+  - Most of the text is generic background and architecture description. The architecture comparison table is copied from the COCO benchmark.
+- **What to take into v3:** essentially nothing quantitative. At most, cite it as an example that even on PlantVillage, detection-style mAP for lesion localisation is only about 0.8, much lower than the 99% classification accuracies usually quoted. Not needed in the thesis.
