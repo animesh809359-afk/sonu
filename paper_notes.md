@@ -3821,3 +3821,130 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
    This makes your "4 regions × 3 parameters" reproducible.
 3. **For the ASD SWIR leaf analysis (S42) on fresh leaves:** the 2.1 and 2.3 µm features are masked by leaf water, so do not expect dry-matter or protein band depths to work without water compensation. A water index (e.g. 970 nm or 1200 nm depth) is a safer SWIR feature for disease.
 4. Kokaly's practice of selecting wavelengths on some sites and testing on others is an early example of the external validation your plot-grouped CV approximates. One line in the discussion is enough.
+
+---
+
+## + Entry 84, Thenkabail et al. 2004: full text read
+
+**Corrections and additions to the entry above.**
+- **What a "lambda–lambda R² map" is in this paper.** It is the R² between **every pair of bands (band i vs band j)** across samples: a **redundancy map**. Low R² ("bull's eyes") marks pairs carrying unique information (Figs. 4 and 5, Table 4).
+  - That is **not** the same as your S27 NDSI/RSI maps, which plot the R² between an index built from bands i and j and a **response** (DI).
+  - The response-based "lambda-by-lambda" NDVI contour maps come from **Thenkabail, Smith & De Pauw 2000** (*Remote Sens. Environ.* 71: 158–182). Cite that for S27, and Thenkabail 2004 only for band redundancy and the optimal-band list. *(Check the 2000 reference before citing it; it is not among the uploads.)*
+- **Data:**
+  - ASD FieldSpec Pro FR, 18° FOV, nadir from **3 m** on a ladder. 10–15 spectra along a 30 m transect were averaged into one sample per location.
+  - More than 1000 samples: African savanna shrubs, grasses, weeds, six crops and fallows.
+  - Water bands removed (1.35–1.44, 1.79–1.99, 2.36–2.50 µm). 1680 good 1-nm bands were **averaged to 168 bands of 10 nm** (Hyperion-like).
+- **Methods:** PCA, the inter-band R² maps, stepwise discriminant analysis (Wilks' lambda) and derivative greenness indices (DGVI), pooled into a band-frequency ranking that gave **22 optimal bands** (Table 6).
+- **Only 9 of the 22 bands lie in 400–1000 nm:** 495, 555, 655, 675, 705, 735, 885, 915 and 985 nm. The rest are far-NIR (1085–1285) and SWIR.
+  - Adding the far-NIR bands gave the **largest single accuracy jump (+15%)**, and SWIR another +8%.
+  - So a VNIR UAV camera misses much of what Thenkabail found most useful.
+- **Accuracy:**
+  - Weeds: 56% with 3 bands → 72% with 7 → 90% with 13 → 97–98% with 22.
+  - Crops: 90% with 13 bands, but **more than 50 bands for 98%**.
+  - Six VNIR narrow bands slightly beat six simulated ETM+ broadbands (including SWIR).
+- **Recommended bandwidth:** about **30 nm** is "likely to cover a diverse range of vegetation". The authors warn against making bands too narrow.
+- **Caveats:**
+  - The classes are **different species**, which are spectrally far apart. The "10–20 bands are enough" result is about species discrimination, not subtle within-crop disease differences.
+  - Band selection (SDA) and accuracy assessment appear to use the same samples, so accuracies are optimistic.
+
+**What to take into v3.**
+1. Keep Thenkabail 2004 for (a) **redundancy-based band screening** (drop one band of any highly correlated pair before modelling) and (b) "a modest number of well-chosen bands captures most information". Cite **Thenkabail 2000** for the NDSI/RSI response maps (S27).
+2. On the 483 vs 280-band question: Thenkabail's 1 nm → 10 nm averaging and the ~30 nm advice support aggregating to about 6–10 nm. Choose once (e.g. 6 nm), apply the same choice to ASD-convolved and UAV data, and state it.
+3. **Be explicit that your UAV range is VNIR only.** Thenkabail's largest gains came from far-NIR and SWIR, which only the ASD covers. This is another reason the leaf-scale ASD analysis (S42) can show more than the canopy analysis.
+
+---
+
+## + Entry 85, Zarco-Tejada, González-Dugo & Berni 2012: full text read
+
+**Corrections and additions to the entry above.**
+- **Platform and altitude:** a 5 m fixed-wing UAV flying at **575 m AGL**, not a low multirotor.
+  - Headwall Micro-Hyperspec: 260 bands, 400–885 nm, **6.4 nm FWHM, 1.85 nm sampling**, about 300:1 SNR, 40 cm pixels.
+  - Miricle 307 thermal camera, 640 × 480, 40 cm.
+  - Atmospheric correction with SMARTS (hyperspectral, using a sunphotometer for aerosol optical depth) and MODTRAN (thermal, using a local weather station).
+- **Airborne data: one date (14 September 2010, 11:00).** The "through the season" tracking in my earlier note came from **fixed point sensors** (IRT and Skye PRI on 8 and 4 crowns, logged every 5 minutes), not from the UAV.
+- **Design:** citrus (orange and mandarin), 4 irrigation treatments (farmer, 100% ET, RDI 37% and RDI 50%) × 4 replicates = 16 blocks of 12 trees. Gs was measured on 12 trees and Ψ on 40 trees on the flight day.
+- **Airborne results vs Gs and Ψ (Table 3):**
+  - Crown temperature: Gs r² 0.78 (p < 0.05, small n); Ψ r² 0.34.
+  - **PRI570 not significant; PRI515 r² 0.59** (Gs) and 0.38 (Ψ). The 515 nm reference reduces canopy-structure effects.
+  - BGI1 (R400/R550) had the highest significance: Gs 0.62, Ψ 0.49.
+  - Structural indices RDVI, TVI and MTVI1 gave about 0.6 with Gs; **NDVI was not significant** with Gs.
+  - SIF by FLD3 (747/762/780 nm): Gs 0.67, Ψ 0.66. Simple radiance differences and ratios failed.
+- **SIF feasibility (FluorMOD simulation):** at 6 nm FWHM, FLD3 retrieval error was about 12% vs 4.6% at 1 nm. It works only with **fine sampling (~2 nm) across the O₂-A band at 760 nm** and adequate SNR. Sub-nanometre resolution is not required.
+- **Timing:** in the point-sensor series, **Tc − Ta responded to re-watering before PRI did**. Tc − Ta reached up to 5 K in stressed trees vs < 2 K in well-watered ones. Thermal is the faster, transpiration-linked signal; PRI lags because it follows the xanthophyll cycle.
+
+**What to take into v3.**
+1. **Add PRI515 next to PRI570** in the index list, and report both. Zarco-Tejada shows PRI570 can fail at canopy scale while PRI515 holds.
+2. **SIF:** only claim it if your hyperspectral camera covers 747–780 nm with ≤ 2 nm sampling and ≤ 6–7 nm FWHM. Otherwise leave SIF out and say why.
+3. **Measure Gs at flight time** on a subset of plots, as they did. A thermal-vs-Gs link (S31) needs both measured within the same hour.
+4. Pure-canopy extraction mattered here (crowns at 40 cm). For mustard at UAV height, your crop mask plays the same role. State the mask threshold and the fraction of pixels kept per plot.
+5. The water-stress vs disease confusion warning in my earlier note still stands. Keep irrigation uniform, and log the irrigation dates against flight dates.
+
+---
+
+## + Entry 86, Liu Y. et al. (WPMI): full text read
+
+**Corrections and additions to the entry above.**
+- **Year:** the article is **Liu et al. 2026** (*Plant Phenomics / Remote Sensing* (SPJ), doi 10.34133/remotesensing.0955), not 2025. Fix the citation.
+- **Data:**
+  - Leaf: **Specim IQ** handheld hyperspectral camera (204 bands, 400–1000 nm). Greenhouse 2022 (780 leaves; potted, inoculated); field 2023 and 2024 (240 + 240 leaves).
+  - Field: Xinxiang. In 2022, one susceptible variety (Aikang 58) in 84 m² plots, inoculated to a 1–9 severity gradient. In 2023–24, two varieties (Aikang 58 and the mildly susceptible Kelin 618), each with **36 inoculated plots**, separated from healthy plots by 5 m of oilseed rape.
+  - **Few healthy plots:** each healthy plot of 2023 was split into 3 sub-plots to serve as the healthy plots for 2024.
+  - **In 2022 all plots, including the healthy ones, became infected** (stated in the hot-spot results).
+  - In 2023–24, inoculation was "less strict" because of a spore shortage: at least one pot of infected seedlings per plot.
+- **Canopy data:** ASD FieldSpec HandHeld 2 at 1.2 m (5 positions × 3 spectra per plot); UAV Resonon Pika L (150 bands, 400–1000 nm) at **120 m, about 10 cm GSD**. DI from 20 plants × 5 frames per plot, 0–9 scale.
+- **Index construction:**
+  - Single-band LDA on leaf spectra picked **661 nm**, with only 63–69% accuracy alone.
+  - G and NIR were then chosen by exhaustive search with LDA (554 and 760 nm). No held-out test is described, so the leaf-level OA (80–86%) is in-sample.
+  - The canopy-scale test is the useful part: an index **built only from leaf spectra** was then regressed against plot DI. Linear R² was fitted per dataset, without CV.
+- **Canopy results (WPMI_G):**
+  - Ground R² 0.93 / 0.55 / 0.69 and UAV R² 0.90 / 0.51 / 0.65 for 2022 / 2023 / 2024.
+  - **By variety, UAV R² ranged from 0.15 to 0.93.** For Kelin 618, DI stayed below 20%, so the low R² reflects a narrow range.
+  - The traditional biomass index MSR reached R² 0.28–0.87 and lagged in time: no healthy–infected difference on the first 1–2 dates of each year.
+- **"Specific" index is not specific.** The authors' own Fig. S14 shows WPMI_G also responds to **wheat stripe rust and corn northern leaf blight**. Only rice blast (a hemibiotroph) escaped it. WPMI_G = (R760 − R554)/(R661 + R554) is in practice a chlorophyll-plus-structure index.
+- **Green brightening:** the authors link WPMI_G's edge over WPMI_R to **white mycelium on the upper leaf surface** raising green reflectance.
+- **Hot-spot maps:** Getis–Ord Gi* with Jenks classes. Checked only visually against inoculation patterns, with no quantitative validation, though the paper calls their credibility "beyond question".
+
+**What to take into v3.**
+1. Still the best template for **Part K (leaf → canopy)**: design the WRI on ASD or leaf-camera spectra, then test the **fixed formula** at UAV scale against plot DI without refitting the band choice. Report R² **per year or season and per variety**, as Liu does. The spread (0.15–0.93) is the honest message.
+2. **Do not call the WRI "specific"** unless you test it against another disease or stress. If you cannot, call it a white-rust *sensitive* index.
+3. **The white-mycelium mechanism does not transfer directly.** Powdery mildew mycelium is on the adaxial surface. White rust pustules are mostly **abaxial** (entries 73/74), so a nadir camera sees less of the white signal. Expect the green-band boost to be weaker, or to appear only once staghead or adaxial chlorosis develops.
+4. Run ReliefF and band search **inside folds** at leaf scale, and give the leaf-level OA with a held-out set. Liu's 80–86% is in-sample.
+5. If you use hot-spot maps (Getis–Ord), validate them quantitatively against scored plots (e.g. agreement of hot or cold classes with DI terciles). Do not rely on visual agreement.
+
+---
+
+## + Entry 87, Maimaitijiang et al. 2017: full text read
+
+**Corrections and additions to the entry above.**
+- **Design:**
+  - **One date** (4 August 2016, 70 days after planting), one field (Columbia, Missouri), 3 soybean cultivars.
+  - The irrigation treatment **failed**: heavy rain removed any irrigated vs rainfed difference.
+  - Ground truth at marked points:
+    - LAI-2200C;
+    - DUALEX Chl and NBI ("N" is the **DUALEX Nitrogen Balance Index**, not measured tissue N);
+    - extracted Chl a and b;
+    - height;
+    - fresh and dry biomass from 1.52 m² cuts.
+  - Flights and ground work ran from **10:30 to 15:00**, a 4.5 h window, which is long for a thermal comparison.
+  - Sensors: Sony A7R RGB (4 cm), Parrot Sequoia MS (4 bands; irradiance-sensor calibration only, no panels mentioned) and ICI 8640 thermal, all at 30 m.
+  - Plant height = SfM DSM minus a 1 m LiDAR DEM. Vegetation fraction from SVM classification of the RGB image.
+- **Modelling:**
+  - Features were **pre-screened by Pearson r on the full dataset**.
+  - Then extreme-learning-machine regression (ELR), linear SVR or PLSR.
+  - Results averaged over "ten different trials". The split is not described; ELR hyperparameters were "tuned empirically".
+  - Expect optimism.
+- **Fusion gains were small and inconsistent** (ELR, relative RMSE):
+  - Chl a: MSI 10.1% → MSI+TR 9.9%. Chl a+b: MSI 12.4% → all three sensors 11.6%.
+  - N(NBI): MSI 17.3% → MSI+TR 17.1%. The authors call this "not significant".
+  - LAI: RGB 6.4% → RGB+TR 5.96%. Dry biomass: RGB 12.2%, MSI 16.3% → MSI+TR 10.2%.
+  - **All three sensors together was best only for Chl a+b.** The authors attribute this to redundancy, especially RGB and MS overlapping in the visible.
+  - Their conclusion: "data fusion does not always improve prediction accuracy dramatically".
+- My earlier note ("fusion improved estimates of every trait over single sensors") **overstates this**. Correct statement: the best fusion usually beat the best single sensor, by small margins, and adding a third sensor often did not help.
+- **Thermal complemented MS better than RGB did**, because the information overlap is smaller. That is the useful mechanistic point.
+- Some Nash–Sutcliffe values in Table 6 (E = 1.000 for PLSR dry biomass) are not credible, which suggests reporting errors.
+
+**What to take into v3.**
+1. Cite Maimaitijiang for **(a)** estimating LAI and vegetation fraction from the UAV RGB data (height from SfM, VF from classification), and **(b)** thermal adding information that is less redundant with MS than RGB is.
+2. **Do not cite it as showing that "fusion of all sensors is best"**; it shows the opposite. That supports your **leave-one-sensor-out ablation** with paired tests on identical folds (S5) as the way to claim each sensor's contribution.
+3. **For SfM plant height in mustard,** fly a **bare-soil flight** after sowing or before emergence to make the DEM. There is no LiDAR DEM at IARI.
+4. **Keep thermal flights short and fixed in clock time** (e.g. 11:30–12:30), with ground Gs in the same window. Maimaitijiang's 4.5 h window is what to avoid.
