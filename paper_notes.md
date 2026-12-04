@@ -3068,3 +3068,95 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 2. **Cut-off selection.** Zhang shows a cut-off curve (OA, omission and commission against threshold) and picks the threshold on the calibration year. For your Task A/B binary outputs, report the same curve, with the threshold fixed on training plots. It is a reviewer-friendly addition for an "early warning" framing.
 3. **Low-prevalence years.** The gain from remote sensing shrank when there was little disease. This is a citation for the honest caveat that accuracy depends on prevalence. Your field has 3/4 of plots inoculated; a farmer's field will not. Report balanced accuracy, macro-F1 and PR-AUC, not only OA.
 4. **Cultivar susceptibility as a predictor.** Zhang recommends it, and you have the 4 varieties (V1–V3 plus healthy-check variety status). Entering variety as a fixed effect in the ANCOVA, and *not* as a model feature for detection, is the cleanest compromise. The confound note under Mandal 2022/2023 explains why it should not be a detection feature.
+
+## + Entry 56, Maimaitijiang et al. 2020: full methods, results and discussion read
+
+**Design and processing details worth copying.**
+- **One flight:** 20 July 2017 at pod set (R3), 30 m altitude, 6 m/s, 90/85% overlap, 11:00–14:00.
+  - 950 yield plots of 12–14 m² (two rows each), 3 genotypes × irrigated/rainfed. Irrigation had **no** yield effect.
+- **Sensors on a custom S1000+:**
+  - Parrot Sequoia MS (550/660/735/790 nm, with sunshine sensor)
+  - **Two Mapir Survey2 RGB cameras, nadir and 45°,** for stereo SfM
+  - A Mapir NDVI camera
+  - FLIR Vue Pro R 640 thermal
+  - 18 RTK-surveyed GCPs
+- **Thermal calibration chain** (a good SOP for your thermal camera):
+  1. Warm the camera up for 15–20 min, with automatic NUC on.
+  2. Take one radiometric JPEG and one 14-bit TIFF of a blackbody (Everest Model 1000, ±0.3 °C).
+  3. In FLIR Tools, enter air temperature and RH from the on-farm weather station, plus emissivity and distance. Fit a linear DN → °C model.
+  4. Correct this with a second linear model against **ground targets** (8 wooden boards and 6 grey panels) measured with a handheld FLIR TG167, itself bias-checked against the blackbody.
+- **Canopy height:** DSM (R3 flight) minus a bare-earth DEM from a **pre-emergence flight**, validated against 144 stick measurements.
+- **Masks:** SVM soil/weed/crop mask (OA 97.4%, κ 0.96), applied to *every* layer before zonal means.
+- **Features:**
+  - 21 spectral (4 bands + 17 VIs)
+  - 2 structural (CH, vegetation fraction)
+  - 1 thermal (NRCT, with field-wide T_min and T_max)
+  - 48 texture (8 GLCM metrics × G, R, RE, NIR, CH and NRCT)
+- **Validation:** a single **70/30 random split of plots.** ANOVA on predictions by genotype. Global Moran's I on residuals with two spatial-weight definitions (inverse distance, contiguity edges + corners).
+
+**Results in more detail (test R²).**
+
+| Feature set | R² across models | Best |
+|---|---|---|
+| Spectral only | 0.46–0.52 | |
+| Structure only | 0.40–0.42 | |
+| Thermal only | 0.17–0.26 | |
+| Spectral + structure | 0.52–0.57 | |
+| Spectral + structure + thermal | 0.52–0.63 | |
+| **Texture alone (48 features)** | 0.60–0.67 | |
+| All 72 features | 0.65–0.72 | DNN-F2 0.720 (RMSE 15.9%) |
+
+- **DNNs won only when there were more than ~21 input features.** With few features, SVR and RF were as good or better. Even with all features the DNN gain was small, which the authors attribute to n = 950 being small for deep learning.
+- **DNN-F2 > DNN-F1** in every multi-modal case.
+- **Saturation:** all models under-predicted yields above ~4,500 kg/ha (all from the tall, dense AG3432); the DNNs did so less.
+- **Moran's I of residuals:**
+  - Single-sensor models: about 0.3–0.5 (strong clustering).
+  - Fusing everything: 0.03–0.15.
+  - Only DNN-F2 with all features was non-significant under inverse-distance weights (I = 0.028, p = 0.39). Under contiguity weights it was still significant (0.045, p = 0.007).
+  - **So even the best model left spatially clustered errors.** A random plot split in a spatially autocorrelated field gives optimistic test scores.
+- **Odd result:** per-genotype R² (DNN-F2 0.82–0.85) was *higher* than the pooled R² (0.72). Within-genotype variance is smaller, so this is unexpected. It suggests per-genotype metrics were computed on a different set (perhaps including training plots). Don't quote it.
+
+**What to take into v3.**
+1. **Sample size for DNN-F1/F2.** You have 48 plots × about 10–14 dates (and subplots). Maimaitijiang's DNNs needed more than 21 features *and* 950 samples to edge past RF/SVR, and only by about 0.03–0.05 R². Present DNN-F1/F2 as **comparators**, with RF/SVR/PLSR as baselines, and expect parity. Pre-register that a DNN "win" smaller than the fold-to-fold SD is not a win.
+2. **Moran's I done properly for your layout.** Use **queen contiguity** weights on the 48-plot grid. Compute I on the out-of-fold residuals of *all* plots from the GroupKFold CV, per date, not only on the 15 test plots (too few for power). Report I and the permutation p-value. A significant I means fold assignment should become spatial blocks; it is also a check on the healthy-block confound.
+3. **Thermal SOP.** Copy the warm-up + NUC + blackbody + ground-target chain. If no blackbody is available, use at least 2–3 ground targets of different temperatures (wet soil, dry soil, a black panel) measured with a calibrated handheld IR thermometer during each flight, and the AWS air temperature and RH for the atmospheric correction. This matches your plan to use weather for the thermal CTD/CTR.
+4. **The texture finding.** Multi-sensor texture alone (0.60–0.67) beat spectral + structure + thermal (0.52–0.63). That supports keeping GLCM texture from **every** sensor layer (RGB, MS bands, thermal, CHM) in your feature pool, not only from RGB.
+5. **CHM needs a bare-soil flight.** If canopy height or volume is a feature (it was dropped with LAI in the final deck), you need a pre-emergence or post-sowing DEM flight. Otherwise, document that structure features are excluded.
+
+## + Entry 57, Nguyen et al. 2023: full methods, results and discussion read
+
+**Design details.**
+- **Field:** 700 plots (35 × 20 grid, 1.2 × 5 m, 7 rows each) of spring wheat, sown 19 June 2021 and harvested 16 December.
+  - Described as three cycle-length groups, but the plots are breeding genotypes whose identity is proprietary.
+  - **No fungicide anywhere;** infection was natural.
+- **UAV:** DJI P4 Multispectral (5 bands, irradiance sensor) at **20 m, giving 1.04 cm GSD**. Two missions were needed per date to cover the field.
+  - Six dates: 30 Aug (40 DAS, tillering), 24 Sep (65), 5 Oct (77), 7 Oct (79), 26 Oct (98) and 17 Nov (121, flowering).
+- **One annotation, on 15 November,** by visual plot scoring: 592 of 700 plots labelled as **106 healthy, 430 mild and 56 severe.** The yield of all 700 plots was harvested.
+- **Features per date:**
+  - 5 bands, 43 VIs, and **360 GLCM features** (6 metrics × 4 angles × 3 distances (1, 3, 5) × 5 bands).
+  - Over 6 dates: 2,448 features, reduced by PCA to 10 components (91% of variance).
+- **Pipeline:** scaler (standard or min-max) → PCA/kernel-PCA → SVM, RF or MLP. GridSearch with ≥ 5-fold inner CV and class weights. The 3D-CNN used 5 × 5 × 3 kernels, elastic net, dropout, and augmentation by random crops inside each plot (oversampling the healthy and severe classes).
+- **Split:** random by plot, 60/20/20 for the CNN (the map shows 80/20: 473 train, 119 test).
+
+**Results in more detail.**
+- **3D-CNN OA by date:** 60% (40 DAS), 57/61/50% (65–80 DAS), 71% and 77% (100–120 DAS).
+- **All dates fused:** SVM 65%, RF 71%, MLP 77%, 3D-CNN 79% (F1 0.79).
+- **The "60% at 40 DAS" is below the majority-class baseline.** Mild is 430/592 = **72.6%**, so a model that predicts "mild" for every plot beats 60% OA. Only F1 (3D-CNN 0.55 in October → 0.77 in November) is meaningful here. The authors do not make this comparison.
+- **Severe-plot detection (SVM, test set):** 4/11 at 40 DAS → 6/11 at 121 DAS. **Eleven test plots** in total.
+- **Spectra:** raw bands could not separate healthy from mild on any date. Severe plots separated in red edge and NIR from 98 DAS.
+- **Texture:** GLCM contrast at d = 5 px (≈ 5 cm, one plant at tillering) and 135° loaded most on the PCs at early dates. CRI2 and SAVI2 loaded most at later dates.
+- **Yield:** healthy vs mild was **not** different (p = 0.28). Severe lost 564 kg/ha (95% CI 376–751).
+- **The authors' own caveats:**
+  - **Flowering confused greenness loss** (spike emergence vs disease), the same problem as mustard flowering.
+  - New green leaves on top hid symptoms on lower leaves.
+  - The two missions per date had **different resolutions**, which hurt texture and CNN features (e.g. 5 vs 7 October).
+
+**Corrections to the entry above.**
+- The pipeline used standard *or* min-max scaling inside a grid search. It does not specifically support a per-date z-score. Cite it only loosely for S23. The better citations for the per-date standardisation are the healthy-reference normalisation papers (Lv 2023, Zhang J. 2012).
+- The claim "60–80% accuracy" should carry the majority-baseline caveat.
+
+**What to take into v3.**
+1. **Always report the majority-class baseline and balanced accuracy** next to OA for Tasks A/B. Your class sizes (12 healthy vs 36 inoculated plots, and severity classes that shift over dates) make OA misleading in the same way.
+2. **Flowering.** Nguyen's own discussion makes the case for your flower handling: mask the flower pixels or use flower-robust indices, and analyse pre-flowering and flowering windows separately (A3 in the deck review). Cite it for that.
+3. **One flight mission per date at one fixed altitude and GSD.** If your field needs two batteries, keep altitude, speed and overlap identical, and resample every date to one common GSD before computing texture.
+4. **Repeated ground truth per date.** Nguyen's limitations ask for longitudinal ground truth. Your per-date PDI scoring is exactly that, so cite it as the improvement.
