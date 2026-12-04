@@ -4213,3 +4213,93 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
   - It supports the idea that leaf spectra track gas-exchange changes under a foliar biotroph.
   - It also shows that **fluorescence-based traits are the hard ones to predict from reflectance**. Do not expect Fv/Fm or NPQ to be recoverable from UAV reflectance.
   - If you relate spectra to gs or A from your porometer/IRGA data, model it within date and genotype, or with them as random effects. Otherwise R² will mainly reflect group differences.
+
+### 27ad21b9: Albahli 2025, AgriFusionNet (full text)
+- **Data actually used:** PlantVillage lab leaf images (about 54k) were mixed with field drone RGB from a Phantom 4 Pro (2.5 cm GSD) and Sequoia+ multispectral imagery. IoT readings (temperature, humidity, soil moisture and others; about 1.2 M readings every 15 min) came from only **4 farms**. The paper never explains how a PlantVillage leaf image is paired with a sensor row or a drone tile.
+- **Split:** random 70/20/10 with SMOTE, plus "stratified 10-fold" and a vaguely described "unseen-region" test (reported accuracy drop 2.1%). SMOTE is applied before or around the split, so synthetic samples can leak.
+- **Results:** 94.3% overall. The ablation gives RGB-only 89.4% and RGB+MS 91.0%; the rest of the gain is credited to the IoT branch.
+- **Internal inconsistency:** the sample sensor table is dated January–March, but the flights are reported for March–August.
+- **Confound:** with 4 farms, the sensor values effectively encode *which farm*, and farm correlates with disease prevalence. The IoT gain is therefore not evidence that the weather helps diagnose a plot.
+- **What to take into v3:** background only, and do not cite its accuracy. It supports our decision to keep weather out of the model inputs. If a reviewer asks "why not add microclimate like AgriFusionNet?", the answer is that with few sites or dates, microclimate becomes a site/date ID.
+
+### 59b99203: Patil & Kumar 2022, Rice-Fusion (full text)
+- **Data:** 3,200 samples (800 per class × 4 classes). Each is one field image paired with DHT22 temperature/RH, soil moisture and NPK readings taken at capture time. There are internal inconsistencies: 3,600 vs 3,200 samples in different places, and "blast" vs "sheath blight" in the class list.
+- **Split:** random 70/20/10, with no grouping by field, date or plant.
+- **Results:** sensor-only MLP 91.25%, image-only CNN 82.03%, fusion 95.31%.
+- **Key reading:** air temperature, RH and soil NPK at the moment of capture cannot diagnose which disease is on a leaf. A 91% sensor-only score therefore means the classes were collected at different times or places, so the sensor row identifies the *sampling session*, not the disease. This is a textbook sampling confound.
+- **What to take into v3:** cite it as a **negative example**. A "sensor-only beats image-only" result is a red flag for confounding. Our safeguards are already in the methodology: plot-grouped CV, no weather or context inputs, and a majority/calendar baseline. This paper is a concrete citation for why the leakage audit exists.
+
+### 7c8733f8: Xu & Wang 2025, wheat pest/disease with environmental-data fusion (Front. Plant Sci., full text)
+- **Data actually described:** 407 images from a public Kaggle "Wheat Leaf" dataset (3 classes: healthy, Septoria, stripe rust), augmented. The paper claims these images are combined with temperature, humidity, soil moisture and light readings, but **never says where the sensor data came from or how a sensor record is paired with a downloaded Kaggle image**.
+- **Model:** a small CNN (32→64→128 filters) for the images and a Random Forest for the sensors. The text describes both feature-level concatenation and decision-level weighted voting, without saying which one produced the headline result. Split: random 70/15/15 plus "5-fold CV".
+- **Results do not match the data:**
+  - The confusion matrix reports **8 classes** (wheat rust, powdery mildew, leaf blight, aphid, armyworm, stem rust, FHB, BYDV), each with about 275 samples. That is far more than the 407 images in 3 classes.
+  - Table 4 includes a "spectral-only" model (89.8%) although no spectral data are described.
+  - The headline is 96.5% in the abstract and Table 5, but 96.7% in Table 4. Training time is 15.3 h in one place and 10.5 h in another.
+  - NDVI and MAE are listed as "evaluation metrics".
+  - The "feature importance" percentages sum well above 100%.
+  - Figure 5 rates the data types by energy use, lifetime and recycling potential, which is irrelevant to the classification.
+- **Copy-paste residue:** the text mentions "simulation sites in protein sequences", an "MCI subgroup", and "diabetes diagnosis on CT-scan images". The MCC formula is garbled.
+- **What to take into v3:** **do not cite it for any number.** At most, it illustrates that the image+weather fusion literature in plant pathology is dominated by unverifiable or confounded results. That supports keeping weather out of the model and treating it only as context in the discussion.
+
+### 3af85c40: Feng et al. 2020, rice disease detection by HSI + MIR + LIBS fusion (Front. Plant Sci., full text)
+- **Material:** detached leaves of two cultivars (Zhefujing83, AD516), inoculated in vitro on Petri plates (blast, sheath blight, bacterial leaf blight, plus a healthy control) and harvested 4 days later with **visible symptoms**. One sample = 6 leaves. That gives 40–56 samples per class per cultivar.
+  - The Table 1 footnotes label two different columns as "leaf blight", so the class labels are muddled.
+  - MIR (KBr pellets) and LIBS need dried, ground leaf powder. Both are destructive lab methods.
+- **HSI:** 400–1000 nm line-scan under halogen light, Teflon white reference. The analysis range is 448–945 nm, with wavelet denoising, and the 6-leaf ROI mean is one sample.
+- **Split:** per class, 30 training and 5 validation samples drawn at random; the rest form the test set (52–64 samples). SVM and LR are tuned by 3-fold CV inside the training set. The CNN is trained "until training and validation accuracy reach thresholds", so validation is used for model selection and only the test figures are honest.
+  - PCA (enough PCs for 99.99% of the variance) appears to be fitted before the split. This is not stated explicitly, but it would be a mild leak.
+- **Results (test set):**
+  - **HSI alone is already the best single sensor:** Full-HSI LR 98.1% / CNN 100% (Zhefujing83); LR and CNN 100% (AD516). MIR scores 77–97% and LIBS 67–87%.
+  - **Low-level concatenation** (up to 29,894 variables) **did not improve on HSI** and often reduced accuracy. The paper says HSI "dominated", and the extra blocks added irrelevant variance.
+  - **Mid-level fusion** (PCA-HSI + PCA-MIR) gave LR 98–100%, roughly equal to HSI alone.
+  - **High-level majority voting** gives small gains over the weaker sensors and a robust outcome, because a weak sensor cannot drag the vote down.
+  - **ANOVA on the test results:** non-fusion vs mid-level fusion **p = 0.063**, and mid vs high **p = 0.055**. Neither is significant at α = 0.05. The authors' own statistics therefore do not support a fusion benefit.
+  - The cultivar changes the results; LIBS in particular differs by cultivar.
+- **What to take into v3:**
+  1. A clean, quotable example that **fusion did not significantly beat the best single sensor** once tested properly. This supports our rule of reporting fusion gains with paired tests over plot-grouped folds, against the best single-sensor model.
+  2. Raw concatenation of blocks with very different dimensionality is dominated by one block. Fuse at feature level, after per-block extraction and scaling, as v3 already does.
+  3. Decision-level voting is robust to a weak modality. It is a useful comparison for Task B.
+  4. This was detached-leaf, visibly symptomatic, destructive lab work, so it says nothing about canopy-scale or pre-symptomatic detection.
+
+### 543b9f0b: Zeng, King, Richardson & Shan 2017, UAV point spectrometer + multispectral camera fusion to estimate hyperspectral imagery (Remote Sens. 9:696, full text)
+- **System:** a hexacopter carrying a Tetracam miniMCA (bands at 490, 550, 680, 720, 800 and 900 nm; 10 nm FWHM) and an Ocean Optics STS-VIS point spectrometer.
+  - The spectrometer covers 350–800 nm, with a 1.5° FOV and 0.2 s integration. Its footprint is 0.78 m at 30 m altitude and 1.3 m at 50 m, about 48 camera pixels across.
+  - A skyward spectrometer with a cosine corrector logged irradiance, and a Spectralon panel was measured before and after each flight.
+  - There were two clear-sky flights in one day over tomato (30 m) and corn/soy (50 m).
+- **Alignment:**
+  - Spectrometer reflectance is convolved with each camera band's transmittance function.
+  - The camera pixels inside the footprint are averaged.
+  - The time shift (±10 s) and pixel offset (±100 px) are then searched for the maximum R² between the two.
+  - **Result:** Δt = −0.2 s and Δx = 45 px at Site 1 (R² = 0.95). Δt = −1.2 s and Δx = 85 px at Site 2 (R² = 0.71). The 45 px offset equals **a whole footprint diameter, caused by only a 1.4° boresight misalignment** of a "visually aligned" mount.
+  - A two-step search (time first, then space) found the same solution about 60× faster.
+- **Fusion:** PCA-based imputation (trimmed scores regression) or Bayesian imputation predicts an 840-band spectrum for every camera pixel from 5 bands. Evaluation used 21 or 43 **randomly** held-out spectrometer samples from the *same flight*, so the test samples are spatially autocorrelated with the training samples.
+  - Mean absolute error was about **17% of the observed reflectance** (ME ±3%, RMSE about 0.028).
+  - Spline interpolation from the 5 bands failed (MAE above 110%).
+  - **The largest residuals were at 680–700 nm, the red edge.**
+  - At least about 50 paired samples were needed for a stable RMSE.
+  - The mosaic georeferencing error was 1.99 m.
+- **Demo:** a PRI map (531/570 nm) is computed from the *predicted* cube, although the camera has no band near 531 or 570 nm.
+- **What to take into v3:**
+  1. **Do not derive narrowband indices (PRI, red-edge ratios) from multispectral-predicted "hyperspectral" pixels.** The predicted spectrum is a linear function of the measured bands (via the PCA latent space), so it adds no independent information. Its error is largest exactly in the red edge, where the disease signal sits. Any narrowband index must come from a sensor that actually measures those bands.
+  2. **Footprint co-registration matters for ground or point spectra.** When we compare spectroradiometer or ASD spectra with UAV pixels, compute the footprint from FOV × height, average the pixels inside it, and check the boresight or GPS offset. A degree or two of misalignment moves the footprint off the target plant.
+  3. **For cross-sensor checks, convolve the field spectra with the camera's spectral response functions** before comparing them with the UAV multispectral reflectance. This is a cheap radiometric validation step to list in the methodology. It complements Aasen's checklist.
+  4. Its random held-out validation within one flight is optimistic. This is the same pixel/ROI leakage issue we avoid with plot-grouped CV.
+
+### 6a2ab7de: Syeda et al. 2025, wheat rust detection and severity with Xception + Lab thresholding (Plant Cell Environ. 48:4126, full text)
+- **Data:** the public Yellow-Rust-19 dataset (Turkey). It has 15,000 proximal single-leaf images in 6 expert-scored severity classes (healthy, R, MR, MRMS, MS, S; 2,500 each). There are no field data of their own; the one outdoor canopy image is a qualitative illustration.
+  - The abstract wrongly attributes stripe rust to *P. triticina*.
+- **Classifier:** a binary (healthy vs diseased) Xception with transfer learning from ImageNet. The diseased training images were taken **mostly from the MS and S classes**, deliberately because their symptoms are clearer. Training uses about 2,000 images per class, validation 500 per class, and a separate 900-image test set split into three balanced 300-image scenarios.
+- **Results by severity, which is the useful part:**
+  - Healthy vs severe: 90.0% accuracy.
+  - Healthy vs moderate: 83.4%.
+  - **Healthy vs slight: 63.4%**, with 60 of 150 slightly diseased leaves called healthy. That is close to the 50% chance level on a balanced set.
+  - The "86% overall" figure averages over the three scenarios.
+- **Severity estimate:**
+  - GrabCut foreground extraction needs **a manually drawn rectangle per image**, so it is not automated.
+  - Otsu thresholding on the Lab **a*** channel then separates green from yellow, and the severity ratio is diseased pixels / leaf pixels. Classes come from arbitrary cut-offs: <0.3 slight, 0.3–0.6 moderate, 0.7–1 severe. The 0.6–0.7 range is left undefined.
+  - **The severity ratio is never validated against the dataset's own expert severity classes.** Only the GrabCut mask quality is reported (mean IoU about 90.7% on 200 images).
+- **What to take into v3:**
+  1. **A clear, citable example of the early-stage generalisation gap.** A model trained on obvious (late) symptoms drops to near chance on slight infections. v3 should (a) include early and low-severity plots in training, not only peak-symptom dates, and (b) **report performance stratified by severity class or DAS stage**, not only pooled. This directly supports our per-stage reporting for Task C.
+  2. **For mustard white rust, a*/b* thresholding is the wrong colour axis.** White rust pustules are white or cream: high L*, low chroma. They are not yellow or orange like rust. A Lab green–yellow split would miss them, and chlorotic halos would be confused with senescence. If we use proximal RGB leaf images for ground-truth severity, segment on L* and chroma (or train a small segmenter) and **validate the pixel ratio against visual PDI scores** before using it as a label.
+  3. Colour-ratio severity is only a valid label after it has been checked against the reference scoring. This paper shows the failure mode: no validation at all.
