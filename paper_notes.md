@@ -4077,3 +4077,65 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 - Use Ouhami's terms in the fusion slide and chapter: early (concatenation of plot features), feature-level, decision-level and hybrid. Say which one each of your models is.
 - Pair the Section 3.5 sentence with Mahlein 2019 (three sensors no better than two) to justify the leave-one-sensor-out ablation.
 - For the weather decision, MCFN illustrates the risk: context variables like season and location can carry the label in small trials.
+
+---
+
+## + Short notes: full text read (corrections to the short-notes table)
+
+### `13602481`: Gao et al. 2022, southern corn rust leaf spectra under sunlight
+- **Design:**
+  - Eight 8 × 3 m plots of one susceptible cultivar (ZD958). Plots 1–6 were spray-inoculated; plots 7–8 were sprayed with water.
+  - ASD FieldSpec with a **bare fibre (25° FOV), no leaf clip and no contact probe**. Each leaf was laid flat on black cloth on a board and measured at **5 cm** height (about 2.2 cm spot). A 20 cm height was used for comparison.
+  - Readings taken 11:00–13:00 on cloud-free days, with a white-panel reference every 5 min.
+  - Severity by visual uredinia cover: healthy; moderate (10–30%); severe (> 30%). Leaf curvature (flat, convex, concave) was recorded as a nuisance factor.
+- **Results:**
+  - **Leaf curvature shifted reflectance as much as disease did.** Flat-healthy leaves did not differ from concave-moderate leaves at 705 nm. Raw reflectance was therefore judged unusable.
+  - Of 10 indices, **PRI was the only one insensitive to curvature and to measuring height**.
+  - Single-index RF on PRI gave about **81% OA** on mixed-condition datasets. **Adding further indices to PRI gave no significant gain.**
+  - **SWIR indices (HI, SI, DWSI) failed under sunlight.** Solar radiance near 1600 nm is too weak for the bare-fibre setup. The authors conclude that artificial illumination (a contact probe) is "indispensable" for SWIR indices.
+- **Weaknesses:**
+  - The leaf is the unit. Healthy leaves probably came largely from the water-sprayed plots, which is a plot confound.
+  - Indices were screened by ANOVA on the same data later used for RF, with a random 70/30 split repeated 50 times. That is selection leakage plus pseudo-replication.
+  - The paper recommends PRI "for the incubation phase" but never measured incubation; only symptomatic leaves were sampled. That is an over-claim.
+- **What to take into v3:**
+  - For ASD readings in the field, use the **contact probe or leaf clip if you want any SWIR feature**.
+  - If you do take bare-fibre readings in sunlight, prefer ratio or normalised indices (PRI, RENDVI, MTCI) and record leaf flatness. Mustard leaves, and white-rust-deformed tissue, are not flat.
+  - This is one more paper in which a single well-chosen index matched a multi-index model.
+
+### `f16373a6`: Abdulridha, Batuman & Ampatzidis 2019, citrus canker (lab HSI and UAV HSI)
+- **Correction:** the short-notes table calls this "lab HSI verified by UAV". **It is not a transfer test.**
+  - The lab and UAV data were analysed separately, with separate classifiers.
+  - **The best indices differed:** WI and PRI were best in the lab, ARI and TCARI from the UAV.
+  - No lab model was ever applied to UAV data. Cite it as "the same camera indoors and from the air", not as a successful lab → field transfer.
+- **Design:**
+  - Lab: Resonon Pika L benchtop. 40 leaves per class (healthy, asymptomatic, early, late), with 6 ROIs per leaf. Infected leaves came from 4 orchard trees, 10 per tree, PCR-confirmed.
+  - **Healthy leaves came from greenhouse potted plants.** That confounds disease with growing environment, so even "healthy vs asymptomatic" at 94–96% is partly greenhouse vs orchard.
+  - UAV: Pika L at 30 m, 10:00–14:00, single grey tarp panel. 20 ROIs per tree; the number of healthy trees is not stated.
+- **Validation:** random 70/20/10 (RBF) or 70/30 (KNN) splits **over ROIs**. ROIs from the same leaf or tree sit in both training and test sets. UAV healthy vs infected reached **100%** (RBF), which is pseudo-replicated.
+- **Asymptomatic green fruit:** 47%, i.e. chance. The authors report this honestly.
+- **What to take into v3:** a clean cautionary example for your net house → field comparison.
+  - (a) Healthy controls must be grown in the same environment as the diseased plants.
+  - (b) Index rankings can change completely between lab and UAV scales.
+  - (c) Transfer is only shown when a model trained at one scale is *applied* to the other.
+
+### `eb347ba0`: Rischbeck et al. 2016, barley yield from spectral, thermal and height fusion
+- **Setting:** a **ground vehicle (PhenoTrac4), not a UAV**.
+  - Passive tec5 bidirectional spectrometer (352–1000 nm) with a simultaneous irradiance channel.
+  - Two oblique infrared thermometers (CWSI, with baselines taken from the coldest and hottest plots in the trial).
+  - Ultrasonic and laser distance sensors for height.
+  - 12 measurement dates in rainfed, mild-drought and severe-drought trials over 2010–2013, with 9–16 cultivars (historical and modern).
+- **Results:**
+  - **Thermal added little.** CWSI was collinear with the water-band index R900/R970. It was mostly dropped by stepwise MLR and had loadings below 0.1 in single-date PLSR. The authors write: "the inclusion of thermal-based data and data fusion with spectral information is not recommended" (for single dates).
+  - **Height added independent information** and loaded on the second PLS component.
+  - Hyperspectral-only PLSR gave validation R² 0.32 on average; adding indices, height and CWSI raised it to **0.39**. The gain was modest, and the authors note that calibration gains "could not fully be confirmed by validation".
+  - PLSR beat MLR in calibration but **not in cross-validation** (0.41 vs 0.40).
+  - **Pooling years made prediction worse** (R² 0.47 vs 0.72 in single years).
+  - Prediction was best under *mild* stress, failed under severe stress (R² 0.15 at CWSI 0.83), and improved at later growth stages.
+- **Weaknesses:**
+  - Indices were ranked by R² with yield on the full data before modelling (a selection leak).
+  - Random 5-fold CV over plots.
+  - The sign of the height–yield relationship flipped with the cultivar set (tall historical cultivars yield less). Genotype acts as a hidden variable.
+- **What to take into v3:**
+  - Supports height or LAI as a **covariate or structural feature**.
+  - Also supports a *sceptical* view of thermal: test thermal by leave-one-sensor-out, and expect redundancy with water-band and red-edge indices.
+  - Same lesson as Mahlein 2019: report fusion gains from validation only.
