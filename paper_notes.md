@@ -4405,3 +4405,58 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
   2. **Using its own numbers:** a fusion module's benefit should be measured as the gain on a fixed backbone (+2 points here), not as the gain of a new architecture over a weaker baseline. That is our rule of comparing fusion against the best single-sensor model on the same pipeline under plot-grouped CV.
   3. The RGB-only → RGB+MS gain (76.8 → 84.6) fits the general pattern that spectral bands add to RGB for stress. Under a random patch split, though, part of that gain could come from plot or flight identity.
   4. Another example where weather and soil-moisture "labels" are defined per plot. Keep weather out of the inputs.
+
+### 885b73ab: Aldakheel, Zakariah & Alabdalall 2024, YOLOv4 for leaf disease (Front. Plant Sci. 15:1355941, full text)
+- **Data:** PlantVillage (lab leaves on plain backgrounds), split into "PlantVillage-A/B", plus mango and bean images "collected from the website". Split: random 90/10 (text elsewhere says train/validation/test). Augmentation: histogram equalisation and horizontal flip.
+- **Results:** "99.99% accuracy". Every metric (accuracy, precision, recall, F1) is reported as about 0.99–1.0. The text is internally garbled (for example "F1 ... achieves an impressive 4."). There is no field test and no leaf-, plant- or source-level grouping.
+- **What to take into v3:** nothing quantitative. It is the textbook case of PlantVillage saturation: near-100% accuracy on lab images says nothing about field or UAV performance. Cite it, if at all, only as an example of that gap.
+
+### 63e49706: Dai et al. 2024, DFN-PSAN fine-grained field leaf disease recognition (Comput. Electron. Agric. 216:108481, full text)
+- **Data:** the authors deliberately **avoid PlantVillage** and use three in-field image datasets:
+  - Katra-Twelve (12 tree species, healthy/diseased leaves).
+  - BARI-Sunflower (downy mildew, leaf scars, grey mould, fresh).
+  - FGVC8 Plant Pathology 2021 (apple; scab, rust, frog-eye, powdery mildew and "complex" multi-disease).
+- **Pre-processing:** denoising, brightness/contrast adjustment, and a second stage of **"weather augmentation"** (simulated rain, fog, snow and shadow).
+- **Model:** a YOLOv5-backbone classifier with multi-scale pyramid split attention.
+- **Split:** random 8:1:1 per dataset, plus a 4-fold check. The split is image-level, and the photos come from the same trees and orchards, so it is not grouped by tree or site.
+- **Results:**
+  - Average accuracy and F1 above 95.3% on all three datasets: Katra-Twelve about 98.4%, BARI-Sunflower about 94–97%, FGVC8 about 95%.
+  - Weather augmentation added about +0.7 to +2 points, with the most help on FGVC8, the most complex set.
+  - Fold-to-fold variation was largest on FGVC8.
+  - The authors themselves note that classical CNNs were "not necessarily worse" than Transformers on field data.
+- **What to take into v3:**
+  1. A reasonable citation for "**field images are harder than PlantVillage**" and for testing on field-collected sets.
+  2. **Synthetic weather/illumination augmentation** (fog, shadow, brightness) is a cheap robustness tool. For our RGB-based pseudo-image Tasks A/B, consider brightness or shadow augmentation **only on training folds**, as a check against date and illumination differences between flights. Do not apply it to the multispectral reflectance channels, where it would break the radiometry.
+  3. Random image-level splits remain a limitation, so its accuracies are not field-transfer numbers.
+
+### ab71b0df: He, Li & Jin 2025, SADF-Net + RAADA "time-series prediction for precision crop protection" (Front. Plant Sci. 16:1575796, full text)
+- **Claim:** a CNN+RNN+attention network that fuses satellite, IoT and weather time series, plus a reinforcement-learning decision module for irrigation and pest control.
+- **What is actually evaluated:** classification accuracy on **PlantVillage** (static lab leaf images, about 97%), "OpenAg" (about 94%), a "Soil Moisture" dataset (about 89%) and "GLAM".
+  - None of these is a time series of the same fields with satellite+IoT+weather inputs. The data table lists PlantVillage as 256×256 RGB images.
+  - The RL module is not evaluated against a real management outcome.
+- **Template residue:** the ablation text describes "datasets with diverse **action categories**, such as OpenAg" (copied from action-recognition papers), and the roles of the "Spatial Feature" and "Temporal Dependency" modules are swapped in the text. The p-values come from paired t-tests with no stated unit.
+- **What to take into v3:** **do not cite it.** The architecture description does not match the evaluation. If anything, it is another example that "multimodal + weather" claims in this literature are often not backed by the data actually used.
+
+### 7fa3f23f: GPR estimation of fine-root traits in winter wheat and energy cane, four Texas sites (Plant Soil 2018, 423:517–531, full text; off-topic)
+- **What it is:** a 1600 MHz ground-penetrating radar (GSSI SIR-4000) scanned along 3 m transects per plot. Radargram pixel-intensity indices were regressed against soil-core root biomass, length and surface area.
+  - Sites and plots: Amarillo irrigated (59 plots, 10 wheat varieties) and dryland (20); Uvalde (12); Dilley (28 points); Weslaco energy cane (33 plots).
+- **Findings:**
+  - The GPR signal related to fine-root traits **only in moist soil**. Relations held in irrigated Amarillo and wet clay at Uvalde, but not in the dryland plots or the dry sandy Dilley and Weslaco soils.
+  - Soil moisture itself strongly affects the GPR signal, and the authors could not separate soil texture from moisture.
+  - Average pixel intensity was the most useful index.
+- **What to take into v3:** **not relevant to white-rust sensing** (below-ground, not canopy). It only illustrates a general sensing lesson already covered: a background variable (here soil moisture) can dominate the sensor signal and must be measured or held constant. Keep it out of the thesis literature review unless root phenotyping is discussed.
+
+### 73527cc2: Anitha Jude et al. 2021, review of hyperspectral–multispectral image fusion (Earth Sci. Inform. 14:1685–1705, full text)
+- **Scope:** a methods catalogue for HS–MS **resolution-enhancement fusion**, combining a low-spatial-resolution HSI and a high-spatial-resolution MSI into a high-resolution HSI. It covers:
+  - pan-sharpening extensions (G-GSA, G-LMMSE, RIBSR);
+  - Bayesian and wavelet methods;
+  - matrix/tensor factorisation and unmixing;
+  - sparse/dictionary methods;
+  - CNN and deep models.
+- **Evaluation practice described:** almost every method is tested with **Wald's protocol on simulated data**. A reference HSI is blurred and down-sampled to make the "low-res HSI", and spectrally degraded with a known response function to make the "MSI". Methods are then scored with PSNR, RMSE, SAM, ERGAS, UIQI and SSIM on benchmark scenes.
+  - Real cross-sensor issues (misregistration, unknown PSF/SRF, acquisition-time differences) are named as the main open problems but are rarely tested.
+  - There is no agricultural or disease application with validation.
+- **What to take into v3:**
+  1. This is a different kind of "fusion" from our feature- and decision-level sensor fusion. If the thesis literature review uses the word "fusion", separate **resolution-enhancement (pixel-level) fusion** from **information fusion for classification**, so examiners do not conflate them.
+  2. As with Zeng 2017, a fused or sharpened "hyperspectral" product inherits the errors of the model and the band response functions. Do not derive narrowband disease indices from it without independent validation.
+  3. Low priority for the thesis. Cite it only for the terminology or the SAM/ERGAS quality metrics if needed.
