@@ -41,7 +41,7 @@ Checked against: v3 methodology, `review_of_v3_methodology.md`, the paper notes,
 - **CTR = canopy / air temperature.** A ratio of Celsius temperatures depends on the zero point of the scale. With air at about 12–15 °C in January, a 1 °C change moves CTR noticeably. Use kelvin, or drop CTR and keep CTD and NRCT.
 - **TTFI search (S29).** (TFa + TFb)/TFc and TFa·TFb/TFc are symmetric in a and b, so only 60 of the 120 ordered triplets are distinct for each. The real number of candidates is 60 + 60 + 120 = 240. Also, GLCM correlation can be negative or near 0, so it is unstable as a denominator. Exclude it from TFc, or add a small constant.
 - **Specificity in Objective 3 (S39).** The test set has 4 healthy plots, i.e. 16 subplots, all from one block. Specificity and AUC at 2, 5 and 8 DAI will have wide plot-bootstrap intervals. Report them with the CIs, and add a secondary nested grouped CV over all 48 plots, labelled as secondary.
-- **Net-house infection conditions (S15).** "Polythene cover for 3 days, RH 80–90%, 19 °C" is below the favourable limits in the notes: RH > 97% and more than 10 h of leaf wetness (Chattopadhyay 2011). Aim for near-saturation, with dew or mist kept on the leaves for at least 24–48 h. Otherwise a weak net-house infection is likely, and the pre-symptomatic comparison weakens.
+- **Net-house infection conditions (S15).** "Polythene cover for 3 days, RH 80–90%, 19 °C" matches the *A. candida* protocol of Pandey et al. (2013): 80–90% RH for 72 h at 18–20 °C, which produced infection. Cite it on the slide. *(Corrected: an earlier version of this review called it too dry.)* For true-leaf inoculation, misting at cover-up to keep free water on the leaves is an optional safety margin.
 - **Hyperspectral camera at 1.0 m in the net house (S43).** If the HS camera is a push-broom, it needs a linear stage or a scanning mount. Say how the image is acquired.
 - **LAI (S6, S13).** The deck has 10 physiology parameters, without LAI (v3 had 11). Canopy reflectance depends strongly on LAI and canopy cover. Keep LAI, or at least compute canopy cover from the RGB mask, so that S31 can separate the infection effect from a thinner canopy.
 
@@ -54,3 +54,18 @@ Checked against: v3 methodology, `review_of_v3_methodology.md`, the paper notes,
 - **Calendar and crop baseline (final methodology file only).**
   - M0 cannot separate healthy from inoculated plots of the same treatment and date. ΔS and the within-treatment concordance are therefore dominated by the healthy-block versus inoculated contrast, which is the location confound in A2.
   - Also report the within-treatment check on the **inoculated plots only**, where the cameras must rank severity rather than block membership.
+
+## E. Addendum after reading the remaining papers (entries 45–87 in `paper_notes.md`)
+
+1. **Mock-inoculate the healthy plots and pots:** water plus the same surfactant, sprayed and covered the same way on 30 Dec (or 6 Jan in the net house). Then the DAI −1 to 8 contrast measures infection, not handling or leaf wetness (Zhang X. et al. 2024; Yu H. et al. 2025).
+2. **Confirm latent infection in inoculated leaves** at 2, 5 and 8 DAI, by microscopy or staining. Healthy leaves alone are not enough (Zhang X. et al. 2024 used pathogen counts).
+3. **Isolate.**
+   - A Delhi isolate gives small pustules (0.5–1.5 mm) and a lower disease index (Pandey et al. 2013), so low-severity detection will be hard; the S37 low-severity check is important.
+   - The Bharatpur test involves a different isolate (larger sporangia) as well as different varieties and weather. Name it as a domain shift.
+4. **Leaf wetness:** the IARI station has no leaf-wetness sensor (S13). Add one canopy LWD sensor, or estimate LWD as hours with RH ≥ 90%, and say so (Gleason et al. 2008).
+5. **Leave-time-out check (optional):** train on early post-symptomatic dates and test on later ones, to show the model does not just learn the date (Meyer et al. 2018).
+6. **Specificity:** record *Alternaria* blight, aphids and frost in the field book, and check whether the WRI and DSF also respond to them (Zhang J. et al. 2012; Shukla et al. 2023).
+7. **MTD (S21):** it was the only thermal parameter unrelated to severity in Mahlein et al. (2019). Keep it, but expect it to drop out.
+8. **Calibration:** use at least two reflectance panels per flight and log irradiance (Aasen et al. 2018).
+9. **S41 citations:** Moshou et al. (2005) is yellow-rust leaf detection by sensor fusion, not staghead detection. Cite it for fusion only.
+10. **Objective 3 (S40):** for the inferential test, pre-specify ANCOVA (Vickers & Altman 2001). For prediction, consider a third version with both x(date) and x(DAI −1) as inputs.
