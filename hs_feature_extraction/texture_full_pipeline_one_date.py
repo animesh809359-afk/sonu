@@ -10,12 +10,9 @@
 # ===== Step 0: your files and settings (only these 4 paths to check) =====
 HDR_FILE   = r"D:\Coalighned\24_02_2026\subset_200526.hdr"
 ROI_FILE   = r"D:\Coalighned\24_02_2026\48_plot_roi_new.xml"
-DI_FILE    = r"D:\Animesh\UAV_HX_features\DI_plot.xlsx"     # plot disease index: a column 'plot' and a column 'DI' (.xlsx or .csv)
+DI_FILE    = r"D:\Animesh\UAV_HX_features\24_02_26\PLOT_DISEASE_SEVERITY.csv"   # your DI survey sheet (Plot No ... Plot DI (%) ...)
 OUT_DIR    = r"D:\Animesh\UAV_HX_features\24_02_26\textural features"
-DATE_LABEL = "24_02_26"            # if the DI file also has a 'date' column, only rows with this date are used
-
-# If you have no DI file, type the 48 plot DI values here instead, e.g. DI_VALUES = {1: 0, 2: 0, ..., 48: 35.2}
-DI_VALUES = {}
+DATE_LABEL = "24_02_26"
 
 # field design 2025-26 (from treatment_detail.xlsx): plot -> (sowing date, variety, block); C = healthy control
 PLOT_TABLE = {
@@ -46,13 +43,28 @@ import pandas as pd
 from sklearn.feature_selection import mutual_info_regression
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
-for name, f in [("HDR_FILE", HDR_FILE), ("ROI_FILE", ROI_FILE)]:
+for name, f in [("HDR_FILE", HDR_FILE), ("ROI_FILE", ROI_FILE), ("DI_FILE", DI_FILE)]:
     if not Path(f).is_file():
         raise FileNotFoundError(f"{name} not found: {f}  -> correct the path in Step 0")
-HAVE_DI = bool(DI_VALUES) or Path(DI_FILE).is_file()
-if not HAVE_DI:
-    print(f"NOTE: DI file not found ({DI_FILE}) and DI_VALUES is empty.\n"
-          "      Steps 1-4 (texture of all 48 plots) will run; the selection (Steps 5-11) needs DI.")
+
+def read_di(path):
+    """PLOT_DISEASE_SEVERITY sheet: 2 header rows (names, then leaf ratings 0-9); keeps Plot No, Plot DI (%), severity level"""
+    raw = (pd.read_excel(path, header=None) if path.lower().endswith((".xlsx", ".xls"))
+           else pd.read_csv(path, header=None, encoding="latin-1"))
+    head = [str(v).strip().lower() if pd.notna(v) else "" for v in raw.iloc[0]]
+    c_plot = next(i for i, h in enumerate(head) if "plot" in h and "di" not in h)
+    c_di = next(i for i, h in enumerate(head) if "di" in h and "%" in h and "range" not in h)
+    c_lvl = next((i for i, h in enumerate(head) if "severity" in h or "level" in h), None)
+    d = pd.DataFrame({"plot": pd.to_numeric(raw[c_plot], errors="coerce"),
+                      "DI": pd.to_numeric(raw[c_di], errors="coerce"),
+                      "severity_level": raw[c_lvl].astype(str).str.strip() if c_lvl is not None else ""})
+    d = d.dropna(subset=["plot"]).astype({"plot": int})
+    assert d["plot"].is_unique, "a plot number appears twice in the DI file"
+    return d
+
+di = read_di(DI_FILE)
+print(f"DI file: {len(di)} plots, DI {di['DI'].min():.1f}-{di['DI'].max():.1f} %;",
+      di["severity_level"].value_counts().to_dict())
 OUT = Path(OUT_DIR)
 OUT.mkdir(parents=True, exist_ok=True)
 print("outputs ->", OUT)
@@ -246,29 +258,14 @@ FEATS = [f"PC{k + 1}_{m}" for k in range(N_PCS) for m in MEASURES]          # th
 tex = tr[["plot", "split", "group", "block", "sowing", "variety", "treatment", "DAS", "stage"]].merge(tex, on="plot", how="left")
 tex.to_csv(OUT / "04_texture_24_features_all_plots.csv", index=False)
 
-# ===== Step 5: add the plot disease index (DI)  -> 05_texture_24_features_DI.csv =====
-if not HAVE_DI:
-    raise SystemExit(f"Texture of the 48 plots saved in {OUT / '04_texture_24_features_all_plots.csv'}.\n"
-                     "Selection stopped: give DI_FILE or DI_VALUES in Step 0, then run again.")
-if DI_VALUES:
-    di = pd.DataFrame({"plot": list(DI_VALUES), "DI": list(DI_VALUES.values())})
-else:
-    di = pd.read_excel(DI_FILE) if DI_FILE.lower().endswith((".xlsx", ".xls")) else pd.read_csv(DI_FILE)
-    di.columns = [str(c).strip() for c in di.columns]
-    low = {c.lower(): c for c in di.columns}
-    if "date" in low:
-        di = di[di[low["date"]].astype(str).str.strip() == DATE_LABEL]
-    plot_col = low.get("plot") or next(c for c in di.columns if "plot" in c.lower())
-    di_col = low.get("di") or next(c for c in di.columns if c.lower() in ("pdi", "disease index", "di (%)", "di%"))
-    di = di.rename(columns={plot_col: "plot", di_col: "DI"})[["plot", "DI"]]
-di["plot"] = di["plot"].astype(int)
-di["DI"] = pd.to_numeric(di["DI"], errors="coerce")
+# ===== Step 5: add the plot disease index (DI) and severity level  -> 05_texture_24_features_DI.csv =====
 data = tex.merge(di, on="plot", how="left")
 data.to_csv(OUT / "05_texture_24_features_DI.csv", index=False)
 if data["DI"].isna().any():
     print("WARNING: no DI for plots", data.loc[data["DI"].isna(), "plot"].tolist())
 train = data[(data["split"] == "TRAIN")].dropna(subset=FEATS + ["DI"]).copy()
 print(f"training plots with texture and DI: {len(train)} of {len(TRAIN_PLOTS)}")
+print(train.groupby("group")["DI"].describe()[["count", "mean", "min", "max"]].round(1))
 
 # ===== Step 6: one z-score with the TRAINING mean and SD (Step D3)
 #               -> 06_zscore_constants_train.csv, 06_texture_24_features_zscore.csv =====
@@ -350,7 +347,7 @@ print(f"{len(ttfi)} candidates ({int(ttfi['denominator_ok'].sum())} valid); "
 #                -> 10_TF1_TF6_TTFI_per_plot.csv        values (texture units)
 #                -> 10_TF1_TF6_TTFI_per_plot_zscore.csv z-scores with TRAIN mean/SD = model input =====
 fn_best = FORMULAS[best.formula][0]
-final = data[["plot", "split", "group", "sowing", "variety", "DAS", "stage", "DI"]].copy()
+final = data[["plot", "split", "group", "sowing", "variety", "DAS", "stage", "DI", "severity_level"]].copy()
 for t, f in TF.items():
     final[t] = data[f]
 with np.errstate(all="ignore"):
