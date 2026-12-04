@@ -78,7 +78,7 @@ The notebook (and the same code as a script, `hs_texture_per_plot.py`) gives **o
 
 - **Input:** the ENVI cube, e.g. `D:\Coalighned\24_02_2026\subset_200526.hdr` (483 bands, BIL, float32, geographic WGS-84), and the ENVI ROI XML `48_plot_roi_new.xml` (ROI #1–#48 → plots 1–48).
 - **Settings:** PCA of the plot pixels → PC1–PC3; 64 grey levels with one fixed range; GLCM in a 3 × 3 window, distance 1, mean of 0°/45°/90°/135°, symmetric; 8 measures (mean, variance, homogeneity, contrast, dissimilarity, entropy, ASM, correlation); averaged over all pixels of each plot polygon.
-- **Pixels:** the whole plot – every pixel inside the plot polygon (only pixels that are 0 in all bands, i.e. no data, are left out). Only pairs of two pixels of the same plot enter the GLCM, so alleys and neighbouring plots do not. ROI #1 and #48 reach slightly past the image edge; only their part inside the image is used. (A crop-mask option, NDVI > 0.6, exists but is off.)
+- **Pixels:** every non-zero pixel inside the plot polygon. The input image is already masked in ENVI (soil and grasses = 0), so these are the crop pixels of the plot. Only pairs of two pixels of the same plot enter the GLCM, so alleys and neighbouring plots do not. ROI #1 and #48 reach slightly past the image edge; only their part inside the image is used. (A crop-mask option, NDVI > 0.6, exists but is off.)
 - **Optional, with DI scores:** |r| > 0.9 filter → mRMR top 6 (TF1–TF6) → 360 TTFI candidates; uses the training plots only.
 - **Outputs** (in `OUT_DIR`): `texture_features_per_plot.csv`, `pca_model.npz` (reuse it for the other dates so that all dates share one PCA and one grey-level range), `run_log.json`; with DI: `mrmr_TF1_TF6.csv`, `ttfi_candidates.csv`.
 
