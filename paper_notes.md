@@ -2535,7 +2535,7 @@ Files:
 
 ---
 
-## 86. Liu Y. et al. (2025). A wheat powdery mildew index (WPMI) for detecting infection and tracking spatiotemporal dynamics from leaf to UAV scales. (`22773432`)
+## 86. Liu Y. et al. (2026; year corrected, see + Entry 86). A wheat powdery mildew index (WPMI) for detecting infection and tracking spatiotemporal dynamics from leaf to UAV scales. (`22773432`)
 
 **Data.**
 - Three years (2022–2024), greenhouse and field. Leaf and canopy ground spectra plus UAV imagery.
@@ -3948,3 +3948,132 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 2. **Do not cite it as showing that "fusion of all sensors is best"**; it shows the opposite. That supports your **leave-one-sensor-out ablation** with paired tests on identical folds (S5) as the way to claim each sensor's contribution.
 3. **For SfM plant height in mustard,** fly a **bare-soil flight** after sowing or before emergence to make the DEM. There is no LiDAR DEM at IARI.
 4. **Keep thermal flights short and fixed in clock time** (e.g. 11:30–12:30), with ground Gs in the same window. Maimaitijiang's 4.5 h window is what to avoid.
+
+## + Entry 69. Aasen et al. 2018: full text read
+
+**Corrections to entry 69**
+- The "fly around solar noon to reduce BRDF differences" advice is **ours, not theirs**. The paper asks you to *record* capture time, sun position and sky condition. It does not prescribe a time window. The advice is still sound, but cite it as protocol, not as Aasen.
+- The paper is not neutral on calibration methods. Its Table 4 rates them by condition:
+  - **ELM alone is suitable only under a stable atmosphere and stable irradiance.**
+  - Radiometric block adjustment and on-board or stationary irradiance tracking also cope with unstable irradiance.
+  - In the cited comparisons under mixed sky (Honkavaara 2013, Hakala 2018, Miyoshi 2018), **radiometric block adjustment gave the most uniform mosaics**.
+
+**Details from the full text that matter for the flight protocol**
+- **Single-panel shortcut.** Holding the UAV above one white panel ("simplified ELM") shades much of the sky hemisphere over the panel. This produced a **wavelength-dependent bias of up to 15%**, worst under cloud (Aasen & Bolten 2018). The authors recommend not using it.
+- **ELM panels:**
+  - Use at least two panels spanning **0–50% reflectance for vegetation**.
+  - More panels let you check sensor linearity, and you can hold some panels out purely for validation.
+  - Each panel should be **more than 5× the GSD**, with only its centre used to avoid adjacency effects. Panels must be flat, level and close to Lambertian.
+  - ELM held for flights **under 30 min under clear sky**, with panels measured at the start and end and interpolated (Miura & Huete).
+- **Illumination changes** from fluctuating cloud altered UAV spectra by **more than 100%** (Hakala). That is far larger than any disease effect.
+- **On-board irradiance (DLS-type) sensors:**
+  - Cosine-response errors grow at low sun.
+  - A 10° tilt toward vs away from the sun changed irradiance by about **20%** at SZA 56°.
+  - In sunny conditions, platform tilt produced "manifold" errors. The sensor must be levelled, or its data treated with caution in sun.
+- **The product is not "reflectance".**
+  - Pixels give HCRF/HDRF.
+  - Orthomosaics that blend many view angles drift toward albedo-like values.
+  - The **blending choice in mosaicking materially changes the product** (Aasen & Bolten). Record the Pix4D/Metashape blending mode and keep it fixed across dates.
+- **Sensor types:**
+  - Filter-on-chip snapshot cameras measure each band once per 4×4 or 5×5 tile and rely on defocus or interpolation. Their radiometric quality is below that of pushbroom and point sensors. This supports reporting the *native* spectral GSD.
+  - Multi-camera systems (RedEdge/Sequoia type) need band-to-band registration, typically about 2 px with 2D transforms. Rolling-shutter cameras are unsuitable on a moving UAV.
+- **Geometry:**
+  - Target absolute accuracy better than 10 cm; navigation-grade GNSS (5–10 m) is "inadequate".
+  - Use 5–13 RTK-surveyed GCPs around the edge of the block, with at least one in the centre.
+- **Mandatory metadata (Table 5):**
+  - pixel SNR and radiometric resolution;
+  - viewing geometry, capture position and capture time;
+  - qualitative illumination condition;
+  - sensor model and version, and band centres/FWHM (distinguish FWHM from sampling interval);
+  - geometric-processing software, version and parameters;
+  - the top-of-canopy reflectance method;
+  - environmental conditions.
+  
+  Advised: the direct/diffuse ratio, from a shaded vs an unshaded panel, and the reflectance uncertainty.
+- **Wind** is named as an unstudied source of spectral variation at ultra-high resolution. This matters for a tall, flexible mustard canopy at flowering and podding.
+
+**What to take into v3**
+1. Use a **multi-panel ELM** (at least 3 grey levels, for example about 5/20/45%; one held out for validation). Place panels in the field during each flight, not under the hovering drone. Measure them at take-off and landing.
+2. Fly only under stable sky. Log cloud cover, and **drop or flag any flight with intermittent cloud**. Neither ELM nor a DLS fixes that reliably. If a flight must be kept, use radiometric block adjustment and report that you did.
+3. Fix mosaicking software, version and blending mode for the whole season. Extract plot statistics from the orthomosaic, and note that the values are HCRF-like.
+4. Add the Table 5 fields to the flight log, including wind speed. Put them in a supplementary table in the thesis.
+
+---
+
+## + Entry 70. Mahlein et al. 2019: full text read
+
+**Corrections to entry 70**
+- **The 3-DAI detection was not pre-symptomatic.** *F. graminearum* lesions covering about 1% of the glumes were already visible at 3 dai. Do not cite this paper for "pre-symptomatic" detection.
+- **Timing by sensor:**
+  - PSSRa/b (HSI) separated inoculated spikelets from 3 dai.
+  - ΔT (IRT) from 5 dai.
+  - **Chlorophyll fluorescence (Fv/Fm, Y[II]) only from 12 dai**, not 5 dai.
+  - MTD from 7 dai, peaking at 12 dai and no longer significant by 21 dai.
+  - PRI from 7 dai, not significant at 30 dai. NDVI from 12 dai. WI from 7 dai, still significant at 30 dai.
+- **The "89% at 30 DAI for the pairs" figure is wrong.**
+  - 89% was the **maximum for HSI alone** (7–21 dai).
+  - IRT+HSI rose from 78% at 3 dai to 100% at 12–21 dai.
+  - At 3 dai, IRT+HSI was **lower (67%)** than either sensor alone (78%).
+  - **Means across dates:** IRT 82, CFI 79, HSI 89, IRT+HSI 90, CFI+HSI 86, all three sensors 87. **Three-sensor fusion was no better than the best pair.**
+- **Accuracy figures are coarse.** The SVM was trained on half the samples (5-fold tuning) and tested on the other half, about 9 spikelets. Accuracy therefore moves in steps of about 11%. A change from 78 to 89 is one spikelet.
+- **Accuracy fell at 30 dai** because the *controls* senesced. This is the same confound as yellow mustard petals and pod maturation in your late dates.
+- **MTD's weak correlation with severity** (pooled Pearson, n = 126) reflects a transient, non-monotonic signal (rises, peaks at 12 dai, fades), not a useless feature.
+- **Setting:** greenhouse; cv. Passat; spray inoculation at GS 61–65. Thermal imaging was done at 08:00–09:30 under low light with emissivity set to 1. The authors themselves list field-canopy testing as the next step.
+
+**What to take into v3**
+1. **Keep MTD and evaluate it per DAI** (or per growth stage), not pooled across the season. A pooled correlation will understate a transient signal.
+2. Cite this paper for **sensor complementarity and timing**, and for the point that **adding a third sensor did not help**. That supports your leave-one-sensor-out ablation and your decision to report the best subset, not "all sensors".
+3. Report accuracy with its test n, or a confidence interval. With fewer than about 30 test units per class, a 10-point difference is noise.
+4. Expect senescence of controls to cut late-season accuracy. Analyse late dates separately, or model them with growth stage as a stratifier, not as an input.
+
+---
+
+## + Entry 71. Moshou et al. 2005: full text read
+
+**Corrections to entry 71**
+- **Setting:**
+  - Six 10 × 9 m field plots at Rothamsted, inoculated by placing pots of infected plants at the plot centre.
+  - A **buggy-mounted** Specim V9 spectrograph (**460–900 nm**, binned to 20 nm), with a 50% Spectralon reference in the image.
+  - Multispectral **fluorescence imaging with xenon excitation**. This needed an opaque shield, and the example images were taken at night. It is not an ambient-light method.
+- **Data and split:**
+  - 9,800 healthy and 15,700 diseased spectra after a 20 cm moving-window average.
+  - **75/25 random split over spectra.** Labels came from patch or plot, so neighbouring spectra from the same plot fall in both training and test sets. **This is pseudo-replication**: all the accuracies are optimistic.
+  - Wavebands (680, 725, 750 nm) were chosen by a stepwise F-test **on all the data, before splitting**. That is a selection leak.
+- **Results:**
+  - QDA on reflectance: 90.2% healthy and 87.25% diseased correct.
+  - Fluorescence lesion index (fG > 0.65): 71.4% / 95.65%.
+  - Fusion with QDA: 97.8% / 91.1% (reported as 94.5% overall).
+  - Fusion with SOM: 98.7% / 99.4%. The SOM was labelled using the training set, which adds optimism.
+- The system ran **offline only**; nothing was classified in real time.
+
+**What to take into v3**
+- Cite Moshou for the **idea** of fusing reflectance with fluorescence (an early sensor-fusion example). Do **not** cite its accuracy as evidence that fusion works.
+- It is also a clean teaching example for your methods chapter. Random splits over spectra or pixels, plus band selection on the full data, inflate accuracy. Your plot-grouped CV with nested selection is the fix.
+
+---
+
+## + Entry 72. Ouhami et al. 2021: full text read
+
+**Corrections to entry 72**
+- **The fusion taxonomy is different from what entry 72 says.** Ouhami lists:
+  - **measurement (early) fusion**: concatenating sensor feature vectors, not pixel-level image fusion;
+  - **feature fusion**: learned per-modality features merged;
+  - **decision (late) fusion**: per-sensor decisions combined, simply or weighted;
+  - **hybrid fusion**, such as a mixture of experts with a gating network;
+  - **tensor fusion** (TFN, and the low-rank LMF);
+  - plus multimodal fusion architecture search (MFAS).
+  
+  Separately, it groups classical fusion into probability-based, evidence-based and knowledge-based methods. Pixel-level (spatio-spectral, pan-sharpening) fusion appears only in the applications summary.
+- **It is not a citation for "pixel-level fusion not used".** The survey does not argue against pixel fusion. For that choice, use Maimaitijiang 2020 (feature- vs input-level DNN fusion) and your own registration argument, and cite Ouhami only for the vocabulary (early / feature / decision / hybrid).
+- **It is uncritical about validation.** It reports accuracies as found, for example IoT RF at 99.6% on tomato from soil moisture and temperature, AdaBoost at 100%, and ELM at 100%, without discussing splits. Do not borrow any accuracy from its tables.
+- **Its disease-fusion examples rest on context variables:**
+  - The multi-context network (MCFN, ref 111; 97.5%) fuses images with **season, location, temperature and humidity**.
+  - In a plot trial, those act as ID or confound variables (Meyer). This supports your decision to **keep weather out of the model inputs**.
+- **One useful negative result (its Table 7, sunflower lodging, not disease):** simply adding NIR bands to RGB **lowered** FCN accuracy (83.8 → 82.4) and SegNet accuracy (84.9 → 83.7) in field 1. Only after resolution fusion did accuracy rise. More bands are not automatically better.
+- **Section 3.5:** "Data fusion is only worthwhile if it increases the quality of predictions". It also names misalignment, differing resolutions, missing values and imbalance as the main obstacles.
+- The authors note that few IoT-only disease papers exist, and suggest weather data on their own may not predict crop health well.
+
+**What to take into v3**
+- Use Ouhami's terms in the fusion slide and chapter: early (concatenation of plot features), feature-level, decision-level and hybrid. Say which one each of your models is.
+- Pair the Section 3.5 sentence with Mahlein 2019 (three sensors no better than two) to justify the leave-one-sensor-out ablation.
+- For the weather decision, MCFN illustrates the risk: context variables like season and location can carry the label in small trials.
