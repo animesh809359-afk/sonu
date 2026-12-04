@@ -57,7 +57,7 @@ Checked against: v3 methodology, `review_of_v3_methodology.md`, the paper notes,
 
 ## E. Addendum after reading the remaining papers (entries 45–87 in `paper_notes.md`)
 
-1. **Mock-inoculate the healthy plots and pots:** water plus the same surfactant, sprayed and covered the same way on 30 Dec (or 6 Jan in the net house). Then the DAI −1 to 8 contrast measures infection, not handling or leaf wetness (Zhang X. et al. 2024; Yu H. et al. 2025).
+1. **Mock inoculation, already in v3:** the visual methodology deck (slide 10) has a water spray on the healthy block at inoculation, and (slide 11) a mock water spray on the inoculated block whenever the healthy block gets fungicide. **The final deck does not show either; add one line to S8 or S11.** For reference, the reason it matters: water plus the same surfactant, sprayed and covered the same way on 30 Dec (or 6 Jan in the net house). Then the DAI −1 to 8 contrast measures infection, not handling or leaf wetness (Zhang X. et al. 2024; Yu H. et al. 2025).
 2. **Confirm latent infection in inoculated leaves** at 2, 5 and 8 DAI, by microscopy or staining. Healthy leaves alone are not enough (Zhang X. et al. 2024 used pathogen counts).
 3. **Isolate.**
    - A Delhi isolate gives small pustules (0.5–1.5 mm) and a lower disease index (Pandey et al. 2013), so low-severity detection will be hard; the S37 low-severity check is important.
@@ -69,3 +69,20 @@ Checked against: v3 methodology, `review_of_v3_methodology.md`, the paper notes,
 8. **Calibration:** use at least two reflectance panels per flight and log irradiance (Aasen et al. 2018).
 9. **S41 citations:** Moshou et al. (2005) is yellow-rust leaf detection by sensor fusion, not staghead detection. Cite it for fusion only.
 10. **Objective 3 (S40):** for the inferential test, pre-specify ANCOVA (Vickers & Altman 2001). For prediction, consider a third version with both x(date) and x(DAI −1) as inputs.
+
+## F. Visual methodology deck (v3, 54 slides) compared with the final deck
+
+The visual deck (`a9e64b48`) was read in full. It is the more detailed v3 plan. Where the final deck differs, decide which is intended and make the two consistent.
+
+| Topic | Visual deck (v3) | Final deck | Comment |
+|---|---|---|---|
+| Healthy-plot protection | Slide 11: Ridomil MZ 0.25% or mancozeb 0.2% (alternating). First spray **29 Dec, after the baseline flight**, then on the day after each flight, with "≥ 5 days to the flight" and a mock water spray on the inoculated block. Slide 10: water spray on the healthy block at inoculation | Not shown | Show it. **Conflict:** a spray on 29 Dec is only **3 days** before the 1 Jan (2 DAI) flight, against the plan's own ≥ 5-day rule. A spray the day after the 1 Jan and 4 Jan flights would also be 2 days before the next flight. For DAI −1 to 8, either spray before the baseline (around 26 Dec) and not again until after 7 Jan, or accept the residue and say so. Slide 15 says "no spray-effect check", which makes this more important |
+| Confirmation leaves | Slide 16: 12 healthy + **12 R1** plots; microscope, moist box, optional PCR | S13: healthy plots only | Restore the R1 plots: they are what confirm latent infection |
+| Physiology parameters | 11, including **LAI (LAI-2200C)** (slides 12, 31) | 10, LAI dropped | Keep LAI if the instrument is available (canopy-structure confound) |
+| Net-house sowing interval and inoculation | Slide 49: sowing at **10-day** intervals; inoculation **4 Jan 2027** at 50/40/30/20 DAS; **10-µL droplets on the adaxial surface** | S15: **7-day** intervals (26 Nov to 17 Dec); inoculation **6 Jan 2027**; method not stated | Choose one. Ages 41/34/27/20 days (final deck) match the field, which is better for the plant-vs-field comparison. State the inoculation method. Field plants are sprayed on both surfaces, while droplets on the adaxial surface differ; pustules mainly form abaxially, so score both surfaces |
+| Net-house dates | Slide 49: 10 dates to 47 DAI | S16 and S17: 14 dates to 75 DAI (672 = 48 × 14) | The S43 physiology dates (8, 19, 33, 47) belong to the 10-date plan; S16 (8, 19, 40, 61) belongs to the 14-date plan |
+| Net-house test pots | Slide 50: 13–24 (R3) + healthy 4, 5, 8; no deep networks (198 training plant-dates) | S43: same | As noted in B8, one whole block as the test set confounds bench position; consider the field IDs |
+| Flowers | Slide 19: "flowers stay in the spectrum; growth stage enters the **calendar and crop baseline**" | Baseline removed from the deck | With the baseline gone, the deck has no flowering control except stage strata. Add a flower-fraction covariate or a stratified result (A3) |
+| Folds and validation plots | Slide 21 lists the GroupKFold(3) folds; slide 8 lists the 11 network-validation plots | Not listed | **Checked:** the folds partition the 33 training plots exactly, never touch a test plot, and hold 2/3/3 healthy plots. The validation plots are all training plots. Minor: the validation set has only **one PM 37 (V3) plot**, and fold 2 has only one D2 plot. Fine, but early stopping is driven mostly by V1 and V2 |
+| Field layout labels | Slide 8: R3 = 13–24, R2 = 25–36, R1 = 37–48 | Same | Consistent. Note that "R1 plots" for confirmation leaves are therefore plots 37–48 |
+| Glasshouse vs net house | "Glasshouse" throughout | Mixed | Use one name (B5) |
