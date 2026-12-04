@@ -2622,3 +2622,191 @@ Files:
 | 24 Singh, Savary & Nain 2023 (sowing date and intercropping, white rust) | `9253bcce` |
 
 **Not papers:** your own documents, i.e. the ORW (`3e09ecac`), v3 methodology files (`19da3769`, `5880bb48`, `89113474`, `b56365cf`, `e995d609`), the visual methodology deck (`a9e64b48`), the committee deck (`0503a5e0`), the "Leaf to Satellite" ISRO notes (`3b22bc37`) and the UAV hyperspectral processing guide (`2a834202`).
+
+---
+
+# Full-text additions (second, complete reading of papers first read by abstract, methods and conclusions)
+
+## + Entry 45, Ma et al. 2026 (DT-EDNet): full results and discussion read
+
+**Split.** "Stratified 7:3 train/test, then 10% of training as validation", at sample (ROI) level. This confirms the random ROI split for 2023. The model was kept by **highest validation OA**, with early stopping (patience 60).
+
+**Settings your S35 copies.**
+- AdamW at 6 × 10⁻⁴, weight decay 10⁻⁵, cosine schedule to 10⁻⁶, 300 epochs, batch 32, label smoothing 0.01, gradient clipping 1.2, seed 42.
+- Embedding 128; 4 heads; 1 kernel block + 4 token blocks.
+- **The network's dropout is 0.03,** not 0.3. Your 0.3 belongs to your own DNN-F1/F2, which is fine, but do not attribute 0.3 to Ma.
+
+**What Ma actually selected (useful as a comparison for your results).**
+- **Effective ranges** (R² > 0.5 in both the NDSI and RSI maps): 455–503, 520–661 and 702–1000 nm.
+- **SHAP-CARS bands (12):** 489, 496, 541, 551, 561, 571, 643, 890, 894, 925, 952, 966 nm. RFE-SHAP chose 10 bands and SAND 15.
+- **Relief top-5 VIs:** RVI, PSSRb, CIre, CIgreen, SR. **mRMR top-6 texture features:** PC2-Mean, PC3-Mean, PC2-Dis, PC2-Con, PC2-Var, PC2-Hom.
+- **TTFI3** = f(PC2-Dis, PC2-Con, PC2-Hom), |r| = 0.754. TTFI1 r = 0.720; TTFI2 r = −0.743.
+- Note: although TTFI3 alone scored highest, the authors chose **SHAP-CARS as the "optimal feature subset"** for its balance of accuracy, size and interpretability.
+- Texture behaviour: contrast, dissimilarity and entropy rise with severity; homogeneity and energy fall.
+
+**2024 Dandong external test, read correctly.**
+- **OA 95.5% and κ 94.4% for OWs + VIs + TTFI3**; 94.3% for OWs + VIs; 93.5% for OWs + TTFI3.
+- **VIs alone: 76.8%;** SHAP-CARS bands alone: 89.7%; TTFI3 alone: 90.5%.
+- So the external year was as good as the internal test. But the 2024 samples were collected the same way (flagged patches, hand-drawn 3 × 3-pixel ROIs, balanced classes). It tests a new site and year, not a new sampling scheme.
+
+**Inconsistencies in the paper.**
+- TTFI is described as texture from "three disease-sensitive spectral bands" but is implemented on GLCM features of **PCA components**. Your S29 follows the implementation (PCs); say so.
+- The discussion and conclusion say the model "can detect subtle physiological changes before obvious symptoms appeared". The design has no pre-symptomatic class (level 1 already has lesions under 5%), so this claim is unsupported. Do not repeat it.
+- SHAP-CARS uses a *regression* model on the 0–4 class codes.
+
+## + Entry 47, Mandal et al. 2023: full methods, results and discussion read
+
+**Correction to the entry above: the confound is total, not partial.** Table 4 gives each score class to exactly one genotype per condition (upland: VL 32475 = 0, VL 32473 = 1, BL-12 = 2 … BL-18 = 9; lowland: DH-94 = 0 … DH-79 = 9). So the 0–9 "severity" response is the genotype label. Any model that separates genotypes will "predict severity". There is no within-genotype severity variation at all.
+
+**Sampling and split, from the full text.**
+- 30 spectral scans were collected per severity level per condition: 10 × 2 × 30 = 600 spectra. Each scan was the average of 30 internal readings.
+- Calibration used a random 2/3 of the 600 spectra and validation the other 1/3. Spectra from the same genotype, and the same plots, land in both sets.
+- So the reported validation R² is an in-plot, in-genotype interpolation. It is the opposite of your plot-grouped design.
+
+**Extra numbers not in the entry above.**
+- **Pre-processing:** Savitzky–Golay smoothing. Water bands 1351–1439, 1801–1949 and 2351–2500 nm were removed, then spectra were averaged to 10 nm.
+- **GA-PLS features:** 22 wavebands (380, 400, 470, 550, 600, 730, 740, 900, 1100, 1140, 1180, 1260, 1290, 1320, 1440, 1480, 1590, 1650, 1780, 1950, 2020 nm, plus 2130 nm in the Discussion list).
+- **JM distance** (threshold 1.94, i.e. 97% of 2): every class pair is separable except scores 4 vs 5 (1.9285). 2 vs 3 (1.9494) only just passes.
+- **Red edge:**
+  - No red-edge shift with severity.
+  - REV (the amplitude of the first-derivative peak) fell from 0.0094 to 0.0023 (upland) and from 0.0104 to 0.0019 (lowland). REV vs score R² was 0.81 (upland) and 0.91 (lowland).
+  - The area of the first derivative over 670–780 nm also fell steadily.
+- **Published VIs** (26 listed, r ≥ 0.8 kept for linear models):
+  - Best were TVI (R²val 0.85, RPD 2.52), MTVI (0.85, 2.48), MCARI (0.84, 2.53) and PVI (0.83).
+  - Worst were PSSRb (0.57), NDCI (0.48) and PSSRc (0.60).
+  - Structural (canopy-greenness) indices beat pigment indices. This is again what a genotype or biomass contrast would produce.
+- **Full-spectrum regression** (validation R²; RMSE; RPD):
+  - PLSR: 0.92; 0.82; 3.49
+  - RF: 0.93; 0.80
+  - MARS: 0.92; 0.80
+  - SVM: 0.94; 0.70; 4.10
+  - PLSR needed **20 latent variables** for 600 samples, which is a strong overfitting signal.
+- **10-class classification** (calibration Ta → validation Ta):
+  - RF: 0.995 → 0.606
+  - MARS: 0.991 → 0.567
+  - PLS: 0.748 → 0.544
+  - DNN: 0.622 → 0.535
+  - SVM: 0.500 → 0.439
+  - The authors put the poor classification down to "overlapping classes".
+
+**Reporting problems to avoid citing uncritically.**
+- **Table 3 has duplicates and errors:**
+  - WBI, GVI and MCARI each appear twice, with different formulas.
+  - PRI and "PRI2" share an identical formula.
+  - "NDWI" is McFeeters' green–NIR water-body index, not a leaf-water index.
+  - The "NDII" formula, (R780−R710)/(R780−R680), is not the standard NDII.
+- The text says 22 bands but lists 23.
+- RPD values in Table 7 are inconsistent: GVI has RPD 1.36 against 2.39 for the same equation.
+- **No independent test.** There is no second year, no second site and no hold-out by genotype.
+
+**What this means for you.**
+1. If you cite Mandal 2023 for "regression beats 10-class classification", add that this holds only with a random spectrum split. Your 3-class (or 0–9 binned) Task B with plot-grouped CV is the stricter test.
+2. **Red-edge amplitude (REV/drre) and the derivative area over 670–780 nm** are cheap features you can compute from the hyperspectral cube; they are already in the family of features your S27 calls "red-edge". Use them as named, physically interpretable features beside WRI. Mandal found no REP shift, so don't rely on REP alone.
+3. **Use JM distance as a check, not a selector.** Report JM on training plots only, between the per-plot mean spectra of adjacent severity classes (0 vs 1, 1 vs 2 …). Do not report it per spectrum, because pseudo-replicated scans inflate JM.
+4. **Strengthens your v3 design.** Your 4 varieties × 4 inoculation levels give within-variety severity variation, which this paper lacks entirely. Say so explicitly in the ORW gap statement.
+
+## + Entry 48, Tian et al. 2021: full methods, results and discussion read
+
+**Design details that change how to read the numbers.**
+- **Inoculum:** 1 × 10⁵ conidia mL⁻¹ (mixed isolates). Plants were kept under a black light-tight cover for 48 h at 26–32 °C and RH ≥ 90%. Compare this with your 72 h humid period (Pandey protocol).
+- **The "healthy" leaves are not separate controls.** They are leaves in the *same inoculated pots* that did not get lesions, matched by leaf order. Pots with no lesions were dropped (10/36 in 2018 and 9/24 in 2019).
+  - So the comparison is paired within pot. That removes pot and variety effects, which is a strength.
+  - But "healthy" means "escaped infection". Those leaves may carry latent infection or systemic responses, which biases the contrast towards zero.
+- **2018 (longitudinal):** the same tagged leaves (3–5 per plant) were measured from DAI 1 to 21, and spectra were averaged per pot and class. That gives 26 infected and 26 healthy samples per day, so the sampling unit was effectively the pot.
+- **2019 (cross-sectional):** independent leaves each day, 3 infected + 3 healthy per pot, from 15 pots, giving 45 pairs. Here leaves from one pot are pseudo-replicates.
+- **Measurement days followed lesion expansion.** Dates differ between years (2018: DAI 5, 7, 12, 17, 21; 2019: DAI 8, 12, 16, 20, 27, 35).
+- **Outcome-based filtering of days.** Sampling days with no significant biochemical difference were *discarded* before the spectral analysis. Results are therefore conditional on days already known to differ.
+- **Spectra:** leaf clip on an ASD FieldSpec 4, three spots per leaf (1/3, 1/2, 2/3 of the length), midrib avoided.
+- **Biochemistry:** chlorophyll from Dualex; carotenoids, anthocyanin and water *retrieved from the same spectra* by PROCWT (PROSPECT-D + CWT). The "physiological support" for the carotenoid, anthocyanin and water features is therefore partly circular. Only chlorophyll is independent.
+
+**Feature pipeline, exactly as run.**
+1. **Separability per feature:** a single-threshold classifier, with 100 candidate thresholds between the class means and the best accuracy kept. It was applied to each band, to 97 published SIs and to Mexican-hat CWT coefficients (scales 3–8).
+2. **Top 5% per DAI,** then the intersection across DAIs and years. One representative feature was kept per region.
+3. **VIF < 10,** then ML-SFFS (LDA, k-NN with k = 3, RBF-SVM with a C/γ grid). 4-fold CV × 100; OA averaged, and the most frequent feature set reported.
+
+The 21 DSSFs:
+- **Bands:** R673, R1945
+- **Wavelet features:** WF608 (scale 5), WF850 (4), WF866 (5), WF936 (5), WF960 (6)
+- **Spectral indices:** CCI, HI_2014, NDWI, WI, PRIm1, PSSRa, PSNDa, PRIm2, HI_2013, SRPI, PRI×CI, PRI, ARI, PSSRb
+- Common to both years: CCI, PSSRa, PSNDa/c, PRIm2, SRPI, HI_2013.
+
+**Numbers per stage** (mean OA of the best feature set: LDA / k-NN / SVM).
+- **2018 asymptomatic:**
+  - DAI 5: 60.6 / 58.8 / 67.7%
+  - DAI 7: 60.3 / 61.7 / 69.6%
+- **2018 early:** DAI 12–21: 75.8–81.9 / 68.3–72.1 / 80.1–83.3%
+- **2019:**
+  - Early (DAI 8–16): up to 95.8% (SVM)
+  - Mild (DAI 20–35): 93–98.7%
+- **Timing of biochemical change:**
+  - Chlorophyll deficit was first significant at **DAI 5** and carotenoids at **DAI 7**, both before visible spots on most leaves.
+  - Water and anthocyanin differences appeared only later.
+  - Lesions stalled after a while and rarely killed the leaf.
+- **Feature sets were different on every DAI,** so the authors themselves say no single combination can be claimed as best.
+
+**Corrections and nuances for the entry above.**
+- The "≈ 65–66% asymptomatic" figure is the conclusion's lower bound across classifiers. SVM reached 67.7–69.6%, LDA and k-NN about 60%.
+- Most of the optimism comes from **feature selection on all samples before CV** and **filtering days on the outcome**, not from pot leakage. The 2018 samples are pot means.
+
+**What to take into v3.**
+1. **CWT features are cheap and fit your sensor.** All five wavelet features (608, 850, 866, 936, 960 nm) fall inside a 400–1000 nm UAV hyperspectral range. R1945 does not. Add "Mexican-hat CWT coefficients, scales 3–6" to the hyperspectral candidate pool in S27, alongside derivatives and red-edge parameters.
+2. **Use the chlorophyll lead time as a falsifiable prediction.** Tian's chlorophyll fell about 5 days before spots. With a 9–12 day white rust latent period (Pandey 2013), that predicts the first detectable chlorophyll and red-edge signal around **DAI 5–8**. That is a testable hypothesis for Objective 3, stated with your own SPAD or chlorophyll measurement as an independent check.
+3. **Measure physiology independently of the spectra.** Do not estimate carotenoids or anthocyanin by RTM inversion from the same spectra and then call it "validation". Use wet chemistry or a separate instrument (SPAD/Dualex, RWC by weighing).
+4. **Never drop dates because a test said "no difference".** Pre-register the flight dates and analyse all of them; the null dates are part of your "earliest detectable day" result.
+5. **Within-plot "healthy" leaves** (inoculated but symptomless) are not the same as mock-inoculated controls. Your v3 mock-inoculated plots are the cleaner contrast. If you also use symptomless leaves from inoculated plots, label them "inoculated-symptomless", a third class.
+
+## + Entry 49, Lv et al. 2023: full methods, results and discussion read
+
+**Design details missing from the entry above.**
+- **Two experiments,** January and July 2021, at the HZAU greenhouse in Wuhan.
+  - Experiment 1: cultivars JK968 and DH605.
+  - Experiment 2: XY335 replaced JK968, whose leaves were too fragile.
+  - 20 plants per cultivation box. **One box per cultivar was inoculated and one box was the control.**
+  - So treatment is completely confounded with box: n = 1 box per treatment × cultivar. The plants are pseudo-replicates of that box.
+  - Controls were not mock-sprayed, as far as the text says.
+- **Selected leaves:** 2 marked leaves per plant, 6 spectra per leaf, averaged.
+  - Only inoculated leaves that *finally* showed stable lesions were kept (18 and 19). Controls had to be clean on every date.
+  - With 2 leaves per plant, leaves of one plant can sit in different CV folds.
+- **The asymptomatic stage is a single date.** Lesions appear at DAI 2, so "asymptomatic detection" is DAI 1 vs control. It is 37 infected leaves in total, plus a pre-inoculation spectrum at DAI −1.
+- **Severity stages:** light (< 5%) at DAI 2, mid (5–20%) at DAI 3–4, severe (> 20%) at DAI 5–6. The "severity classification" has **4 classes** (healthy, light, mid, severe), so the healthy class is included.
+
+**The baseline normalisation, exactly as written, and a problem with it.**
+- **Baseline:** the mean healthy spectrum *before inoculation* in **experiment 1 only**. Experiment 2 was normalised to experiment 1's baseline too, which harmonises across experiments.
+- **The ratio as written:** "spectral ratio" = healthy mean (date) ÷ baseline, and "spectra are **multiplied** by the spectral ratio" (Eq. 1).
+- **Read literally, this amplifies date-to-date drift instead of removing it.** The intended operation must be R × (baseline ÷ healthy-mean(date)), i.e. dividing by their ratio. This looks like a writing error. When you cite it for S40 Version 1, write the correction explicitly:
+  `R*_{p,t}(λ) = R_{p,t}(λ) · R̄_{H,t0}(λ) / R̄_{H,t}(λ)`, where H = healthy *training* plots only.
+- The healthy mean on each date includes the very healthy leaves that are then classified. That is the small leak already noted above.
+
+**Feature pipeline.**
+1. Savitzky–Golay smoothing.
+2. Four feature groups:
+   - Bands and about 100 published SIs (SB/SI)
+   - First derivatives plus 11 derivative indices (FSD): Boochs, Boochs2, D1, D2, DPI, Datt3, EGFN, EGFR, REIP, Sum_Dr1 (626–795 nm), Sum_Dr2 (680–780 nm), Vogelmann3
+   - Mexican-hat CWT coefficients, scales 3–6 (WF)
+3. RELIEF-F top 10% per experiment, then the intersection across both experiments (overlap > 10 nm), then VIF < 10.
+4. SFFS with SVM per group, then the groups combined.
+5. RBF-SVM with a C/σ grid; 4-fold CV × 100; OA and macro-F1.
+
+**Results (OA, SVM, 4-fold × 100).**
+
+| Task | SB/SI | FSD | WF | All three |
+|---|---|---|---|---|
+| Asymptomatic (DAI 1) | 73.1 (R1912, SR7) | 77.4 (D475, D545, D831) | 84.7 (W1816_3, W1002_4, W945_5, W1015_6) | **87.1** |
+| Symptomatic detection | 89.9 (R555, R710, Datt) | 90.1 | 91.8 | **93.1** |
+| 4-class severity | 65.3 (mSR705, MTCI, LWVI1, R989) | 66.3 | 75.5 (W766_3, W863_3, W716_4, W871_4, W1028_4) | **81.8** |
+
+- **Wavelet features beat bands, SIs and derivatives on every task.** Derivatives added the most for severity: SB/SI+WF scored 71.2, and all three scored 81.8.
+- **Spectral response:** VIS reflectance did *not* change at the asymptomatic stage. NIR–SWIR reflectance fell from the asymptomatic stage on, so internal structure and water changed first; pigments changed once lesions appeared. This is the reverse of Tian's rice-blast order, where chlorophyll changed first. **The earliest signal depends on the pathosystem.**
+- **WF945 at scale 5 was selected for all three tasks,** and Tian 2021 found WF936_5 and WF960_6. A wavelet feature near 940–960 nm at scale 5 recurs across two pathosystems. It sits inside your UAV hyperspectral range.
+- The NIR plateau sloped downward because the plants were at the 4-leaf stage. This is a growth-stage effect, which the authors say must be controlled.
+
+**Corrections to the entry above.**
+- The normalisation direction: see the problem described above.
+- The "asymptomatic OA about 87%" refers to **one day (DAI 1)** in a fast pathosystem. It is not a multi-day pre-symptomatic window.
+- The severity task includes the healthy class.
+
+**What to take into v3.**
+1. **White rust is a biotroph that forms pustules,** which is closer to rust than to the necrotrophs here. Don't assume pigment-first or structure-first. Test both feature families per DAI, and report *which family becomes significant first*. That is a small, publishable mechanistic result for Objective 3.
+2. **Add CWT (scales 3–6) and the derivative indices** (REIP, Sum_Dr1, Sum_Dr2, D1/D2, Datt3, Vogelmann3) to the hyperspectral candidate pool. Pre-specify WF940–960 at scale 5 as a **hypothesis feature** carried forward from Tian and Lv. That turns the selection step partly confirmatory, which reviewers like.
+3. **Copy the cross-experiment intersection rule:** keep only features chosen in both the field and the net-house (or in two years). Your field + pot design allows this directly.
+4. **Your box confound is the plot or block.** The same weakness exists if all inoculated pots sit together in one net-house compartment. Interleave inoculated, mock and healthy pots, or at least randomise positions, and record pot position as a covariate.
