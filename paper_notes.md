@@ -1683,3 +1683,355 @@ Files:
 - The design of holding out a whole experiment, farm or year for independent validation is the minimum for your satellite step.
 - For mustard: fly the UAV over several IARI/ICAR plots and a few farmer fields, aggregate to the LISS-IV (5.8 m) and Sentinel-2 (10 m) grids, and keep one site or year completely out.
 - Mask field edges; consider object (field)-level rather than pixel-level satellite predictions.
+
+---
+
+## 45. Ma et al. (2026). Early detection of rice blast using a dual-Transformer network (DT-EDNet) with UAV hyperspectral imaging and multi-feature fusion. *IAENG Int. J. Applied Mathematics* 56(11): 5380–5398. (`92d396a1`)
+
+**Why it matters for you.** This is the paper your Objective 1–2 pipeline copies most closely: SHAP-CARS optimal wavelengths, NDSI/RSI maps, the TTFI texture index, GLCM on 3 PCs, and DT-EDNet compared with EfficientNet-B0, ResNet18 and ConvNeXt V2 (S27–S29, S35).
+
+**Question.** Can fused spectral bands, vegetation indices and a 3-band texture index (TTFI), fed to a dual-Transformer network, grade rice blast severity early from UAV hyperspectral images?
+
+**Data.**
+- 2023: inoculation trial at Haicheng (Yanfeng 47 and a Mongolian variety). Spores sprayed at 4 pm on 24 June, then plants bagged overnight. Healthy fields protected with fungicide.
+- 2024: naturally infected nursery at Dandong (Shennong 9903), used as an external test.
+- Sensor: Gaisky-mini2-VN (400–1000 nm, 176 bands) on an M600 PRO at 100 m, GSD 1.26 cm, flown 11:00–13:30 h. 7 flight dates in 2023 and 4 in 2024.
+- Labels: 5 canopy DI levels (0; 0–5; 5–10; 10–20; 20–30). Disease patches were GPS-flagged by colour, then **3 × 3-pixel ROIs were drawn by hand** in ENVI.
+- Samples: 2,690 ROIs. Classes are balanced, with about 240 per class for training, 40 for validation and 135 for testing (2023), plus about 620 for testing (2024).
+
+**Method.**
+- Feature selection on 2023 data: RFE-SHAP, SAND (a learnable sigmoid input mask with a threshold of 0.524), and SHAP-CARS (SHAP pre-screen, then CARS).
+- Indices: 17 published vegetation indices plus exhaustive NDSI/RSI over 400–1000 nm.
+- Texture: GLCM (3 × 3 window, distance 1, 4 directions, 64 levels) on 176 bands gives 1,408 features. PCA to 3 PCs gives 24 texture features, from which TTFI1–3 are built.
+- DT-EDNet: the feature vector is reshaped into a pseudo-2D image, followed by a 3 × 3 conv, SE block, kernel-transformer block (CBAM) and token-transformer blocks, then a class token.
+- Training: AdamW, label smoothing. Compared against EfficientNet, ResNet18 and ConvNeXt V2, with ablations removing SE and the dual-transformer group.
+
+**Results.**
+- 2023 test: OWs + VIs + TTFI3 with DT-EDNet gave OA 95.25% and κ 93.75%. The comparison networks reached 92.9–94.3%, so DT-EDNet's margin is +0.96 to +2.39 OA points.
+- Single feature groups: TTFI3 alone reached OA 90.7%, SHAP-CARS 88.6%, and VIs only 78.5%.
+- Ablation: removing SE or DTG cost about 1–2 points.
+- 2024 external test, full fusion: per-class F1 of about 93 / 87 / 96 / 100 for levels 1–4. Level 2 (DI 5–10) is the weakest, and VIs alone reached only 59% F1 on level 2.
+
+**Critique.**
+1. **"Early" means early visible, not pre-symptomatic.** Symptoms appeared 5 days after inoculation, and there is no latent-period class. This paper supports your Objective 2 (severity), **not** Objective 3 (pre-symptomatic).
+2. **The sampling unit is a hand-drawn 3 × 3-pixel ROI** (about 4 × 4 cm) placed on flagged lesion areas. This is selective sampling, and the classes were balanced by construction. Many ROIs come from the same plot and date, and the 2023 train/val/test split appears to be by ROI, not by plot, so the 95% is likely optimistic. The 2024 Dandong set is the only honest test, and it reports per-class F1 without CIs.
+3. **The network margins are about 1 OA point on a few hundred samples,** with no repeated runs or CIs. Your pasted ASD result (pseudo-image networks 0.82–0.84 vs SVM 0.845) fits this.
+4. **A pseudo-image of a feature vector has no real spatial neighbourhood:** convolution over an arbitrary feature order is a design convenience. Your "group order" rule is the sensible fix; state it as such.
+5. **The units are odd:** "9 mg/100 ml" spore suspension. Do not copy this style; use spores mL⁻¹.
+6. **The DI levels top out at 30%,** a narrower severity range than your 0–9 scale.
+
+**Use in your thesis.** Cite it for the pipeline design (SHAP-CARS, TTFI, the pseudo-image network) and as the source of your Task A/B-only use of image networks. Do not cite it as evidence of pre-symptomatic detection. Your grouped plot split and a farmers'-field test are stricter than its validation; say so in the discussion.
+
+---
+
+## 46. Mandal et al. (2022). Assessing rice blast disease severity through hyperspectral remote sensing. *J. Agrometeorology* 24(3): 241–248. (`6629da9b`)
+
+**Your division's own work** (Agricultural Physics, IARI; Sahoo group). It is a likely reference point for your committee.
+
+**Data and method.**
+- Almora (VPKAS), upland and lowland rice, 10 genotypes per condition, 3 replications.
+- Each genotype was given **one** IRRI 0–9 blast score at peak infection.
+- Canopy ASD spectra (350–2500 nm), correlation with score, first and second derivatives, red-edge value (REV) and amplitude.
+
+**Results.**
+- Severe plants have higher visible and lower NIR reflectance. The sensitive ranges are 550–760 nm and 1140/1300 nm (|r| > 0.6).
+- Red-edge amplitude fell from 0.0093 (score 0) to 0.0023 (score 9) under upland conditions. REV regressions gave R² of 0.81 and 0.91.
+
+**Critique.**
+- **The disease score is the genotype:** each of the 10 scores belongs to exactly one genotype. Any canopy difference between genotypes (height, LAI, leaf angle, phenology) is therefore inseparable from disease.
+- n = 10 points per regression, with no validation.
+
+**Lesson for you.** This is exactly why your design crosses 3 varieties with inoculated and healthy plots and reports results by variety (S26, S38). Mention it as the gap your design closes.
+
+---
+
+## 47. Mandal et al. (2023). Spectral characterization and severity assessment of rice blast disease using univariate and multivariate models. *Frontiers in Plant Science* 14: 1067189. (`704ee8e0`)
+
+**Data.** The same Almora 2019 trial as entry 46: 2 conditions × 10 genotypes × 3 replications, inoculated with *M. oryzae* isolate 1637 at 10⁶ spores mL⁻¹. Canopy ASD spectra at 0.5 m, 25° FOV, 11:00–13:00 h. Scores 0–9.
+
+**Method.**
+- JM distance between score classes.
+- Published VIs, plus new indices from exhaustive band-pair search over 350–2500 nm: RBI = R1148/R1301 and NDBI(1148, 1301).
+- PLSR, RF, MARS, SVM and DNN for regression and classification.
+
+**Results.**
+- RBI and NDBI gave R² 0.85–0.86 (calibration = validation), with RPD about 2.5–2.6.
+- **10-class classification overfits heavily:** calibration accuracy was RF 0.995 and MARS 0.991, but validation accuracy was 0.44–0.61 (κ 0.38–0.56).
+
+**Critique.**
+- As in entry 46, the score is confounded with genotype.
+- The best bands (1148/1301 nm) are NIR/SWIR features of canopy structure and water. That fits a genotype or canopy effect better than a lesion-specific signal.
+- The calibration–validation gap shows how optimistic in-sample results are.
+
+**Use.** Your S27 and S37 cite this paper.
+- Cite it for the band-pair (NDSI/RSI) search and the JM distance (your Task A index ranking).
+- Treat its new indices as a warning: run your WRI search on training plots only (as planned), then check that the chosen bands hold **within each variety**.
+- Add one line to S28: "WRI bands checked for stability across varieties."
+
+---
+
+## 48. Tian et al. (2021). Spectroscopic detection of rice leaf blast infection from asymptomatic to mild stages with integrated machine learning and feature selection. *Remote Sensing of Environment* 257: 112350. (`4e21a416`)
+
+**Why it matters.** Together with Lv 2023, this is the main template for your Objective 3 and for the SFFS step of S34 and S39.
+
+**Data.**
+- Greenhouse pots, 2018 and 2019, Nanjing, 3 varieties. 36 pots (2018) and 24 pots (2019), 3 plants per pot.
+- Inoculated at tillering with a mixture of blast isolates, at 26–32 °C, RH > 90% and a 14 h photoperiod.
+- Leaf ASD spectra (350–2500 nm) on several DAIs, plus chlorophyll, carotenoids, anthocyanin and water content.
+- **Labels:** leaves that *later* showed stable lesions were called "infected", even on asymptomatic dates. This is the same retrospective labelling as your "later-infected" subplots.
+
+**Method.**
+- Disease-specific spectral features (DSSFs) chosen by t-test or Wilcoxon consistency across both years: 2 bands, 14 SIs and 5 continuous-wavelet coefficients.
+- ML-SFFS (LDA, k-NN, SVM) to find the optimal feature combination per DAI.
+- 4-fold CV with 100 repetitions.
+
+**Results.**
+- Biochemistry: chlorophyll and carotenoids fell; anthocyanin rose. Chlorophyll was the most sensitive.
+- 2–4 features were enough. OA was **about 65–66% at the asymptomatic stage**, over 80% at the early stage (1–2 watery lesions), and up to 95% at the mild stage.
+- SVM-SFFS beat SVM with all DSSFs by up to 10 points in 2018, with only a marginal gain in 2019.
+- Four NIR wavelet features were reported as new.
+
+**Critique.**
+- The CV is by leaf, and leaves of the same pot and plant can fall on both sides of a fold. The DSSFs were chosen on all data before the CV, so the OAs are somewhat optimistic.
+- It is a greenhouse leaf study, not canopy level.
+
+**Lessons for you.**
+- (a) Expect **modest** pre-symptomatic accuracy, around 60–70%, even at leaf level. Frame Objective 3 as "earliest detectable day with CIs", not as a high-accuracy classifier. Your S39 already does this.
+- (b) Your design improves on Tian: selection inside the training plots, plot-grouped folds, and the DAI −1 baseline.
+- (c) The physiology parameters (chlorophyll, carotenoids, anthocyanin, RWC) match your S13 list, so cite Tian for that choice.
+
+---
+
+## 49. Lv et al. (2023). Combining multiple spectral enhancement features for asymptomatic detection and symptomatic severity classification of southern corn leaf blight. *Precision Agriculture* 24: 1593–1618. (`cd8df9f0`)
+
+**Data.**
+- Two greenhouse inoculation experiments on maize at the 4-leaf stage. *C. heterostrophus* at 2.5 × 10⁵ spores mL⁻¹, then a sealed shed for 24 h at ≥ 95% RH and 25–30 °C.
+- Leaf-clip spectra (PSR+2500) on 2 marked leaves per plant, **from 1 day before inoculation** to DAI 6.
+- 18 infected and 18 healthy leaves (experiment 1), 19 and 19 (experiment 2).
+- **Labels:** inoculated leaves that finally showed stable lesions were called "infected"; control leaves had to stay clean on every date.
+- Stages: asymptomatic (DAI 1; lesions appear at DAI 2), then light (< 5%), mid (5–20%) and severe (> 20%).
+
+**Method.**
+- **Spectral normalisation to a baseline.** Each date's spectra are multiplied by the ratio of the pre-inoculation healthy mean to that date's healthy mean. This is your S40 "Version 1 – healthy baseline".
+- Features: spectral bands, SIs, continuous wavelet features and first-order derivatives (FSDs), selected with RELIEF-F then SFFS.
+- SVM, 4-fold CV × 100.
+
+**Results.**
+- Asymptomatic detection OA about 87%; severity classification OA about 81%.
+- Adding FSDs to bands, SIs and wavelets improved severity classification by about 7 points (OA and macro-F1), and detection by about 1–2 points.
+
+**Critique.**
+- Very small n (18–19 leaf pairs). CV is by leaf, and features were chosen on all data.
+- The baseline ratio uses the healthy mean, which includes the healthy leaves being classified.
+- The asymptomatic stage lasts about 1 day in this pathosystem; white rust's latent period is 9–12 days at 18–20 °C, longer in a cold January. Expect a slower, weaker signal.
+
+**Use.** It is the direct source for your S40 Version 1 and the derivative features.
+- Fix the small leak: compute the healthy reference from the healthy *training* plots only, leaving out the plot being corrected.
+- Its own "future studies" section says canopy structure and background must be handled at canopy scale, which supports your crop mask, LAI and stage strata.
+
+---
+
+## 50. Mustafa et al. (2023). Fusarium head blight monitoring in wheat ears using machine learning and multimodal data from asymptomatic to symptomatic periods. *Frontiers in Plant Science* 13: 1102341. (`c6940a3f`)
+
+**Data.**
+- Greenhouse wheat spikes, 2 seasons (2019–20 and 2020–21). 25 and 85 spikes were measured for sensors; 40 spikes per year for biochemistry.
+- Sensors: hyperspectral reflectance, chlorophyll-fluorescence imaging (CFI) and high-throughput phenotyping (HTP) traits. Physiology (Pn, chlorophyll) measured too.
+
+**Method.** Boruta feature selection, then ML-SFFS (k-NN, SVM, RF and others) for the optimal combination. Univariate and multivariate DI regression.
+
+**Results.**
+- Reciprocal reflectance 1/R700 gave R² 0.81 for DI; multivariate k-NN gave R² 0.92 (RMSE 10.2).
+- Asymptomatic detection averaged 87% with 2–3 feature types, rising to 95% at 20% severity.
+- CFI quantum yield differed from 3 DAI. The conclusion is that chlorophyll-related traits fused across sensors work best.
+
+**Critique.** It works on detached or close-range spikes, not canopies, with small sample sizes and CV only. "Multi-level fusion" here means combining feature types from different close-range sensors, not UAV cameras.
+
+**Use.**
+- Cite it for Boruta and ML-SFFS, and for the idea that feature types from different sensors are complementary (your S25, S30, S32–34).
+- Do not cite it for canopy-level fusion gains.
+
+---
+
+## 51. Feng et al. (2022). Monitoring wheat powdery mildew based on hyperspectral, thermal infrared and RGB image data fusion. *Sensors* 22: 31. (`a6c83e3b`)
+
+**Data.**
+- Zhengzhou 2020–21. Experiment 1: two susceptible varieties, inoculated at jointing, with high N and water. Experiment 2: 8 varieties under natural infection on a low-lying site.
+- **Ground-based sensors:** ASD canopy spectra, a hand-held FLIR T650sc thermal camera, and RGB.
+- 77 + 37 = 114 survey points of 0.2 m², 20 plants each, NY/T 2738.2 grading.
+
+**Method.**
+- 10 VIs, thermal parameters (TP: canopy temperature statistics after K-means segmentation) and GLCM texture features (TF).
+- PLSR, RFR and SVR on single sources and fused sets.
+
+**Results.**
+- Single sources rank VI > TP > TF.
+- RFR was always best. The fused VI & TP & TF set with RFR gave R² 0.872 (calibration) and 0.862 (validation).
+
+**Critique.**
+- Ground sensors, not UAV. Two experiments with different varieties and infection modes were pooled.
+- The calibration/validation split is not clearly by site or plot, and n is small.
+
+**Use.** Cite it for the HS + thermal + RGB fusion idea and the thermal parameters (your S21, S30, S38). It is not evidence of UAV fusion gains.
+
+---
+
+## 52. Liu Y. et al. (2024). Exploring multi-features in UAV-based optical and thermal infrared images to estimate disease severity of wheat powdery mildew. *Computers and Electronics in Agriculture* 225: 109285. (`5b5c4d80`)
+
+**Data.**
+- Xinxiang 2022, cv. Aikang 58. **10 healthy and 50 inoculated plots** (7 × 12 m); severity levels 1–9 set by the number of spore-source pots shaken over each plot.
+- **Healthy plots protected by seed coating plus fungicide at jointing and heading.**
+- Altum MS + thermal camera on an M300, 5 dates (18 April to 23 May); 250 plot-dates.
+
+**Method.**
+- Spectra extracted as the plot mean (CS) or as **percentiles** of the brightest 20–50% of pixels (LS).
+- VIs, three-band texture combination indices (TTCI, a forerunner of TTFI) and canopy temperature (CT).
+- Pearson correlation plus RFE (10-fold CV × 500), then MLR.
+- **Kennard–Stone 3:1 split of the 250 samples** (188 calibration, 62 validation).
+
+**Results.**
+- **UAV could not detect powdery mildew at the early stage,** only at mid to late stages. TTCI separated infection 9–30 days after inoculation, earlier than spectra or CT. CT differed only at the last date.
+- LS + TTCI2 + CT was best: R² up 36% versus CS alone and up 3% versus LS + TTCI2.
+- The authors suggest converting CT to CTD or normalised CT.
+
+**Critique.**
+- A Kennard–Stone split of plot-dates puts the same plot in both sets: optimistic.
+- Fungicide only on the healthy plots confounds "healthy" with "sprayed", the same issue as your Ridomil schedule.
+
+**Use.**
+- Cite it for TTCI/TTFI, percentile-based spectra and the honest negative result on early detection by UAV.
+- The percentile idea is a cheap alternative to the NDVI > 0.6 mask, and less sensitive to how many flower pixels a subplot has (see `review_of_final_ppt.md` A3).
+
+---
+
+## 53. Deng et al. (2024). RustQNet: multimodal deep learning for quantitative inversion of wheat stripe rust disease index. *Computers and Electronics in Agriculture* 225: 109245. (`bd87f64a`)
+
+**Data.**
+- Time-series UAV RGB and MS images across a whole stripe-rust epidemic.
+- About 1,920 small plots (0.5 × 3.75 m) plus 560 plots (1.2 × 8 m).
+- The **plot DI is assigned to every pixel** of the plot, giving "180 million annotated pixels".
+
+**Method.**
+- RustQNet: RGB, MS and VI branches with a mutual-information-minimisation (MIM) module that pushes the modalities towards complementary information. Pixel-wise regression of DI.
+- Images were cut into tiles, then **tiles were divided into training, validation and test sets.**
+
+**Results.**
+- RGB + MS + VI gave R² 0.802 and RMSE 11.5, up 17.7–35.6% over single modalities. RGB + VI was the best pair (R² 0.786).
+- **Models with the VI branch were best for early, low DI (≤ 10)**, where RMSE was 5.5. MIM added a little.
+
+**Critique.**
+- Splitting by tile puts tiles of the same plot and date on both sides: optimistic.
+- Pixel labels are really plot labels.
+- One region; the authors themselves list limited generalisation.
+
+**Use.**
+- Cite it for multimodal deep fusion and its main lesson: **hand-crafted VIs matter most at low severity.** That is your rationale for feeding DSFs, not raw images, into the networks (S32–S35), and for the low-severity check in S37.
+- Your ORW should say "adapt", not "develop", RustQNet; the final deck no longer uses it as a model.
+
+---
+
+## 54. Abdulridha et al. (2023). Evaluation of stem rust disease in wheat fields by drone hyperspectral imaging. *Sensors* 23: 4154. (`5fa4d3fb`)
+
+**Data.**
+- Rosemount, Minnesota, 2020. 6 blocks × 150 genotypes (1 × 1 m plots; 960 plots used).
+- **3 blocks inoculated** through spreader rows; **3 blocks protected by fungicide** (Tilt at stem elongation, Folicur at heading).
+- UAV hyperspectral imaging; 4 classes: 0, 1–15, 16–34, and above 34% severity.
+
+**Method.** QDA, RF, decision tree and SVM for wavelength and SVI selection, with k-fold CV.
+
+**Results.**
+- RF was best: 4-class OA 85%; SVIs alone 76% (GNDVI, PRI, RVSI and chlorophyll-green selected). Binary mild vs healthy: 88%.
+- Best bands: 817, 612, 760, 725, 497 and 707 nm.
+
+**Critique.**
+- **Healthy = fungicide-treated blocks, and inoculated = separate blocks.** Class 0 is aliased with both the spray and block location. This is exactly your healthy-block issue (review §2.1–2.2), in a published paper.
+- Strength: every genotype appears in both conditions, so genotype is balanced across classes. That matches your 3 varieties in both inoculated and healthy plots.
+- Random k-fold CV.
+
+**Use.** A good citation to show you know the problem. Write in your methods: "unlike Abdulridha et al. (2023), where healthy plots were also the fungicide-treated block, …" and then describe your no-spray window and DAI −1 baseline.
+
+---
+
+## 55. Zhang J. et al. (2014a). Integrating remotely sensed and meteorological observations to forecast wheat powdery mildew at a regional scale. *IEEE JSTARS* 7(11): 4328–4339. (`a2988b37`)
+
+**Data.**
+- Regional scale (Guanzhong, China), 2010–2012.
+- HJ-1 CCD (30 m) and HJ-IRS (TIR, 150 m) imagery, plus station meteorology interpolated over the region. Field surveys of powdery mildew presence.
+
+**Method.**
+- Sensitivity analysis to select features. Four weather factors were kept (precipitation, temperature, radiation, humidity, from tillering to jointing), plus red reflectance and land-surface temperature (LST).
+- Logistic regression for occurrence probability, calibrated on 60% of the 2010 samples and validated on the remaining 2010 samples and on 2011–2012.
+
+**Results.**
+- **Weather alone gave OA 69%; weather plus remote sensing gave 78%.** Commission error was 9–14% in the independent years.
+
+**Use.**
+- This is the paper behind the weather point in your committee notes. **Weather helped here because it varies across space and years** (many stations, a large region, 3 seasons).
+- On your single field with one station, weather is identical for all plots on a date, so it cannot be a plot-level predictor. It becomes useful for multi-season or multi-site work, including explaining the Bharatpur transfer.
+
+---
+
+## 56. Maimaitijiang et al. (2020). Soybean yield prediction from UAV using multimodal data fusion and deep learning. *Remote Sensing of Environment* 237: 111599. (`be26100e`)
+
+**Topic.** Yield, not disease. It is the source of your **DNN-F1 (input-level) and DNN-F2 (intermediate-level)** naming.
+
+**Data.**
+- One field in Columbia, Missouri; 3 genotypes (Dwight, Pana, AG3432); irrigated and rainfed treatments.
+- Low-cost UAV RGB + MS + thermal; small yield plots.
+
+**Method.**
+- Canopy spectral, structural (height from RGB SfM), thermal and texture features.
+- PLSR, SVR, RFR, DNN-F1 and DNN-F2.
+- **70/30 random split** of plots. Spatial autocorrelation of residuals checked with **Global Moran's I**.
+
+**Results.**
+- Fusion beat single sensors in every model. DNN-F2 was best (R² 0.720, RMSE 15.9%).
+- The DNNs were less prone to saturation and more consistent across genotypes, with less spatial dependence in their residuals.
+- Adding everything gave little over multi-sensor texture alone, because of redundancy.
+
+**Use.**
+- Cite it for DNN-F1/F2 (S32, S35) and the levels of fusion.
+- Borrow the **Moran's I check on test-plot residuals**: cheap, and it would show whether errors cluster spatially, for example in the healthy block.
+- Its redundancy finding supports your VIF step.
+
+---
+
+## 57. Nguyen et al. (2023). Early detection of wheat yellow rust disease and its impact on terminal yield with multispectral UAV imagery. *Remote Sensing* 15: 3301. (`a0d24510`)
+
+**Data.**
+- Chacabuco, Argentina, 2021. Breeding plots under **natural** infection; multispectral UAV flown through the season.
+- **Severity was assessed once** per plot (healthy, mild or severe) and used as the label for images from all dates. Genotype information was proprietary.
+
+**Method.** Hand-crafted VIs plus GLCM texture; SVM, RF and MLP with grid search; a custom 3D-CNN; z-score standardisation; class-imbalance handling.
+
+**Results.**
+- Red edge (690–740 nm) and NIR separate healthy from severe. Raw bands could **not** separate healthy from mild.
+- CRI2 and SAVI2 were the most useful VIs; GLCM contrast was best at d = 5 and 135°.
+- Accuracy was **60% at 40 DAS** (tillering), 71–77% at booting and flowering, and 79% for the spectral-spatial-temporal fused model.
+
+**Critique.**
+- "Early" means early in crop growth, predicting a single later label, not an early infection stage.
+- Small and imbalanced classes, unknown genotype effects, no longitudinal ground truth (the authors' own limitations).
+
+**Use.** Cite it for the z-score step (your S23) and as a realistic benchmark: about 60–80% accuracy, with mild disease hardest to separate. This supports your low-severity check (S37).
+
+---
+
+## 58. Terentev et al. (2023). Hyperspectral remote sensing for early detection of wheat leaf rust caused by *Puccinia triticina*. *Agriculture* 13: 1186. (`ec1d8286`)
+
+**Data.**
+- Laboratory study: cv. Sudarynya seedlings in 152 pots (half control, half inoculated at 10⁴ urediniospores mL⁻¹). 10–12 h in a dark humid chamber at 100% RH, then a phytotron at 20–23 °C.
+- **First leaves cut daily** and imaged with a hyperspectral camera from 4 DAI; pigments and metabolites measured (chromatography, spectrophotometry).
+
+**Method.** Band importance ranking and SVM classification of control vs inoculated.
+
+**Results.**
+- Key bands: 502, 466, 598, 718, 534, 766, 694, 650, 866, 602 and 858 nm.
+- **97–100% accuracy from 4 DAI**, before pustules appear (leaf rust latent period is about 7 days).
+
+**Critique.**
+- Detached leaves under lab light, one cultivar. Accuracy is very likely pixel- or leaf-level with leaves from the same pots on both sides.
+- Not transferable to canopies as reported; the authors themselves call for field checks.
+
+**Use.**
+- Cite it only as proof of principle that rust infection changes leaf spectra before symptoms, and as support for doing pre-symptomatic checks in the net house (S43).
+- Also cite it for 100% RH during inoculation, which your net-house protocol (RH 80–90%) should match.
