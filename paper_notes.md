@@ -2204,7 +2204,7 @@ Files:
 - Multi-disease classification, not early detection.
 
 **Use.**
-- Cite it as a recent example of **grouping by the true sampling unit to stop leakage**: the same principle as your plot-grouped split, and your ASD leaves split by plot.
+- Cite it as a recent example of **grouping by the true sampling unit to stop leakage**: the same principle as your plot-grouped split, and your ASD leaves split by plot. **Caveat (full-text read below):** only the ML test split was leaf-grouped; the CV and the Transformer split were pixel-level.
 - Also supports your plan to repeat SHAP across folds and seeds ("stability", S27).
 
 ---
@@ -3377,3 +3377,93 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 3. **For the satellite add-on, copy Fig. 10.** Regress satellite-vs-UAV disagreement on the plot's severity class. It turns "satellite fails early" into a measured relation.
 4. **Narrow-band indices that drove early detection (PRI ≈ 531/570, NPQI ≈ 415/435) need hyperspectral bands.** Check whether your hyperspectral sensor has usable SNR below 450 nm before promising NPQI. PRI is feasible if 531 and 570 nm are resolved.
 5. **Sunlit-pixel masking:** for mustard, use a vegetation mask plus a brightness (NIR) threshold to drop shadowed leaves, then test sensitivity to that threshold.
+
+## + Entry 65, Yuan L. et al. 2025: full methods, results and discussion read
+
+**Corrections and additions to the entry above.**
+1. **Tiny, single-date data set.**
+   - 90 ground points (30 healthy, 30 mild, 30 severe), each **1 m²**, in **six fields chosen because they were diseased**.
+   - One UAV flight (6 Sept 2022, RedEdge-M at 4 cm) and one SuperDove scene (3 m surface reflectance).
+   - The authors say it covers **mid-to-late disease only**, with no early-stage data.
+2. **The "spectral correction" is moment matching to the concurrent UAV image:** R′ = (R − mean_P) × sd_U / sd_P + mean_U per band.
+   - It forces the Planet band distribution to match the UAV's over the same area. Correlations are unchanged; slopes move from 0.1–0.3 to 0.8–1.3.
+   - **Consequence:** the correction *needs UAV statistics for the area being mapped*, and it shifts with the healthy/diseased mix of that area. As published, it does not enable "satellite without UAV" over new regions.
+3. **Scale mismatch.**
+   - A 1 m² ground point is smaller than one 3 m Planet pixel (9 m²).
+   - The satellite images were "upsampled" to 0.3 m, which adds no information.
+   - Satellite reflectance contrasts were only 5–15%, against 20–60% at UAV scale.
+4. **Validation is optimistic.**
+   - Random 5-fold CV over the 90 points.
+   - The "consistent features" (5 bands, 16 VIs) were chosen by checking severity trends on the same labelled points.
+   - The number of mRMR features (2–7) was picked from the peak of the CV accuracy curve, with no nesting.
+   - The 87.8% cross-scale accuracy was computed on a "sample test dataset" whose separation from the UAV training points is not stated.
+5. **Map-level agreement is the more honest number, and it is modest.**
+   - Pixel agreement between corrected-Planet + UAV model and the UAV map: **78%** (binary) and **59%** (3-class).
+   - A Planet-native model against the UAV map: 81% and 61%.
+   - **So the cross-scale model was no better than simply training on the satellite.** Disagreement sat at field edges and in mixed mild/severe areas.
+6. Planet's Green II (547–583 nm) was kept because it matches the RedEdge green band. ARI and CARI behaved inconsistently across scales and were dropped.
+
+**What to take into v3 (satellite add-on).**
+1. **Scale arithmetic first.** Your plots are about 5 × 3 m. LISS-IV (5.8 m) and Sentinel-2 (10 m) pixels are larger than a plot, and even PlanetScope (3 m) has fewer than two pure pixels per plot after edge buffers.
+   - Frame the satellite step as **field- or block-level** (or as farmer-field monitoring outside the trial), not plot-level validation.
+2. **Cross-calibrate with something independent of disease.** Fit the UAV-to-satellite band mapping on **healthy (mock) plots or pseudo-invariant targets** (bare soil, roads), not on whole-scene statistics. Then disease prevalence does not leak into the correction.
+3. **Hold out space for transfer.** Train the UAV model on some blocks or fields and test the satellite transfer on others. Report map agreement (κ) alongside point accuracy, as Yuan did.
+4. **Concurrent acquisitions.** Plan UAV flights on (or within ±1 day of) satellite overpass dates during DAI 10–25, when severity is high enough for satellites to see it (entries 63–65 agree).
+5. **Cite honestly:** "UAV-trained model transfer to corrected PlanetScope reached 88% on 90 points, but map agreement with the UAV map was 78% (binary), no better than a satellite-native model."
+
+## + Entry 66, Zhao H. et al. 2023: full methods, results and discussion read
+
+**Corrections and nuances.**
+1. **All separability numbers come from two hand-drawn regions.** One root-rot ROI and one healthy ROI were delineated on the UAV image and overlaid on the others: 584k vs 2.81M UAV pixels, but only **9 vs 36 Sentinel-2 pixels**. The JM/TD values and the CVR curve describe those two contiguous blocks, not the field.
+2. **Why CVR peaks at 4 m: row-soil texture is averaged out.**
+   - At 2.9 cm, healthy-area within-class variance is dominated by bare soil between rows. DVI SD was 0.135 at 2.9 cm vs 0.020 at 4 m, so CVR rose from 1.5 to **60.6**.
+   - Beyond 4 m, pixels start mixing the two ROIs' edges (CVR 16.3 at 5 m, 8.7 at 10 m).
+   - So the optimum reflects **row spacing and ROI size as much as patch size**.
+3. **Simulated aggregation ≠ a real sensor, even with identical cameras.**
+   - UAV upscaled to 0.2 m: **CVR 1.9**. The real 0.2 m manned-aircraft image (same Nikon D810 pair, same day): **CVR 21.1**.
+   - The histograms differed clearly. Likely causes: different radiometric calibration (small panels vs tarps), illumination, and the optics' point-spread function.
+   - This is the strongest evidence in your corpus that resampling alone misrepresents what a coarser sensor sees.
+4. **Classification (unsupervised ISODATA; 5 × 200 random points; reference from field survey *and the UAV image itself*):**
+
+   | Image | OA (%) | κ |
+   |---|---|---|
+   | UAV native | 86.8 | 0.691 |
+   | UAV resampled to 4 m | 91.7 | 0.746 |
+   | Manned aircraft native | 96.9 | 0.921 |
+   | Manned aircraft resampled to 4 m | 97.1 | 0.922 |
+   | Sentinel-2 | 88.3 | 0.661 |
+
+   **For the manned-aircraft image, aggregation made no difference.** For UAV it helped mainly by removing soil-between-rows errors (root-rot user's accuracy at native resolution was 67.6%).
+5. **Root rot is an extreme case:** infected plants die within days and look like soil. One field (25 ha), one date (6 July 2019). The best VI was the simple DVI (NIR − R).
+
+**What to take into v3.**
+1. **Use a vegetation mask (or aggregation) before plot means at mm–cm GSD.** Mustard row spacing (30–45 cm) creates exactly the soil-texture variance that crippled native UAV classification here. Report results with and without the mask.
+2. **For your aggregation test (5.8, 10, 20 m), compute separability over all plots (plots as units), not two ROIs.** Use something like Cohen's d or AUC of plot-mean features between healthy and inoculated plots at each simulated resolution, with plot-grouped CIs.
+3. **Simulate realistically:** apply a sensor point-spread function (e.g. Gaussian with FWHM ≈ GSD), the spectral response function and noise before aggregation. Cite Zhao's UAV-upscaled vs real manned-aircraft gap (CVR 1.9 vs 21.1) as the reason. Validate with at least one real scene if the budget allows.
+4. **Do not expect a 4 m optimum.** Diffuse white rust within 5 × 3 m plots has no patches larger than a plot, so the 'optimal resolution' will be set by mask quality and plot size, not by patch size.
+
+## + Entry 67, Luo P. et al. 2026: full methods, results and discussion read
+
+**Corrections and nuances.**
+1. **The leaf-level split covers only part of the pipeline.**
+   - The ML train/test split (70/30) was made by leaf before pixel sampling. That part is good.
+   - But the reported **5-fold stratified CV (e.g. 99.43 ± 0.14%) ran over pixel samples inside the training set**, so pixels of one leaf sit in several folds.
+   - The **X-Transformer** split its 25,001 samples into 17,500 / 7,501 "stratified to retain class proportions", i.e. a **pixel-level split**. Its 99.35% is therefore not comparable to the leaf-split ANN.
+2. **The effective sample size is the number of leaves, and it is tiny.**
+   - 5,000 spectra per class were drawn from **5 healthy leaves, 8 TMV, 14 PVY**, 33 wildfire and 35 brown-spot leaves.
+   - A 70/30 split leaves about **1–2 healthy leaves and 2–3 TMV leaves in test**. So "all 1,510 healthy test pixels correct" means 1–2 leaves classified correctly.
+   - The model can separate classes by leaf identity (illumination, leaf age, thickness) as easily as by disease.
+3. **ROIs were hand-drawn and mixed tissue types.** They covered lesion centres, margins, transition zones *and nearby healthy tissue* on diseased leaves, all labelled with the leaf's disease. "Healthy" therefore means healthy *leaves*, not healthy *tissue*.
+4. **Statistics on pixels:**
+   - The Friedman tests (χ² = 12,541 and 9,347, p < 0.0001) treat thousands of pixel predictions as independent, so the p-values are meaningless.
+   - The data used for band selection (SPA 20 bands, CARS 29, LARS 40) is not stated.
+5. **SHAP** came from one ANN with KernelExplainer on the test pixels (no fold or seed averaging). The authors admit there were no physiological measurements to back up the band interpretations (567, 712, 871 nm).
+6. **The genuinely independent test is the severity check:** 20 new leaves (10 brown spot, 10 wildfire) × 10 blocks = 200 blocks, with > 90% agreement with expert grades (mostly adjacent-grade errors).
+   - The discussion also mentions **reduced performance on other cultivars** without giving numbers.
+   - One cultivar, two fields, one date (July 2025), darkroom halogen imaging.
+
+**What to take into v3.**
+1. **Cite Luo carefully, as a mixed example.** It declares the right principle (split by leaf before pixel sampling) but breaks it in the CV and the deep-learning comparison. Your v3 should state that *every* stage (tuning CV, feature selection, DL training and early stopping, and SHAP) uses the same plot-grouped folds.
+2. **Report the number of independent units per class** (plots, leaves) next to every accuracy. A pixel count is not a sample size.
+3. **Run the model comparison (ANN or SVM vs a network) on identical grouped splits**, or the "DL vs ML" conclusion is about split leakage, not model capacity.
+4. **Label tissue, not just the leaf, if you do pixel-level work on ASD or benchtop data:** healthy tissue on an inoculated leaf is not "diseased".
