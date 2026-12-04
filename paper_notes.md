@@ -3005,3 +3005,66 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 3. **The UAV inoculation method** (irrigate, then UAV-spray spores, no cover) is a scalable alternative if hand-spraying 36 plots is hard. For *A. candida* you would need a much larger zoospore or sporangial suspension. Note it as a fallback only.
 4. **Report an early-detection operating point** the way Deng does. Fix a threshold on training plots, then report accuracy on test plots within low-severity bins (PDI < 5, 5–10). That converts Task C regression into a decision-relevant number.
 5. **Do not compare your plot-grouped R² with RustQNet's 0.80** without saying their split is tile-level. Your number will be lower and more honest.
+
+## + Entry 54, Abdulridha et al. 2023: full methods, results and discussion read
+
+**Design details that change the critique.**
+- **Blocks:** blocks 2, 3 and 6 were inoculated (*Pgt* race TPMKC, urediniospores in light mineral oil sprayed on **spreader rows** of Morocco and Baart). Blocks 1, 4 and 5 got fungicide (Tilt at stem elongation, Folicur at heading).
+  - Inoculated and protected blocks alternate. Each block holds 150 genotypes (120 RILs from Linkert × Forefront plus MN cultivars) in four sub-blocks separated by spreader rows.
+  - The spreader rows exist **only in inoculated blocks**, so canopy structure and neighbouring rows differ by treatment as well as the fungicide.
+- **Classes use the coefficient of infection, not % severity.** CI = Cobb severity × infection-response value: class 1 = CI 1–15, class 2 = 16–34, class 3 = 35–70.
+  - Ratings were made three times between watery-ripe and hard dough. The image date is **a single late-season flight**.
+  - So "mild" means mild late in the season, not early infection.
+- **Imaging:**
+  - Resonon Pika II (400–900 nm, 240 bands, 2.1 nm) on an M600 Pro, gimbal-stabilised, at 20 m altitude and 4 m/s, giving 3 cm pixels with an 8 m swath.
+  - **12 fibreboard reference panels,** with a panel captured at least every 90 s. Each image line was corrected by single-spectrum calibration to the nearest-in-time panel.
+  - Georectified with GNSS/IMU and a 1 m DEM. 40 images stitched.
+- **Sample unit:** a manually extracted "spectrum" of 30–35 pixels. **700 samples per class**, i.e. several samples per plot. Savitzky–Golay smoothing (window 11, order 2).
+- **Validation:** a **70/30 random split of samples, repeated 10 times.** K-fold CV was used only inside band selection (chi-square, ANOVA-F, then RF importance).
+  - With several samples per 1 m² plot, train and test share plots. This is pseudo-replication, which is worse than the "random k-fold" I wrote above.
+
+**Results in more detail.**
+- **Spectra:**
+  - Visible reflectance did not differ between healthy and classes 1–2. Only class 3 rose in green, red and red edge (to 710 nm).
+  - NIR was about 25% (healthy) against about 20% (class 3).
+  - The disease ratio (diseased ÷ healthy) peaked at about 1.2 at 690–730 nm.
+- **Classification (RFC best):**
+  - Overall OA 85% for 4 classes.
+  - **Mild class 1: 76% (RFC), 69% (DTC). Class 2: 97%.** Binary: 88%.
+  - VIs alone: OA 76%.
+- **Best bands per class (RF importance):**
+  - Class 1: 811, 690, 764, 774, 740, 682 nm
+  - Class 2: 762, 750, **405, 421, 409, 415** nm. The violet bands sit at the noisy sensor edge, which is suspicious.
+  - Class 3: 861, 715, 776, 711, 760, 783 nm
+  - Binary: 818, 612, 760, 725, 497, 707 nm
+- **Best VIs:** GNDVI (top in every class), PRI, RARSc, Chl-green, RVSI, NPQI, SIPI.
+
+**What to take into v3.**
+1. **Your methods paragraph contrasting with Abdulridha** is now stronger. Say: (a) their healthy class = fungicide blocks *and* blocks without spreader rows; (b) one late-season date; (c) samples from the same plot in train and test. Your design answers all three: mock-inoculated and unsprayed controls in the same blocks, 10–14 dates, plot-grouped CV.
+2. **Panel protocol.** Their 12 panels, one in frame every ≤ 90 s, with nearest-in-time correction, is a good published standard for pushbroom hyperspectral. Check your hyperspectral SOP: at least one panel visible per flight line, or a downwelling irradiance log. Cite this paper for it.
+3. **Edge bands.** Their class-2 selection of 405–421 nm shows that RF importance can latch onto noisy sensor edges. Trim the first and last ~10 nm of your hyperspectral cube before SHAP-CARS or band search, and state the trimmed range.
+
+## + Entry 55, Zhang J. et al. 2014a: full methods, results and discussion read
+
+**Corrections to the entry above.**
+- **Study area:** suburban Beijing (Tongzhou, Shunyi and Daxing counties, around 39.8 °N 116.7 °E), *not* Guanzhong.
+- **Weather inputs:** 21 CMA stations. Temperature, humidity, precipitation and radiation were averaged in **10-day blocks from 1 April to 10 May** (S1–S4, tillering to jointing), then kriged (or IDW if non-normal) to a 30 m grid.
+- **Imagery** was restricted to dates **no later than jointing**, because fungicide is applied at jointing. The model is a *forecast* made before the spray decision, not a detector.
+- **Field data:**
+  - 90 / 29 / 32 survey sites in 2010 / 2011 / 2012. Each site is a continuous wheat patch of radius ≥ 15 m, surveyed at grain filling.
+  - 2010 was an outbreak year (34% of sites infected); 2011 slight and 2012 nearly absent (< 10%).
+- **Selection:** a t-test between infected and healthy sites (p < 0.05), then removal of one of each pair with r > 0.8.
+  - Six variables kept: red reflectance at jointing, LST at jointing, Precip_S2, Temp_S4, Rad_S4 and Hum_S4.
+  - Temperature, radiation, humidity and LST had the largest standardised coefficients.
+
+**Results in more detail.**
+- Integrated model (weather + remote sensing): best OA **78% at a 20% probability cut-off**, with 17% commission and 6% omission (2010 hold-out).
+- Weather-only model: best OA 69% at a 55% cut-off, with 14% commission and 17% omission.
+- **In 2011–12 (low disease):** commission 9–14%, omission 0–3%. **The authors themselves say the remote-sensing benefit was "insignificant" in low-prevalence years.**
+- The authors recommend adding **cultivar susceptibility and spore concentration** (spore traps or wireless sensor networks) as predictors.
+
+**What to take into v3 (refines the entry above).**
+1. The point in the entry above stands and is now precise. Weather helped because 21 stations × 3 years gave **spatial and between-year variation**. In your single trial it is constant across plots on any date. Keep it out of the plot-level models, which is already your decision.
+2. **Cut-off selection.** Zhang shows a cut-off curve (OA, omission and commission against threshold) and picks the threshold on the calibration year. For your Task A/B binary outputs, report the same curve, with the threshold fixed on training plots. It is a reviewer-friendly addition for an "early warning" framing.
+3. **Low-prevalence years.** The gain from remote sensing shrank when there was little disease. This is a citation for the honest caveat that accuracy depends on prevalence. Your field has 3/4 of plots inoculated; a farmer's field will not. Report balanced accuracy, macro-F1 and PR-AUC, not only OA.
+4. **Cultivar susceptibility as a predictor.** Zhang recommends it, and you have the 4 varieties (V1–V3 plus healthy-check variety status). Entering variety as a fixed effect in the ANCOVA, and *not* as a model feature for detection, is the cleanest compromise. The confound note under Mandal 2022/2023 explains why it should not be a detection feature.
