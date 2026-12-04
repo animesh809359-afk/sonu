@@ -264,13 +264,18 @@ for f in relevance.sort_values(ascending=False).index:
         near_of[f] = near[0]
     else:
         kept.append(f)
+print(f"|r| > {R_LIMIT} filter: {len(kept)} of {len(FEATS)} texture features kept")
+if len(kept) < N_TF:                     # always leave at least 6 candidates for mRMR
+    refill = [f for f in relevance.sort_values(ascending=False).index if f not in kept][:N_TF - len(kept)]
+    print(f"only {len(kept)} kept -> added back the most relevant removed features: {refill}")
+    kept += refill
 r_tab = pd.DataFrame({"feature": relevance.index, "abs_r_with_DI": relevance.values})
 r_tab["kept"] = r_tab["feature"].isin(kept)
-r_tab["removed_as_near_copy_of"] = r_tab["feature"].map(near_of)
+r_tab["removed_as_near_copy_of"] = r_tab["feature"].map(near_of).where(~r_tab["kept"])
 r_tab.sort_values("abs_r_with_DI", ascending=False).to_csv(OUT / "07_r09_filter_train.csv", index=False)
-print(f"|r| > {R_LIMIT} filter: {len(kept)} of {len(FEATS)} texture features kept")
 
-# ===== Step 8: mRMR on the TRAINING plots -> TF1-TF6  -> 08_mrmr_TF1_TF6_train.csv =====
+# ===== Step 8: mRMR on the TRAINING plots -> exactly 6 texture features TF1-TF6
+#               -> 08_mrmr_TF1_TF6_train.csv =====
 Xk = ztrain[kept]
 mi_rel = pd.Series(mutual_info_regression(Xk.values, y.values, random_state=SEED), index=kept)
 selected, scores, mi_pair = [mi_rel.idxmax()], [mi_rel.max()], {}
@@ -278,60 +283,75 @@ def mi_ff(a, b):
     if (a, b) not in mi_pair:
         mi_pair[(a, b)] = mi_pair[(b, a)] = mutual_info_regression(Xk[[a]].values, Xk[b].values, random_state=SEED)[0]
     return mi_pair[(a, b)]
-while len(selected) < min(N_TF, len(kept)):
+while len(selected) < N_TF:
     cand = {f: mi_rel[f] - np.mean([mi_ff(f, s) for s in selected]) for f in kept if f not in selected}
     best_f = max(cand, key=cand.get)
     selected.append(best_f); scores.append(cand[best_f])
 TF = {f"TF{i + 1}": f for i, f in enumerate(selected)}
+assert len(TF) == 6
 pd.DataFrame({"TF": list(TF), "feature": selected, "mRMR_score": scores, "MI_with_DI": mi_rel[selected].values,
               "abs_r_with_DI": relevance[selected].values}).to_csv(OUT / "08_mrmr_TF1_TF6_train.csv", index=False)
-print("mRMR:", TF)
+print("TF1-TF6:", TF)
 
-# ===== Step 9: TTFI search on the TRAINING plots (unscaled values; ordered triplets x 3 formulas)
-#               -> 09_ttfi_candidates_train.csv =====
-FORMULAS = {"TTFI1": lambda a, b, c: (a + b) / c,
-            "TTFI2": lambda a, b, c: a * b / c,
-            "TTFI3": lambda a, b, c: a * (a + b) / (b + c)}
+# ===== Step 9: TTFI search on the TRAINING plots: 120 ordered triplets of TF1-TF6 x 3 formulas = 360
+#               (unscaled values); a candidate is valid only if its denominator keeps one sign and is not ~0
+#               on the training plots -> 09_ttfi_candidates_train.csv; the best valid one = the TTFI =====
+FORMULAS = {"TTFI1": (lambda a, b, c: (a + b) / c,           lambda a, b, c: c,     "(a + b) / c"),
+            "TTFI2": (lambda a, b, c: a * b / c,             lambda a, b, c: c,     "a * b / c"),
+            "TTFI3": (lambda a, b, c: a * (a + b) / (b + c), lambda a, b, c: b + c, "a * (a + b) / (b + c)")}
 cand_rows = []
 for ta, tb, tc in itertools.permutations(TF, 3):
     A, B, C = (train[TF[t]].values for t in (ta, tb, tc))
-    for name, fn in FORMULAS.items():
+    for name, (fn, den, text) in FORMULAS.items():
+        d = den(A, B, C)
+        valid = bool(np.all(d > 0) or np.all(d < 0)) and np.min(np.abs(d)) > 1e-6 * max(np.max(np.abs(d)), 1e-12)
         with np.errstate(all="ignore"):
             v = fn(A, B, C)
-        ok = np.isfinite(v)
-        r = np.nan if ok.sum() < 3 or np.std(v[ok]) == 0 else np.corrcoef(v[ok], train["DI"].values[ok])[0, 1]
-        cand_rows.append({"formula": name, "TFa": ta, "TFb": tb, "TFc": tc, "a": TF[ta], "b": TF[tb], "c": TF[tc],
-                          "r_with_DI": r, "abs_r": abs(r)})
-ttfi = pd.DataFrame(cand_rows).sort_values("abs_r", ascending=False).reset_index(drop=True)
+        r = np.corrcoef(v, train["DI"].values)[0, 1] if valid and np.all(np.isfinite(v)) and np.std(v) > 0 else np.nan
+        cand_rows.append({"formula": name, "expression": text, "TFa": ta, "TFb": tb, "TFc": tc,
+                          "a": TF[ta], "b": TF[tb], "c": TF[tc], "denominator_ok": valid, "r_with_DI": r, "abs_r": abs(r)})
+ttfi = pd.DataFrame(cand_rows).sort_values("abs_r", ascending=False, na_position="last").reset_index(drop=True)
 ttfi.to_csv(OUT / "09_ttfi_candidates_train.csv", index=False)
 best = ttfi.iloc[0]
-print(f"{len(ttfi)} TTFI candidates; best = {best.formula}(a={best.a}, b={best.b}, c={best.c}), r = {best.r_with_DI:.3f} (TRAIN)")
+assert np.isfinite(best.r_with_DI), "no valid TTFI candidate"
+print(f"{len(ttfi)} candidates ({int(ttfi['denominator_ok'].sum())} valid); "
+      f"TTFI = {best.formula}: {best.expression} with a={best.TFa} ({best.a}), b={best.TFb} ({best.b}), c={best.TFc} ({best.c}); "
+      f"r = {best.r_with_DI:.3f} on {len(train)} training plots")
 
-# ===== Step 10: FINAL selected texture features of every plot (fixed on TRAIN, applied to all 48)
-#                -> 10_selected_texture_features_per_plot.csv (values), ..._zscore.csv (model input) =====
-info = ["plot", "split", "group", "block", "sowing", "variety", "treatment", "DAS", "stage", "DI"]
-final = data[info].copy()
+# ===== Step 10: FINAL 6 TF + 1 TTFI of every plot (fixed on TRAIN, applied to all 48 plots)
+#                -> 10_TF_TTFI_definition.csv           what TF1-TF6 and TTFI are
+#                -> 10_TF1_TF6_TTFI_per_plot.csv        values (texture units)
+#                -> 10_TF1_TF6_TTFI_per_plot_zscore.csv z-scores with TRAIN mean/SD = model input =====
+fn_best = FORMULAS[best.formula][0]
+final = data[["plot", "split", "group", "sowing", "variety", "DAS", "stage", "DI"]].copy()
 for t, f in TF.items():
-    final[f"{t}_{f}"] = data[f]
+    final[t] = data[f]
 with np.errstate(all="ignore"):
-    final["TTFI"] = FORMULAS[best.formula](data[best.a], data[best.b], data[best.c])
-ttfi_mu = final.loc[train.index, "TTFI"].mean()
-ttfi_sd = final.loc[train.index, "TTFI"].std(ddof=0) or 1.0
+    final["TTFI"] = fn_best(data[best.a], data[best.b], data[best.c])
+OUTCOLS = list(TF) + ["TTFI"]                                   # TF1, TF2, TF3, TF4, TF5, TF6, TTFI
+tr_rows = final["plot"].isin(train["plot"])
+f_mu, f_sd = final.loc[tr_rows, OUTCOLS].mean(), final.loc[tr_rows, OUTCOLS].std(ddof=0).replace(0, 1)
 final_z = final.copy()
-for t, f in TF.items():
-    final_z[f"{t}_{f}"] = z[f]
-final_z["TTFI"] = (final["TTFI"] - ttfi_mu) / ttfi_sd
-final.sort_values("plot").to_csv(OUT / "10_selected_texture_features_per_plot.csv", index=False)
-final_z.sort_values("plot").to_csv(OUT / "10_selected_texture_features_per_plot_zscore.csv", index=False)
+final_z[OUTCOLS] = (final[OUTCOLS] - f_mu) / f_sd
+defs = pd.DataFrame({"name": OUTCOLS,
+                     "definition": [TF[t] for t in TF] + [f"{best.formula} = {best.expression}; a={best.a}, b={best.b}, c={best.c}"],
+                     "abs_r_with_DI_train": [relevance[TF[t]] for t in TF] + [abs(best.r_with_DI)],
+                     "train_mean": f_mu.values, "train_sd": f_sd.values})
+defs.to_csv(OUT / "10_TF_TTFI_definition.csv", index=False)
+final.sort_values("plot").to_csv(OUT / "10_TF1_TF6_TTFI_per_plot.csv", index=False)
+final_z.sort_values("plot").to_csv(OUT / "10_TF1_TF6_TTFI_per_plot_zscore.csv", index=False)
+if final["TTFI"].isna().any() or not np.isfinite(final["TTFI"]).all():
+    print("WARNING: TTFI not finite for plots", final.loc[~np.isfinite(final["TTFI"]), "plot"].tolist())
 
 # ===== Step 11: record of every choice  -> 11_selection_summary.json =====
 summary = {"image": HDR_FILE, "date": DATE_LABEL, "train_plots": sorted(TRAIN_PLOTS), "test_plots": sorted(TEST_PLOTS),
            "n_train_used": int(len(train)), "pca_explained_pct": [round(float(e) * 100, 3) for e in explained],
            "kept_after_r09": kept, "TF": TF,
-           "TTFI": {"formula": best.formula, "a": best.a, "b": best.b, "c": best.c,
-                    "train_mean": float(ttfi_mu), "train_sd": float(ttfi_sd), "r_train": float(best.r_with_DI)},
+           "TTFI": {"formula": best.formula, "expression": best.expression, "a": best.a, "b": best.b, "c": best.c,
+                    "r_train": float(best.r_with_DI)},
            "r_TTFI_test_reporting_only": float(final.loc[final["split"] == "TEST", ["TTFI", "DI"]].corr().iloc[0, 1])}
 (OUT / "11_selection_summary.json").write_text(json.dumps(summary, indent=2))
 print("TTFI r: TRAIN", round(summary["TTFI"]["r_train"], 3), "| TEST (report only)", round(summary["r_TTFI_test_reporting_only"], 3))
-print("done ->", OUT / "10_selected_texture_features_per_plot.csv")
+print(defs[["name", "definition"]].to_string(index=False))
+print("done ->", OUT / "10_TF1_TF6_TTFI_per_plot.csv")
 final.sort_values("plot")
