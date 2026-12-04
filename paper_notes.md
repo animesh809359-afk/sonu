@@ -4460,3 +4460,87 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
   1. This is a different kind of "fusion" from our feature- and decision-level sensor fusion. If the thesis literature review uses the word "fusion", separate **resolution-enhancement (pixel-level) fusion** from **information fusion for classification**, so examiners do not conflate them.
   2. As with Zeng 2017, a fused or sharpened "hyperspectral" product inherits the errors of the model and the band response functions. Do not derive narrowband disease indices from it without independent validation.
   3. Low priority for the thesis. Cite it only for the terminology or the SAM/ERGAS quality metrics if needed.
+
+### 175786e0: Tang et al. 2024, "Multimodal Alignment and Fusion: A Survey" (arXiv 2411.17040, full text)
+- **Scope:** a general ML survey, dominated by vision–language work (CLIP-style contrastive pre-training, LLaVA-type adapters, LAION-5B/WIT/RS5M datasets). It is not about remote sensing or agriculture apart from a few remote-sensing VQA and segmentation citations.
+- **Structure:**
+  - **Alignment:** explicit (similarity matrices, dynamic time warping, canonical correlation, optimal transport) vs implicit (graphical models; neural networks with attention or a shared latent space).
+  - **Fusion:**
+    - by timing: early (feature level), late (decision level), hybrid;
+    - by mechanism: kernel-based, graphical-model, encoder–decoder (data-, feature- or model-level), attention-based (cross-attention, adapters).
+  - The authors note that modern methods mix levels, so a rigid early/late taxonomy breaks down.
+  - Open challenges listed: alignment/misregistration, noisy or missing modalities, modality imbalance (one modality dominates training), data bias, and compute cost.
+- **What to take into v3:**
+  1. A citable general source for the **early / late / hybrid** terminology and for "**alignment before fusion**". For us, alignment means co-registering the RGB, multispectral and thermal orthomosaics to the same plot polygons and the same flight date before any feature- or decision-level fusion. Report the co-registration error.
+  2. **Modality imbalance** (one strong modality dominating) is the deep-learning version of Feng 2020's "HSI dominated the concatenation". It supports our leave-one-sensor-out ablation and per-block scaling.
+  3. Do not cite it for agricultural performance claims; it has none.
+
+### 8b55d081: Zhu, Lin et al. 2024, "Intelligent agriculture: deep learning in UAV-based remote sensing imagery for crop diseases and pests detection" (Front. Plant Sci., review, full text)
+- **Content:**
+  - A bibliometric overview (keyword and author co-occurrence, 2018–2024; the hot spots are "UAV", "remote sensing" and "deep learning").
+  - A tour of platforms and sensors: RGB for morphology, cover, height and lodging; multispectral VIs (NDVI, OSAVI, NDRE, GNDVI, LCI); hyperspectral (UHD185); thermal for canopy temperature.
+  - A list of ML and DL algorithms (BPNN, ELM, SVM, RF; CNNs, U-Net, YOLO, transformers; a closing section on LLMs and foundation models).
+  - Application vignettes: wheat yellow rust (DFUNet on MS), powdery mildew (RGB severity; HSI+thermal+RGB-texture fusion), citrus HLB, apple fire blight, corn tar spot, chestnut.
+  - Typical reported accuracies (80–95%) are quoted from the original papers **without discussing their validation design**.
+- **Limitations the review itself names:** a large gap between UAV and lab images (its Fig. 4); weak generalisation of DL models; small and costly annotated datasets; residual noise in UAV products; sensor cost.
+- **What to take into v3:** useful as a **broad background citation** for "UAV RGB+MS+thermal is the dominant sensing setup for crop disease" and for listing the standard VIs. Its accuracy tables are not evidence of field performance, because no validation design is assessed. Our methodology's emphasis on plot-grouped CV and multi-date testing addresses exactly the "weak generalisation" problem the review flags. Cite it for the problem statement.
+
+### a301c7a3: Zandi et al. 2025, systematic review of multi-mode analytics for plant stress evaluation (Front. Plant Sci. 16:1545025, full text)
+- **Method:** PRISMA-framed. Web of Science (1,956 records) and PubMed (418), 2002–2024, giving 2,368 after de-duplication. The final included count and the quality/risk-of-bias assessment are not reported in a usable way. The synthesis is narrative, not a meta-analysis.
+- **Content:**
+  - Catalogue of modes: VIS-NIR and hyperspectral reflectance; chlorophyll fluorescence (Fv/Fm, NPQ, the 685/740 nm peaks; hyperspectral fluorescence imaging); thermal LWIR (canopy temperature, transpiration); Raman; image-based phenotyping.
+  - A table of indices (REVI, CI-red-edge, PRI, xanthophyll index, fluorescence ratios) with physiological meaning.
+  - **Low/mid/high-level fusion** (raw / feature / decision) with examples, plus "spectral-temporal fusion".
+  - Stated gaps: hardware variability and **lack of standardisation** across devices, application-specific preprocessing, single-mode methods missing multiple stressors, and the need for integrated devices (including space agriculture).
+- **What to take into v3:**
+  1. A convenient **review citation for the physiological rationale of each modality**: reflectance for pigments and structure, fluorescence for photosynthetic function, thermal for transpiration. It also gives the low/mid/high fusion vocabulary, consistent with Feng 2020 and the alignment survey.
+  2. Its standardisation point supports our radiometric protocol (Aasen-style metadata, panel ELM) and reporting the sensor and processing chain in full.
+  3. Being narrative with no quality scoring, it should not be cited for "fusion improves accuracy by X%".
+
+### e56e9f44: Samadzadegan, Toosi & Dadrass Javan 2025, critical review of multi-sensor and multi-platform RS data fusion (Int. J. Remote Sens. 46(3):1327–1402, full text)
+- **Scope:**
+  - Over 950 papers on fusing visible, MS/HS, SAR, LiDAR, thermal, spectrometer and geophysical data across satellite, manned-aircraft and UAV platforms.
+  - **Feature-level fusion is the most used**, ahead of pixel- and decision-level. Satellite fusion is more common than UAV fusion. Precision agriculture was an early adopter.
+  - Summary tables list UAV RGB + MS (Sequoia, RedEdge, Altum) + thermal (FLIR Vue Pro, Zenmuse XT2) setups for LAI, yield, stress and tree detection.
+- **The seven fusion guidelines (worth quoting):**
+  1. Acquire the data simultaneously, or as close in time as possible.
+  2. Co-register the datasets to avoid pixel misalignment.
+  3. Use true orthorectification.
+  4. Keep the spatial resolutions within a comparable **interpretability range**, so that objects identifiable in one dataset are identifiable in the other (GRD/NIIRS argument).
+  5. Use spectrally standard sensors for spectral applications.
+  6. For resolution enhancement, the high-resolution bands must cover the low-resolution bands.
+  7. **Normalise radiometric inconsistencies** before fusion (relative radiometric normalisation or sensor harmonisation).
+  - It also notes that even after georeferencing, UAV–satellite registration errors persist and hurt fusion when the GSD ratio is large.
+- **What to take into v3:**
+  1. **Cite it for our sensor-fusion pre-conditions.** Our protocol already does most of this: RGB, MS and thermal are flown on the same date in a short window, all orthomosaics are co-registered to the same GCP set and plot polygons, and reflectance is calibrated with a panel ELM. Make the checklist explicit in the methodology and report the RMSE of co-registration between the RGB, MS and thermal mosaics.
+  2. Point 4 matters for **thermal**: thermal GSD is several times coarser than RGB or MS. Fuse at the **plot level** (plot-mean features), not the pixel level, which is what v3 does. Note it as a deliberate choice that follows this guideline.
+  3. Feature-level fusion being the dominant, well-supported choice justifies v3's main fusion route. Decision-level fusion is kept as a comparison.
+
+## + Synthesis of the 28 short-notes papers after full-text reading
+- **Usable as substantive citations:**
+  - Feng 2020 (fusion not significantly better than the best single sensor; HSI dominated the concatenation).
+  - Zeng 2017 (footprint co-registration; do not compute narrowband indices from MS-predicted spectra).
+  - The peach shot-hole 2026 paper (a model for leaf- or plot-disjoint reporting, cluster bootstrap, effective n).
+  - Syeda 2025 (accuracy collapses on slight infections; report results by severity).
+  - Xie 2015 and Yuan 2022 (healthy vs treated kept in different environments, the confound).
+  - Dai 2024 (field datasets, weather augmentation).
+  - Samadzadegan 2025 (fusion guidelines).
+  - Zandi 2025 and Tang 2024 (fusion terminology, physiological rationale).
+  - Zhu 2024 (background on UAV disease sensing).
+  - Plus the seven corrected earlier in this section.
+- **Negative examples only** (cite only to illustrate pitfalls, never for numbers):
+  - AgriFusionNet, Rice-Fusion, Xu & Wang 2025 (weather/IoT "fusion" confounded with site or time, or not traceable).
+  - Prateeksha 2025 (MODIS with no ground truth).
+  - Li 2025 cross-attention (random patch split; inconsistent gain).
+  - Aldakheel 2024 and Wang 2023 (PlantVillage saturation).
+- **Do not cite:**
+  - He 2025 SADF-Net (the evaluation does not match the method).
+  - The GPR roots paper (off-topic).
+  - The HS–MS fusion review (Anitha Jude 2021), except for terminology.
+- **Recurring lessons that strengthen v3:**
+  1. Plot-grouped CV and the effective-n statement.
+  2. Weather and context stay out of the inputs.
+  3. Fusion gain is reported against the best single sensor on the same pipeline, with paired tests.
+  4. Results are reported per severity or stage, especially healthy vs mild.
+  5. Healthy controls come from the same environment.
+  6. A co-registration and radiometric checklist comes before fusion.
