@@ -2810,3 +2810,149 @@ The 21 DSSFs:
 2. **Add CWT (scales 3–6) and the derivative indices** (REIP, Sum_Dr1, Sum_Dr2, D1/D2, Datt3, Vogelmann3) to the hyperspectral candidate pool. Pre-specify WF940–960 at scale 5 as a **hypothesis feature** carried forward from Tian and Lv. That turns the selection step partly confirmatory, which reviewers like.
 3. **Copy the cross-experiment intersection rule:** keep only features chosen in both the field and the net-house (or in two years). Your field + pot design allows this directly.
 4. **Your box confound is the plot or block.** The same weakness exists if all inoculated pots sit together in one net-house compartment. Interleave inoculated, mock and healthy pots, or at least randomise positions, and record pot position as a covariate.
+
+## + Entry 50, Mustafa et al. 2023: full methods, results and discussion read
+
+**Design details that matter.**
+- **Hyperspectral:** 2 varieties, Aikang-58 (susceptible) and Sumai-3 (resistant). 24 pots per season, 6 healthy + 6 inoculated pots per variety.
+  - ASD contact probe at about 2.5 cm, **under sunlight** between 11:00 and 14:00.
+  - 30 spectra per spike (5 at each of top, middle and bottom, front and back). 40 spikes per year.
+- **The three "fused" sensors were measured on different plants, and the hyperspectral data at a different site.**
+  - Chlorophyll-fluorescence imaging (FluorCam FC 800-O) used a parallel set of pots at another glasshouse: 25 and 85 spikes.
+  - High-throughput phenotyping (PhenoVation CropReporter) used **7 cultivars**, 56 pots, 20 plants per variety.
+  - The paper never says how features from different spikes were joined into one sample for SFFS. They can only have been matched by severity level or DAI, not per spike.
+  - So the "multimodal fusion" is **not per-sample sensor fusion.** This is a stronger caveat than the one in the entry above.
+- **Selection:** Boruta (RF shadow features) per year and pooled. Top-10 consistent features kept: 7 spectral (CAR, SRPI, RR, PSSRb, NDVI, PSNDa, RARSb) plus the top 5 fluorescence features. Then VIF ≤ 10, leaving 12 features.
+  - The final feature set (F4 CHL.Index, F5 Fv/Fm, F6 SRPI, F8 NDVI, F9 RR, F12 CAR) went into ML-SFFS (mlxtend; k-NN, RF, SVM).
+  - **The classification validation scheme is not stated.**
+- **Regression:** calibrated on 2019–20 and validated on 2020–21, a **between-year** validation. That is the paper's best methodological feature.
+
+**Results.**
+- **Physiology:**
+  - Spike chlorophyll and photosynthesis fell with infection, but **healthy spikes also declined** with ripening.
+  - The difference became significant only at 3–4% disease (chlorophyll) and 5–6% (photosynthesis).
+  - Fluorescence quantum yield differed from **DAI 3**. Fo was flat until DAI 5. NPQ rose only from DAI 6–10.
+- **Spectra:**
+  - The most sensitive regions were 420–480, 540–680 and 740–860 nm.
+  - **The red edge shifted toward blue,** and its area and amplitude dropped.
+  - NIR *rose* for the first two severity levels, then fell.
+- **Classification by severity class** (best of RF / k-NN / SVM):
+  - First row (asymptomatic / DS1): 84.9 / 87.1 / 89.1%
+  - DS4: 92.8%
+  - DS5–8: 100%
+  - Fv/Fm (F5) appears in nearly every optimal feature set.
+- **Univariate regression:**
+  - Fv/Fm: RMSE 9.73, R² 0.86
+  - NDVI: RMSE 13.8, R² 0.81
+  - SRPI: R² 0.88 on calibration, but RMSE 17.1 on validation
+  - **The paper contradicts itself on the best univariate feature:** the abstract says RR (1/R700), the conclusion says CHL.Index, and the results tables say Fv/Fm. Do not quote a single "best index" from this paper.
+- **Multivariate regression:** k-NN R² 0.92 (RMSE 10.2), RF 0.91 (11.1), SVM 0.87 (12.9).
+
+**Corrections to the entry above.**
+- "1/R700 gave R² 0.81" is the abstract's claim. The results figure gives NDVI R² 0.81 and Fv/Fm the lowest RMSE. Note this inconsistency if you cite it.
+- The 87% "asymptomatic" figure is the first row of Table 3, a severity-class row. The paper does not give a per-DAI pre-symptomatic test.
+
+**What to take into v3.**
+1. **"Healthy declines too."** Senescence lowers chlorophyll in controls as well. This is the clearest literature support for your time-matched healthy reference (S40) and for ANCOVA on the same-date healthy mean. A raw change from DAI −1 is not enough.
+2. **Year-to-year validation** for regression is the minimum reviewers expect. You have one season, so be explicit that field → net-house transfer (or leave-date-out) is your substitute. Do not claim temporal generalisation.
+3. **Fusion must be per sample.** In v3 every sensor is co-registered on the same plot, which is your real advantage over this paper. Say so in the gap statement: "most 'multimodal' disease studies fuse features from separate plant sets (e.g., Mustafa 2023); we fuse co-registered UAV sensors per plot."
+4. Fluorescence (Fv/Fm) was the earliest and strongest signal here. You have no fluorescence sensor. If a PAM or FluorPen is available at IARI, a handheld Fv/Fm on tagged leaves at DAI 0, 3, 6 and 9 would make a cheap independent physiology reference for Objective 3. It is optional and should be listed under "if available".
+
+## + Entry 51, Feng et al. 2022: full methods, results and discussion read
+
+**Correction: the validation *is* across experiments.** I said above that the split was unclear. The full text says EXP.1 (77 points: 2 inoculated varieties, high N and water) is the **calibration** set and EXP.2 (37 points: 8 other varieties, natural infection, a low-lying site near a pig farm) is the **validation** set. That is a stricter test than a random split: new varieties, new infection mode, new micro-site. It is the paper's main strength. The critique should instead be:
+- n = 37 for validation.
+- Survey points sit inside plots (0.2 m², 20 plants), not whole plots.
+- Variable selection (SPA) was probably done on the calibration set; the text does not say.
+- Calibration R² for RFR (0.872) is close to validation (0.862). That suggests OOB or similar reporting rather than in-sample fit, but this is not stated.
+
+**Measurement details.**
+- **Spectra:** ASD FieldSpec HandHeld 2 (325–1075 nm), 1.0 m above the canopy, 25° FOV, 10:00–14:00. 10 scans averaged per point; 400–1000 nm kept, Savitzky–Golay smoothed.
+- **Thermal and RGB:** FLIR T650sc (640 × 480 pixels) at 1.0 m, nadir, at the same time as the spectra. K-means separated soil from vegetation.
+- **Disease index:** NY/T 2738.2 leaf-severity grades (1, 5, 10, 20, 40, 60, 80, 100%) by the grid method. DI = incidence × mean severity × 100.
+
+**Thermal parameters, exactly as defined.**
+- CTD = CTᵢ − AT
+- CTR = CTᵢ / AT
+- NRCT = (CTᵢ − CT_min) / (CT_max − CT_min), with min and max taken over **the whole field on that date**.
+
+Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correlated better and were the two kept.
+
+**Results.**
+- **Spectral response:**
+  - VIS rose steadily with DI.
+  - NIR barely changed when disease was mild, rose with moderate disease, and at **DI ≈ 80 exceeded healthy** because of structural collapse.
+  - Most sensitive regions: 600–700 nm (r ≈ 0.37–0.43) and 780–960 nm (r ≈ −0.29 to −0.36).
+- **VIs:**
+  - NSRI (R890/R780) was best, r = 0.743, then GI and NPCI.
+  - **Every single VI had linear R² < 0.56.**
+  - SPA kept 10: NSRI, NPCI, PSRI, PRI, ARI, SIPI, PMI, MSR, RVSI, GNDVI.
+- **Texture:** all GLCM features correlated positively; entropy was best (r = 0.486). SPA kept mean, variance, homogeneity, entropy and second moment.
+- **Validation R² (RFR):**
+  - Single sources: VI 0.680, thermal 0.577, texture 0.537
+  - Pairs: VI+texture 0.761, VI+thermal 0.794, thermal+texture 0.641
+  - All three: **0.862** (RMSE 10.05, relative error 12.3%)
+  - PLSR and SVR followed the same ranking.
+  - **Thermal added more than texture.**
+- **Saturation:** all models under-predicted at high DI. Fusion reduced this.
+- **The authors' own limitations:**
+  - Powdery mildew develops bottom-up, while canopy spectra see the top layer.
+  - Post-anthesis senescence and drought confound "withered" leaves with disease.
+  - Each source's contribution was not quantified.
+
+**What to take into v3.**
+1. **Thermal normalisation.** Use CTD (with air temperature from the on-site AWS at flight time) and NRCT (min/max computed per flight over the *whole trial*, including healthy plots). This fits your plan to use weather for CTD and CTR rather than as a model input. Define NRCT's min and max from the flight mosaic, not per plot, otherwise the scaling leaks plot identity.
+2. **Bottom-up disease vs top-of-canopy view.** White rust pustules appear first on the lower and middle leaves of mustard as well. This is your strongest argument for (a) oblique or low-altitude RGB, and (b) not expecting nadir-canopy pre-symptomatic signals before upper leaves are involved. Add a line on it to your Objective 3 limitations.
+3. **Copy the train-on-one, test-on-another design:** field = calibration, net-house = external validation, or the reverse for Task B. Feng's design is a direct published precedent for your field/pot transfer test.
+4. **Single VIs had R² < 0.56 here.** This is a good citation for why you don't stop at a single WRI. WRI is an interpretable baseline, and the fused model is the main result.
+
+## + Entry 52, Liu Y. et al. 2024: full methods, results and discussion read
+
+**Corrections to the entry above.**
+- **"LS" is not the mean of the brightest pixels.** It is the reflectance *value at* the 20th, 30th, 40th and 50th percentile of each plot's pixel distribution, computed **band by band**.
+  - So a VI built from LS bands (e.g. NDVI20) mixes percentile values from different pixels in each band. It is a distribution statistic, not a spectrum of real pixels.
+  - The 20th percentile sits toward the *darker* end, closer to shaded or diseased leaves for NIR. That is why P20 worked best.
+- **Inoculation:** potted wheat seedlings carrying spores were shaken over the plot centre at jointing (5 April 2022, after 16:00). Levels 1–9 used 1 to 5 pots of spores. Healthy plots: seed coating plus fungicide at jointing and heading. Plots were 7 × 12 m with **only 1 m gaps**.
+- **Flight dates by DAI:**
+
+| Date | DAI | Growth stage (ZS) | DI range | Stage |
+|---|---|---|---|---|
+| 18 Apr | 13 | 59 | 1.8–15% | early |
+| 23 Apr | 18 | 69 | 5.8–44% | mid |
+| 2 May | 27 | 73 | 6.8–50% | mid |
+| 18 May | 43 | 77 | 47–77% | late |
+| 23 May | 48 | 85 | 56–85% | late |
+
+**Further details.**
+- **Flights:** 20 m altitude, 3 m/s, 80/85% overlap, 11:30–12:30, about 20 min per flight. Empirical-line calibration with three tarps; *no* atmospheric correction.
+  - Imagery was resampled to 1 cm. Native thermal GSD at 20 m is about 13.5 cm (160 × 120 sensor), so the 1 cm thermal pixels are interpolated.
+- **DI:** 5 points per plot (centre + 4 corners) × 20 plants, all expanded leaves, with grades 0/1/10/20/30/45/60/80/100%.
+- **Tests:** Dunnett's two-tailed test of each infected level against healthy, per date.
+- **Selection:** findCorrelation (|r| > 0.99), then RFE (10-fold × 500) on all 250 plot-dates. TTCI was searched band-triplet by band-triplet on all data. **All selection happened before the Kennard–Stone split.**
+- **Results by stage:**
+  - **DAI 13 (early): no feature of any kind differed,** whether mean spectrum, percentile, texture or CT.
+  - Mid stage: only TCARI, NDRE, PSRI and MTCI differed consistently. OSAVI from LS differed **5 days earlier** than OSAVI from the plot mean.
+  - CT differed only on the last date.
+  - Best single VI: SAVI, |r| = 0.78 (mean spectrum) vs 0.82 (P20).
+- **Best TTCI:** TTCI2 = TF1/(TF2·TF3) with (B-Dis, NIR-Dis, R-Mea), r = −0.92.
+- **MLR results:**
+
+| Inputs | R² | RMSE |
+|---|---|---|
+| Mean spectrum (6 variables) | 0.66 | 14.8% |
+| LS (6 variables) | 0.71 | 13.6% |
+| TTCI2 alone | 0.84 | — |
+| LS + TTCI2 | 0.87 | — |
+| LS + TTCI2 + CT (8 variables) | 0.90 | 8.28% |
+
+**Problems the entry above missed.**
+1. **Season confounds CT, and probably TTCI.** Plot CT rose from 16.9–19.6 °C (DAI 13) to 27.2–30.1 °C (DAI 48), and DI rose over the same dates. The reported CT–DI r = 0.88 is mostly seasonal warming, since within a date CT barely separated healthy from infected. With pooled plot-dates, any feature that tracks phenology will correlate with DI.
+   - **For you:** with 10–14 dates, always add *date* (or DAS / GDD) as a covariate or stratum. Report within-date partial correlations, or ΔS against same-date healthy plots (S40). Never report a pooled r across dates as evidence of disease sensitivity.
+2. **Inoculum spread between plots.** Plots with 3 and 5 spore pots had *higher* DI than plots with 7 at ZS73. DI also rose from the level-5 plots outward, and the southern plots were worse (wind). With 1 m gaps the planned severity levels mixed.
+   - **For you:** your inoculated and healthy plots are adjacent in a 48-plot grid. Record a "distance to nearest inoculated plot" covariate for healthy plots, and inspect healthy plots for natural white rust on every scoring date. Consider guard rows of a resistant or non-host crop around the healthy block if the layout can still change.
+3. **Only one season and one variety.** The authors admit the multispectral camera is the limit and recommend hyperspectral plus high-resolution RGB for early detection. That is your sensor set, so cite it as motivation.
+
+**What to take into v3.**
+- **Percentile features:** compute P20/P30/P50 for *each band and each VI* per subplot, in addition to the masked mean. It costs nothing, and it is a robustness check against the flower-pixel problem (see `review_of_final_ppt.md` A3).
+- **TTCI/TTFI:** search the texture triplet on *training plots only*, inside the CV loop. The Ma 2026 and Liu 2024 TTFI/TTCI values were optimised on all data.
+- **Set expectations:** a UAV nadir signal at DI < 15% was **absent** here even at 20 m and 1 cm GSD. For Objective 3, state "earliest detectable DAI" as a measured outcome and expect it to fall after the first visible pustules. Hyperspectral derivative and CWT features are your best chance of doing better.
