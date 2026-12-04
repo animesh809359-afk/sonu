@@ -3635,3 +3635,97 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 3. **Run SFFS inside each outer plot-grouped fold** (nested). Meyer's own FFS was not nested, so cite Meyer for the idea and Varma & Simon / Cawley & Talbot for the nesting.
 4. A leave-time-out check (train on early dates, test on later ones) is still useful. Frame it as Meyer's LTO, not as a test of "misleading time variables".
 5. Report MAE/sd and 1 − R² as in Meyer's Fig. 5 if you want a single scale-free comparison across tasks.
+
+---
+
+## + Entry 77, Zhang J. et al. 2012: full text read
+
+**Corrections and additions to the entry above.**
+- **The disease and nutrient-stress data come from two different experiments, in different years and with different cultivars.**
+  - Nutrient stress: 2001–02, six water × N treatments (T1–T6) plus Normal, cultivars Jingdong8, Jing9428 and Zhongyou9507.
+  - Yellow rust: 2002–03, three inoculum doses (D1–D3) plus Normal, cultivars Xuezao, 98–100 and Jing411.
+  - To compare them, the authors (a) linearly interpolated the 2002 spectra to the 2003 dates, and (b) divided every 2002 spectrum by a per-date ratio curve (2002 Normal mean ÷ 2003 Normal mean). After this, the Normal groups of the two years are forced to look alike (t-test p ≈ 0.94, which is the point of the step).
+  - So the "disease vs nutrient" specificity rests on a cross-year, cross-cultivar normalisation. It is **not** a within-season comparison. The paper does not discuss this as a limitation.
+- **Normal (healthy) in the disease year was fungicide-treated.** This is the same healthy = fungicide confound as Abdulridha, Liu and Blasch (S5).
+- **No true replication:**
+  - Each treatment was one large area (0.3 ha nutrient, 1.2 ha disease) with three cultivars inside it.
+  - Measurement was 3 repeats per cultivar, so 9 spectra per treatment per date (ASD, 25° FOV, 1.3 m height).
+  - Treatment = area, so treatment effects are confounded with location in the field.
+- **Many tests, no correction:** 38 features × 5 dates × several stress contrasts, all independent t-tests at p < 0.05, with no multiple-comparison correction. With 9 samples a group, some "significant" cells are expected by chance.
+- **"PhRI rust-specific at all stages" overstates it.**
+  - PhRI responded to rust at 4 of 5 dates.
+  - It was insensitive to nutrient stress only from 225 to 233 DAS.
+  - At 216 DAS it also responded to heavy water stress (W-2), but in the **opposite direction**. The useful property is the *sign*, not insensitivity.
+  - PhRI = (R550 − R531)/(R550 + R531). PRI uses 570 instead of 550. Their behaviour differed (PRI responded to water stress), following Gamon 1992.
+- **Disease timing:** no response at 207 DAS. Responses started at booting (216 DAS) and peaked at anthesis (225 DAS). Fewer features responded later, which the authors attribute to **ears whitening the canopy signal**.
+- **Severity classes:** DI < 0.05 = normal, 0.05–0.3 = slight (YR-1), > 0.3 = severe (YR-2). There were no YR-2 samples at 216 DAS and no YR-1 at 233 DAS, so severity and date are aliased.
+- N stress gave few responses; the authors suspect base soil fertility kept plants from real deficiency.
+
+**What to take into v3.**
+1. **Flowering masks the disease signal.** Zhang saw this with wheat ears. Mustard is worse: a yellow petal layer dominates green and red reflectance (and so PhRI, PRI and NDVI) from roughly 50% flowering. Combined with Rana (entry 80: 50% flowering at 607–680 GDD), this means:
+   - flag every flight with a BBCH stage and a visual flower-cover score;
+   - report results separately for pre-flowering and flowering flights;
+   - consider petal-insensitive features (red edge, NIR structure, thermal) for flowering-stage flights.
+2. **Do not claim specificity from cross-year normalisation.** If you want a specificity statement, use same-season, same-cultivar contrasts, for example *Alternaria*-only plants, an aphid patch, or an N-strip if you can add one. Otherwise say plainly that specificity was not tested.
+3. **PhRI needs narrow bands at 531 and 550 nm.** Check the UAV hyperspectral camera's band centres and FWHM. A multispectral camera cannot compute it, so report PhRI only from the hyperspectral camera and the ASD.
+4. Correct for multiple comparisons when screening many indices × dates (FDR/Benjamini–Hochberg), or screen inside CV folds.
+5. Another fungicide-healthy design: keep your mock-inoculated, unsprayed healthy plots as planned.
+
+---
+
+## + Entry 78, Meng, Lv et al. 2020: full text read
+
+**Corrections and additions to the entry above.**
+- **Natural infection, one season, one field (Sanya, Hainan), about two weeks after pollination.** It is not an inoculation experiment, and there are no repeated dates. Plants had no pesticide and, by visual check, no other stress.
+- **Sample size is tiny: 54 leaves** (18 healthy, 16 light < 5%, 11 medium 5–29%, 9 severe > 30% lesion area) from **8 cultivars**, 6–8 leaves each.
+  - Only the last (bottom-most) leaf was sampled, to control leaf age.
+  - Severity was a **visual** lesion-area class.
+- **Instrument:** SVC HR-1024i with a **leaf clip and internal halogen light**. Six readings per leaf (upper, middle and lower parts, adaxial side) were averaged; 400–2450 nm kept; Savitzky–Golay smoothing.
+- **Index formulas (not plain two-band NDs):**
+  - HI = (R1445 − R572)/(R1445 + R572) + 0.2·R766
+  - SI = (R575 − R1670)/(R575 + R1670) − R640
+  - Form: (a − b)/(a + b) + c·d with d ∈ [−1, 1], found by exhaustive search.
+- **Leakage:**
+  - RELIEF-F weights and the exhaustive index search used **all 54 leaves**.
+  - Then 10-fold *random* CV with SVM-RBF tuned by grid search was run on the same leaves.
+  - So the 87% detection and 70% severity accuracies are optimistic. Leaves from the same plant or cultivar can also sit in both train and test.
+- **Margins are small:**
+  - Detection: HI 87.0% vs D730/D706 85.9% (sensitivity 0.833 vs 0.950).
+  - Severity: SI 70% vs DWSI and PRI 61.7%.
+  - Baselines: majority class is 18/54 healthy vs 36 infected, so 67% for infected-vs-healthy; for severity, 16/36 = 44% light.
+  - With 54 leaves, the 1.1-point detection gap is about one leaf. Not a meaningful difference.
+- The authors say the indices **cannot be applied directly to UAV canopy data** (structure, illumination, background, view geometry). Their own limitations section also admits no test against other stresses and no early (pre-symptomatic) test.
+
+**What to take into v3.**
+1. Meng is a **method citation** for the ReliefF → exhaustive-search index (your WRI), **not** evidence that such indices transfer to the canopy.
+2. For the WRI, run ReliefF and the index search **inside each outer plot-grouped fold**. Report the WRI's accuracy against the single best published index on identical folds, and compare with a paired test (S5, Vickers).
+3. The 1445/1670 nm bands are SWIR, so only the ASD leaf analysis (S42) can use them. A leaf-clip SWIR index is a leaf-scale result. Do not present it as UAV-transferable.
+4. State the majority baseline next to every accuracy (Meng's 70% vs 44% is fine; 87% vs 67% is less impressive than it looks).
+
+---
+
+## + Entry 79, Das, Sahoo et al. 2018: full text read
+
+**Corrections and additions to the entry above.**
+- **Site and setup:**
+  - IARI New Delhi, experimental farm of the **Division of Plant Physiology**, kharif 2013. The authors include Agricultural Physics people. The project was NASF phenomics (moisture deficit and low temperature in rice), and the first author's PhD.
+  - 14 genotypes, RBD with 6 replications, 5 × 5 m plots.
+  - ASD FieldSpec 3 Hi-Res, 25° FOV, nadir, 1 m above canopy (footprint ≈ 44 cm), 50 scans per reading.
+  - Maximum tillering stage; **4 dates** (5, 10, 15 and 20 September).
+  - 14 × 6 × 4 = **336 spectra**, pooled across dates.
+- **Pipeline:**
+  - Water bands removed (1350–1430, 1800–1950, 2350–2500 nm).
+  - Per-band ANOVA + Tukey HSD: at any one band, at most 56 of 91 pairs differed (minimum 11).
+  - CART picked **17 bands**: 350, 532, 553, 665, 717, 730, 823, 887, 910, 1432, 1440, 1960, 1973, 1979, 2009, 2296 and 2313 nm.
+  - Jeffries–Matusita distance (JM) on those 17 bands: every pair ≥ 1.99, above their raised 1.94 threshold.
+  - QDA with 10-fold CV: 98% accuracy (330/336).
+- **Leakage and caveats:**
+  - Band selection (ANOVA, CART) and JM used **all 336 spectra**. Only QDA was cross-validated.
+  - The CV was **random over spectra**. Each plot contributes 4 dates, so its other dates are in the training set, and the model can learn the plot. With only 6 plots per genotype, **genotype accuracy here is partly plot identity**. This is the Meyer (entry 76) situation.
+  - Several chosen bands are at noisy ends or next to water-absorption gaps (350, 1432/1440, 1960–2009 nm). CART on 1768 bands with 336 samples will pick some noise.
+- **The key point still holds, but is overstated.** Genotypes do differ spectrally; ANOVA with 6 replicates shows this at most bands. "All 91 pairs separable at 98%" is an upper bound.
+
+**What to take into v3.**
+1. Still the right IARI citation for "genotype alone changes canopy spectra". Use it together with the warning: genotype must not be visible to the model, or must be balanced across disease levels (entry 76 point 2).
+2. **Your design has the same structure** (several varieties × replicated plots × repeated dates). Das's random CV over plot-dates is exactly what plot-grouped CV avoids. If a committee member from this group asks why your accuracies are lower than 98%, this is the answer: leave-plot-out vs random over plot-dates.
+3. **Optional check:** a "variety-ID" classifier on healthy plots only, using your plot-grouped folds. If it can identify varieties well, report it; it quantifies how much variety signal your disease models must ignore.
