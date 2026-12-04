@@ -4139,3 +4139,77 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
   - Supports height or LAI as a **covariate or structural feature**.
   - Also supports a *sceptical* view of thermal: test thermal by leave-one-sensor-out, and expect redundancy with water-band and red-edge indices.
   - Same lesson as Mahlein 2019: report fusion gains from validation only.
+
+### `aff8d422`: Wijayanto et al. 2024, rice BLB from UAV texture, VIs and thermal (West Java)
+- **Correction:** the table entry "supports GLCM texture from UAV images" needs a strong qualifier. **The accuracies in this paper cannot be used as evidence.**
+- **Design:**
+  - 109 field points (10 per plot along a diagonal, 1.5–3 m apart), scored 1/3/5/7 by pest observers. **There were no healthy (score 0) points.**
+  - DJI P4M at 70 m (3.7 cm GSD). Altum-PT thermal on a separate VTOL at 100 m (28 cm GSD), flown at 10:00 and 14:00.
+  - Values taken as means within a 0.5 m buffer around each point: about 570 MS pixels, but only **about 10 thermal pixels**.
+- **Data inflation:**
+  - **Most afternoon thermal images of one block were lost.** The authors filled the gap with **500 GAN-generated synthetic rows** (Gretel.ai) learned from the 109 real points.
+  - They then applied **SMOTE to reach 1,296 rows** and ran **20-fold CV on the inflated set**.
+  - Synthetic rows derived from test points sit in the training folds. The headline RF figures (CA 0.904, AUC 0.984 with all features) are therefore meaningless as generalisation estimates.
+- **Selection leak:** the two Haralick features (red-band correlation, green-band cluster shade) and the NDTI built from them were selected by correlation with the BLB score on the full data.
+- **What survives:**
+  - Haralick features on a 5 × 5 px window (about 19 cm) at 3.7 cm GSD, computed in Orfeo Toolbox, are a usable *recipe*.
+  - Texture alone gave RF CA about 0.78 even under these inflated conditions.
+  - Afternoon canopy temperature carried the most information. That is consistent with your fixed early-afternoon thermal window.
+- **What to take into v3:**
+  - If you use texture, compute GLCM features on the native-GSD RGB or MS bands. Select texture features **inside** the CV folds.
+  - Never oversample or generate synthetic data before splitting. If you need SMOTE, apply it to the training fold only.
+  - Use this paper as a negative example in the methods chapter alongside Moshou 2005.
+
+### `6cb431b3`: Zhang G. et al. 2022, rice leaf blast severity from within-leaf spectral STD (lab HSI)
+- **Design:**
+  - Leaves were excised from **12 diseased and 2 healthy clusters per date**, from one naturally infected field. Three dates (jointing, booting, heading).
+  - Benchtop ImSpector V10E (400–1000 nm) with halogen light.
+  - **Severity was computed from the same image** as the lesion-pixel fraction of the leaf (levels 0–4).
+  - Feature: per-wavelength **standard deviation of reflectance across all pixels of the leaf**, compared with the mean leaf spectrum.
+- **Results:** SVM on STD gave "average accuracy" 97.8 / 92.6 / 92.2% vs 88.9 / 85.3 / 87.3% on mean spectra. PNN showed a similar gain.
+- **Problems:**
+  - "Average accuracy" is the mean per-class accuracy, which counts true negatives and inflates the figure. The micro-F1 at jointing is 0.94 (raw 0.72).
+  - **Test sets are tiny** (18, 38 and 41 leaves). At jointing, the **single level-4 leaf was put in both the training and test sets**.
+  - Leaves from the same cluster were randomly split between the sets.
+  - The label is lesion area fraction, and pixel STD rises mechanically with the fraction of bright or dark lesion pixels. The result is partly circular: STD measures the same thing as the label.
+  - The "noise cancels in the STD" derivation is incorrect. Random pixel noise adds to the variance; it does not cancel.
+- **What to take into v3:**
+  - Within-plot pixel STD (or a coefficient of variation) is a cheap, legitimate *heterogeneity* feature. Patchy pustules and chlorosis should raise it.
+  - At UAV scale, however, the STD of a plot also reflects soil, shadow and yellow flowers. Compute it on a vegetation-masked, flower-masked canopy.
+  - Treat it as one feature, not the main feature, and do not cite this paper's accuracies.
+
+### `cb4639c5`: Nguyen C. et al. 2021, grapevine vein-clearing virus (GVCV), plant-level HSI
+- **Correction:** the table calls this "asymptomatic detection at plant level; another proof-of-principle". **Read in full, it is mainly a negative result, and a useful one.**
+- **Design:**
+  - One cultivar (Chardonel), 40 Specim IQ images: 10 per date (4 or 6 healthy, 4 or 6 inoculated) on 4 dates.
+  - Handheld images at 1–2 m with a white panel in each scene.
+  - Date 1 was imaged from nadir; **dates 2–4 from the side**, because the vines had outgrown the tripod. Imaging times differed by date (10:30 to 15:00).
+  - **Split by image:** 24 images for training and 16 held out (3 + 3 and 2 + 2 per date).
+- **Results:**
+  - Pixel-wise PCA + RF: **5-fold CV on training pixels 85–95%**, but on the **held-out images 78 / 42 / 29 / 59%** for the four dates (74% pooled).
+  - VI-based SVM: CV 82–97%, held-out test 66–68%.
+  - Image-level 2D/3D-CNN features + RF: **50% on the test set, i.e. chance**.
+  - Band-wise t-tests: significant only at 900–940 nm (date 1) and 449–461 nm (date 4). The pooled data needed p < 0.2 to show anything.
+- **Why it matters for v3:**
+  - The paper shows almost exactly the gap your plot-grouped CV is designed to expose. Pixel-level CV gave 90%+, while a group-held-out test gave near chance on two of four dates.
+  - It also shows a **viewing-geometry change** (nadir to lateral) creating an apparent spectral sign flip in the NIR. Keep sensor geometry and flight time fixed across dates.
+  - Cite it in the validation section, next to Meyer 2018, as an empirical example of the pixel-CV vs group-holdout gap. Do not cite it as proof that asymptomatic detection works.
+
+### `772c9703`: Sterling & Di Rienzo 2022, rubber SALB severity and photosynthesis from leaf VIS/NIR spectra
+- **Design:**
+  - Climate room, **20 potted plants**: 2 cultivars (high and low susceptibility) × 5 inoculated + 5 non-inoculated.
+  - Leaflets measured at 0, 4, 8, 12, 16 and 20 dai. The 120 "samples" are **the same 20 plants measured repeatedly**.
+  - Apogee PS-100 spectroradiometer with a halogen lamp (400–900 nm used). Gas exchange by IRGA (A, E, gs, WUE). Chlorophyll fluorescence after 30 min dark adaptation (Fv/Fm, Fv'/Fm', NPQ, ETR, qP).
+- **Results:**
+  - Stepwise selection picked 20 wavelengths (19 in VIS: green, orange and red; 1 at 755 nm).
+  - Severity classes 0–4: test accuracy 97–100%.
+  - Gas exchange predicted with test R² 0.81–0.99. **Fluorescence traits were predicted poorly (R² 0.14–0.74).**
+- **Problems:**
+  - **Wavelengths were selected by stepwise regression on all 120 samples before the 70/30 split** (a selection leak).
+  - The random split is over repeated measures of the same 20 plants (pseudo-replication).
+  - **Class 4 exists only for the susceptible cultivar's older (C-stage) leaflets.** Severity is therefore confounded with cultivar and leaf stage; the authors themselves note class 4's anomalously high NIR.
+  - The reported net assimilation values are negative for every class, including healthy, which is odd for illuminated leaves. The A predictions (R² 0.99) mostly reproduce the class and leaf-stage separation, not a continuous physiological signal.
+- **What to take into v3 (S31, physiology link):**
+  - It supports the idea that leaf spectra track gas-exchange changes under a foliar biotroph.
+  - It also shows that **fluorescence-based traits are the hard ones to predict from reflectance**. Do not expect Fv/Fm or NPQ to be recoverable from UAV reflectance.
+  - If you relate spectra to gs or A from your porometer/IRGA data, model it within date and genotype, or with them as random effects. Otherwise R² will mainly reflect group differences.
