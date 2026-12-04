@@ -2956,3 +2956,52 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 - **Percentile features:** compute P20/P30/P50 for *each band and each VI* per subplot, in addition to the masked mean. It costs nothing, and it is a robustness check against the flower-pixel problem (see `review_of_final_ppt.md` A3).
 - **TTCI/TTFI:** search the texture triplet on *training plots only*, inside the CV loop. The Ma 2026 and Liu 2024 TTFI/TTCI values were optimised on all data.
 - **Set expectations:** a UAV nadir signal at DI < 15% was **absent** here even at 20 m and 1 cm GSD. For Objective 3, state "earliest detectable DAI" as a measured outcome and expect it to fall after the first visible pustules. Hyperspectral derivative and CWT features are your best chance of doing better.
+
+## + Entry 53, Deng et al. 2024 (RustQNet): full methods, results and discussion read
+
+**Design details.**
+- **Site:** Kaifeng, Henan, 2021–22.
+  - Region A: 1,920 plots of 0.5 × 3.5 m. Region B: 560 plots of 1.2 × 8 m.
+  - **Many varieties with different resistance.** The DI gradient comes largely from variety resistance, the same genotype-driven gradient as Mandal, although here every plot was inoculated.
+- **Inoculation, a technique worth noting:**
+  - *Pst* urediniospores were multiplied on about 800 m² of wheat in Chongqing and vacuum-collected over winter (> 500 g).
+  - The field was **sprinkler-irrigated, then sprayed with spore suspension by UAV** (4.5 m altitude, 5 m/s, 60 L/h, three passes), without a plastic cover.
+  - Dew persisted until the next morning.
+- **DI:** GB/T 15795-2011, 3 points per plot, 100–200 leaves per point, severity grades 1/5/10/20/40/60/80/100%. 6 survey dates.
+- **Sensors:** M300 with a RedEdge-MX Dual (10 bands, 444–842 nm) at 50 m (3.5 cm GSD) and a DJI H20 RGB (zoom 0.7 cm, wide 1.6 cm). 7 flights, 23 April to 17 May, 11:00–13:00. CRP + DLS calibration.
+  - Inputs used: RGB resampled to 1.8 cm, MS to 3.6 cm, and **13 VIs** (5 published + 8 of the authors' own, chosen by correlating *plot means* with DI using their 2023 method).
+- **Labels:** soil = 0, wheat = DI scaled to 0.1–1. Every pixel of a plot gets the plot DI.
+- **Split:** non-overlapping 512 × 512 tiles were divided into train, validation and test (the proportions are not stated), then re-cropped to 256 × 256 with 50% overlap, giving 16,137 pairs.
+- **Network:** three HRNet-W48 encoders (no weight sharing), MIM loss at stages 3–4, concatenation fusion, OCRNet decoder. Loss = BCE + IoU (soil vs wheat) + MSE (DI) + MI.
+
+**Results.**
+- **Classification fails at fine grades.** OCRNet mIoU was 0.76 (3 classes) → 0.61 (4) → 0.49 (5) → **0.28 (9 classes)**. The authors argue that DI grades differ in *quantity, not quality*, so regression suits the task better than classification.
+- **Results by modality (R²; RMSE at DI ≤ 10):**
+
+| Inputs | R² | RMSE, DI ≤ 10 |
+|---|---|---|
+| RGB | 0.67 | 8.3 |
+| MS | 0.59 | 8.1 |
+| VI | 0.69 | 7.1 |
+| RGB+MS | 0.75 | 7.0 |
+| RGB+VI | 0.79 | 5.6 |
+| MS+VI | 0.75 | 5.5 |
+| All three | **0.80** | **5.5** (overall RMSE 11.5) |
+
+- **The raw MS bands did worse than VIs computed from the same MS bands.** The network did not learn the band ratios by itself. This is the cleanest evidence that hand-crafted features help a deep network on this task.
+- **MIM gain is small:** 0.79 → 0.80 with all three inputs, 0.71 → 0.75 for RGB+MS.
+- **Other networks** (R²): DeepLabv3+ 0.58, U-Net 0.64, SegFormer 0.69, MGTNet 0.74, MCMINet 0.78, DCTNet 0.78, HRNet 0.75, OCRNet 0.79.
+- **Early detection:** a DI threshold of 2 gave OA 79.4% for plots with 0.01 ≤ DI < 5 and 89.1% for 5 ≤ DI < 10. The economic threshold is DI ≈ 2–3.
+- **The authors' own limitations:** one region; poorer than their own hyperspectral study (Deng 2023b); suggest adding hyperspectral, thermal and weather inputs.
+
+**Validity problems, sharper than the entry above.**
+1. **The plot-level scatter uses n = 14,559 plot averages.** That is close to *all* plot-dates (2,480 plots × 6 dates = 14,880). Most plots therefore have tiles in the test set *and* in training. Combined with 50%-overlap re-cropping inside each split, the "test" R² is essentially spatial interpolation within plots.
+2. **The 8 custom VIs were chosen using all plots' DI** before the split. That is selection leakage into the VI input itself.
+3. **Variety resistance creates the gradient.** The model may partly learn variety appearance.
+
+**What to take into v3.**
+1. **Task B (classes) vs Task C (regression).** Deng's 9-class collapse supports keeping Task B coarse (3 classes) and treating fine severity as regression (Task C). That matches your current split.
+2. **Feed DSFs or VIs into the networks.** "MS < VI from the same MS" is the citation for giving DT-EDNet and the CNNs hand-crafted feature inputs (pseudo-images of DSFs), not raw bands only.
+3. **The UAV inoculation method** (irrigate, then UAV-spray spores, no cover) is a scalable alternative if hand-spraying 36 plots is hard. For *A. candida* you would need a much larger zoospore or sporangial suspension. Note it as a fallback only.
+4. **Report an early-detection operating point** the way Deng does. Fix a threshold on training plots, then report accuracy on test plots within low-severity bins (PDI < 5, 5–10). That converts Task C regression into a decision-relevant number.
+5. **Do not compare your plot-grouped R² with RustQNet's 0.80** without saying their split is tile-level. Your number will be lower and more honest.
