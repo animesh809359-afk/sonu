@@ -2412,7 +2412,7 @@ Files:
 
 **Use.**
 - Strong support for your plot-grouped folds (equivalent to LLO) and for selecting features inside them (SFFS with GroupKFold, S34).
-- Also supports leaving weather and date out of the models: they behave like Meyer's misleading variables.
+- ~~Also supports leaving weather and date out of the models: they behave like Meyer's misleading variables.~~ **Wrong. See + Entry 76: Meyer's misleading variables were static, location-specific ones; weather and time were kept.**
 - **Optional extra test:** a leave-time-out check, e.g. train on the first 6 post-symptomatic dates and test on the last 4, to show the model does not just learn the date. Cheap, and it answers the "weather encodes time" question.
 - (Meyer 2018 was the citation removed from S32 with the calendar baseline. It is still the right citation for target-oriented CV.)
 
@@ -3575,3 +3575,63 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 2. **Check the flowering overlap with your DAI windows.** From these durations (hill site, cooler than Delhi), sowings in late October to November reach 50% flowering about 70–90 days after emergence.
    - Calculate, for each of your sowing dates, the expected stage at inoculation (30 Dec) and at DAI 2–25. If any sowing enters bolting or flowering inside the pre-symptomatic window, flowering will confound the canopy signal. Plan the flower covariate or percentile spectra for exactly those sowings (S5 item 4).
 3. **Use base 5 °C and state it.** It is the common Brassica base, and this paper is a citable source for it. Compute GDD from the IARI observatory and include it as a covariate in the stage-stratified models (S26, S38).
+
+---
+
+## + Entry 75, Gleason et al. 2008: full text read
+
+**Corrections and additions to the entry above.**
+- The "leaf wetness > 10 h over 3 days" threshold comes from your committee note. It is **not** in Gleason. Gleason is a review of *how to obtain* the data, not of thresholds. Cite a white-rust epidemiology source for the threshold.
+- **Sensor facts worth citing:**
+  - Flat-plate resistance sensors coated in latex paint agree with one another far better than unpainted ones: six side-by-side sensors had an average CV of 9% painted vs 67% unpainted (Sentelhas 2004a, Fig. 1).
+  - Height and angle change the reading: over turf, 30 cm and 30–45° gave the longest LWD (Fig. 2).
+  - Recommended single-sensor position (Magarey 2005): **just below the top of the canopy, fully exposed to the night sky**. This gives the "worst case" (maximum) LWD.
+- **LWD is the most spatially variable weather input.**
+  - In apple, the date a warning-system threshold was reached varied by up to **one month** depending on where in the canopy the sensor sat (Batzer 2008).
+  - Cumulative LWD differed by up to 44% even between lateral positions at the base of the canopy.
+  - This heterogeneity is worse when wetness comes from **dew** rather than rain.
+- **RH can do better than a wetness sensor.** In dew-dominated (continental) sites, cumulative hours of RH > 97% measured at the same spot predicted the action threshold with fewer early and late errors than the LWD sensor did (Duttweiler 2008). RH is more spatially uniform than LWD.
+- **RH-threshold surrogate:** hours with RH > 90% stand in for LWD. Once the threshold is adjusted for the regional climate, it is as accurate as physical models (Sentelhas 2007b). So the RH ≥ 90% option in my earlier note is defensible, provided the threshold is stated, justified and ideally checked against a sensor.
+- **Station-to-crop transfer:** LWD at 30 cm over turf matched LWD at the top of five crop canopies, and a Penman–Monteith estimate plus a crop coefficient was accurate to within about 1 h d⁻¹ (Sentelhas 2004b, 2006, Fig. 5; R² ≈ 0.95). This supports using the IARI station, with a stated correction, if no in-canopy sensor is added.
+- **Data quality:** drifting RH calibration, sensors that are not levelled, and loggers with flat batteries are routine failures. A maintenance and error-check log is a must.
+
+**What to take into v3.**
+1. Rabi mustard in Delhi gets its wetness mostly from **dew** (cold nights, little rain). That is exactly the case where Gleason shows sensor placement matters most, and where RH hours can beat a single LWD sensor.
+2. **Recommended setup:**
+   - One painted flat-plate LWD sensor at about 45°, facing north, just below the canopy top in an inoculated plot.
+   - An in-canopy RH/T logger next to it.
+   - Report both LWD and hours with RH ≥ 90%, plus their agreement.
+3. If no sensor is added, estimate LWD from station RH, state the threshold, and cite Sentelhas 2007b through Gleason.
+4. This stays **descriptive epidemiology** (it explains infection success and DAI timing). It is not a model input, which matches the decision that weather is not a model input.
+5. Keep a sensor-maintenance log covering cleaning, levelling and battery checks.
+
+---
+
+## + Entry 76, Meyer et al. 2018: full text read
+
+**Corrections to the entry above (important).**
+- **What the "misleading variables" were:** they were **temporally static, location-specific predictors**: elevation, aspect, slope and sky-view in Antarctica; TWI, NDRE mean/sd, bulk density, pH and Bt horizon at Cookfarm. In combination these form a unique "ID" for each logger, so the model learns each station's own time series.
+  - My earlier note said "coordinates or time". **Time was not misleading:**
+    - In Antarctica, forward feature selection (FFS) *kept* season, month, sensor, ice and LST.
+    - At Cookfarm, FFS kept cumulative precipitation, day of year, max and min temperature, and crop, all **weather and time variables**.
+  - Coordinates are mentioned only as an example from other studies.
+- So the Use bullet "supports leaving weather and date out: they behave like Meyer's misleading variables" is **wrong as written**. ~~Also supports leaving weather and date out of the models.~~
+  - The correct analogy is the reverse: under plot-grouped CV, the dangerous variables are **static plot attributes**. Genotype, block, plot position and soil act as a plot or genotype ID.
+  - Weather is a different problem. It is identical for all plots on a given date, so it acts as a **date or DAI pointer** that tracks the severity trajectory. Keeping weather out is still correct, but cite this reasoning, not Meyer.
+- **Numbers (Table 2):**
+  - Tair: random 10-fold R² 0.90; leave-location-out (LLO) 0.24; leave-time-out (LTO) 0.89; leave-location-and-time-out (LLTO) 0.25; LLO after FFS 0.47 (after RFE 0.40).
+  - Volumetric water content: random 0.92; LLO 0.49; LTO 0.79; LLTO 0.50; LLO after FFS 0.55 (after RFE 0.48). LLTO after FFS was **not** better (0.50 vs 0.50), but overfitting shrank.
+  - Recursive feature elimination (RFE) ranks variables by *training-set* importance, so ID-like variables score high and are kept. Its apparent success on Tair was luck of the ranking.
+- **Design details:**
+  - The folds left out whole loggers: 32 stations in Antarctica and 42 loggers at Cookfarm, split into 10 folds.
+  - Random 10-fold CV was stratified on the response.
+  - FFS starts from all two-variable pairs and adds one variable at a time until the LLO error stops falling.
+  - LLTO is less robust because fewer test points remain.
+- **A caveat Meyer does not raise:** FFS picked the features using the *same* LLO folds that are then reported, so 0.47 and 0.55 are themselves somewhat optimistic. The selection is not nested.
+
+**What to take into v3.**
+1. The citation is still the right one for plot-grouped CV, which is LLO with "location" = plot. The random-vs-grouped gap (0.90 → 0.24) is a strong figure for the introduction or methods.
+2. **Do not give the model genotype, block or plot identity** (or anything that encodes them) as features in Task C. These are Meyer's ID-like variables. Report the genotype-only baseline separately, as already planned for the genotype–score confound.
+3. **Run SFFS inside each outer plot-grouped fold** (nested). Meyer's own FFS was not nested, so cite Meyer for the idea and Varma & Simon / Cawley & Talbot for the nesting.
+4. A leave-time-out check (train on early dates, test on later ones) is still useful. Frame it as Meyer's LTO, not as a test of "misleading time variables".
+5. Report MAE/sd and 1 − R² as in Meyer's Fig. 5 if you want a single scale-free comparison across tasks.
