@@ -4376,3 +4376,32 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
   - There are no per-class results, no IoU threshold for the mAP, no confidence intervals and no field test.
   - Most of the text is generic background and architecture description. The architecture comparison table is copied from the COCO benchmark.
 - **What to take into v3:** essentially nothing quantitative. At most, cite it as an example that even on PlantVillage, detection-style mAP for lesion localisation is only about 0.8, much lower than the 99% classification accuracies usually quoted. Not needed in the thesis.
+
+### a2333490: Prateeksha & Lepakshi 2025, rice blast "detection and assessment" with DL on remote sensing (J. Crop Health 77:171, full text)
+- **Data actually described:** MODIS NDVI/EVI (500 m, 16-day) and LST (1 km, 8-day) over Raichur district, Karnataka, 2015–2021. CNNs (VGG16/19, ResNet152V2, InceptionV3, plus a "modified dense head") were trained on index images, but:
+  - **There is no ground-truth disease survey.** The paper never says where blast incidence or "Grades 1–4" labels came from, or how many samples or fields there were. A 500 m pixel cannot resolve rice fields, let alone leaf blast.
+  - A temperature-based "disease risk index" from LST is described but not validated.
+  - The split is not described. The transfer models overfit badly (train about 95–98%, validation about 59–79%), and "our model" gets about 75–91% train and 66–87% validation.
+- **Inconsistencies:**
+  - The abstract and conclusion give "91.04% validation / 86.31% training", while Table 6 gives 91.30% training / 86.56% validation.
+  - The conclusion talks about **rice yield forecasting with LAI regression** and **Sentinel-2**, neither of which appears in the methods.
+  - The per-grade table (Grade 4 recall 0.69) has no stated sample counts.
+- **What to take into v3:** **do not cite it for any result.** At most it is a negative example: coarse-resolution satellite VIs have no plot-level ground truth and cannot support disease grading claims. That supports our choice of cm-scale UAV data with plot-level visual PDI as the reference.
+
+### c5f46cf5: Li, Wu, Wang et al. 2025, stride attention + RGB/MS cross-attention for UAV drought, pest and disease detection (Agronomy 15:1199, full text)
+- **Data:**
+  - A DJI M300 carrying a Zenmuse P1 (RGB, 4000×3000) and a MicaSense RedEdge-MX (5 bands), hardware-triggered. Flights at 50 m in Dalad Banner, Inner Mongolia (wheat, maize), June–September 2024. The text says 48 missions, but Table 2 lists 22 dates. A reflectance panel was imaged before and after each flight.
+  - There are 6 classes: drought mild/moderate/severe (from TDR soil moisture at **5 plots** plus weather), pest (traps, larval density, leaf damage), "disease stress" (**the disease is never named** and its labelling is never described), and normal.
+  - Experts drew polygons on the orthomosaics. **3,200 single-class patches** were cropped from the raw RGB and MS frames.
+  - The paper states the data are partly "**from the Internet**".
+- **Split:** random 7:2:1 over patches, with "5-fold CV during training". Patches from the same polygon, plot and flight therefore fall in both training and test sets. Drought classes are defined per plot, so plot identity effectively *is* the label. This is classic spatial leakage.
+- **Results:**
+  - Full model: accuracy 93.2%, F1 92.7%.
+  - Ablation: **RGB only 76.8%, RGB+MS without cross-attention 84.6%, with cross-attention 93.2%**.
+  - But when the same cross-attention module is added to VGG16, ResNet50, EfficientNet-B0 or ViT, it gains only **+1.6 to +2.1 points**. The +8.6 point gain inside their own model is therefore not consistent with the module's effect elsewhere.
+  - The paper never explains how the RGB and MS patches (different resolutions and lenses) were co-registered for patch-level fusion.
+- **What to take into v3:**
+  1. A design reference for **RGB-as-query / MS-as-key-value cross-attention** if we try attention fusion in Tasks A/B. The +8 point gain should not be cited as evidence.
+  2. **Using its own numbers:** a fusion module's benefit should be measured as the gain on a fixed backbone (+2 points here), not as the gain of a new architecture over a weaker baseline. That is our rule of comparing fusion against the best single-sensor model on the same pipeline under plot-grouped CV.
+  3. The RGB-only → RGB+MS gain (76.8 → 84.6) fits the general pattern that spectral bands add to RGB for stress. Under a random patch split, though, part of that gain could come from plot or flight identity.
+  4. Another example where weather and soil-moisture "labels" are defined per plot. Keep weather out of the inputs.
