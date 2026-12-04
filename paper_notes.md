@@ -3729,3 +3729,95 @@ Raw CT vs DI gave r = 0.382. The air-temperature-normalised CTD and NRCT correla
 1. Still the right IARI citation for "genotype alone changes canopy spectra". Use it together with the warning: genotype must not be visible to the model, or must be balanced across disease levels (entry 76 point 2).
 2. **Your design has the same structure** (several varieties × replicated plots × repeated dates). Das's random CV over plot-dates is exactly what plot-grouped CV avoids. If a committee member from this group asks why your accuracies are lower than 98%, this is the answer: leave-plot-out vs random over plot-dates.
 3. **Optional check:** a "variety-ID" classifier on healthy plots only, using your plot-grouped folds. If it can identify varieties well, report it; it quantifies how much variety signal your disease models must ignore.
+
+---
+
+## + Entry 81, Su J. et al. 2018: full text read
+
+**Corrections and additions to the entry above.**
+- **Design:**
+  - Yangling (NW A&F University). One variety (Xiaoyan 22), no fertiliser, inoculated 23 March 2018 with mixed Pst races.
+  - **Six 2 × 2 m plots, one per inoculum level** (0, 0.33, 0.67, 1.00, 1.33 and 1.67 g), laid out **south to north in dose order**. There is **no replication**, and dose is aliased with position in the field.
+  - Unsprayed. The healthy plot (L0) was simply not inoculated.
+- **Flights:**
+  - RedEdge (5 bands) at 16–24 m (1.07–1.42 cm pixels).
+  - Dates: inoculation day, 1 April (incubation), **17 April (25 DAI)**, 2 May (lost to wind) and **7 May (45 DAI)**.
+- **Key negative result (more useful than the 89%).** At 25 DAI, visible symptoms were present on ground-scored leaves and severity rose with dose (Fig. 5), yet the **UAV bands and all 18 SVIs showed essentially no difference** between plots (Figs. 6 and 7). The authors blame early-stage disease and limited spatial resolution, even at about 1.4 cm.
+  - My earlier note said discrimination "was best at later stages". In fact **only the 45-DAI date was usable at all**.
+- **Classification (45 DAI only):**
+  - Six plots merged into three classes: Healthy (L0), Moderate and Severe. The text lists L4 in both Moderate and Severe, and L1 is not mentioned, so the mapping is unclear.
+  - Every pixel in a plot got the plot's label.
+  - **5% of pixels (16,636 of 332,751) were drawn at random for training and the other 95% used for testing**, so train and test pixels sit side by side in the same plots.
+  - Random forest with Bayesian-optimised minLS and numPTS, using out-of-bag error.
+  - Overall accuracy (OA) 89.3%; healthy precision 99.5%, recall 99.2%.
+  - With one plot per class this is effectively **plot identification**. The result cannot be separated from position or soil differences.
+- **Feature ranking:** mutual information on pixels. Top: RVI, NDVI, OSAVI, then NIR and Red bands; ARI and CVI poor. These are **vigour and biomass indices**, consistent with a late-stage canopy-loss signal rather than a disease-specific one.
+
+**What to take into v3.**
+1. Cite Su for the **ceiling of multispectral UAV sensing** of a leaf disease: no signal at 25 DAI with ground-visible symptoms. This sets realistic expectations for the MS-only sensor set and supports adding hyperspectral and thermal.
+2. **Do not cite the 89%** as a benchmark accuracy without the caveat: pixel-random split, one plot per class.
+3. Su's south-to-north dose layout shows why your randomised block layout (S17, balanced per block) matters. Say so in the methods.
+4. Mustard white rust pustules are white and mostly abaxial (entry 73/74 notes), so expect an even weaker early MS signal than for yellow rust. Plan the per-DAI reporting to show when MS-only first beats the majority baseline.
+
+---
+
+## + Entry 82, Zhang X. et al. 2019: full text read
+
+**Corrections and additions to the entry above.**
+- **Only four plots** (about 220 m² each, Langfang, Hebei): **2 rust, 2 healthy**. Labels come from **plot membership** (rust plot vs healthy plot) plus NDVI > 0.3 for vegetation. They are **not** disease scores.
+  - The paper does not say how the healthy plots were kept healthy.
+  - With n = 2 plots per class, any between-plot difference (soil, sowing, management) is learnable as "rust".
+- **Sensor:** Cubert UHD 185 snapshot camera, 450–950 nm, 125 bands at 4 nm (as reported), 30 m altitude.
+  - The **native hyperspectral image is 50 × 50 px**, pan-sharpened to 1000 × 1000 px with a panchromatic image. The "~2 cm" resolution is panchromatic. The **true spectral pixel is roughly 20× coarser (~40 cm)**. Spatial texture in the fused cube comes mostly from the pan band.
+- **Data and split:**
+  - 15,000 sliding-window blocks of 64 × 64 × 125 from five dates (25 April – 18 May 2018: jointing, flowering, heading, grain filling).
+  - **Random split**: 10,000 for training/validation (80/20) and 5,000 for test. The sliding-window stride is not reported; if blocks overlap, test blocks share pixels with training blocks. Even without overlap, they come from the same four plots.
+  - The three classes include "other" (soil, road), which is trivially easy (F1 0.95–1.0) and inflates OA.
+  - "For each configuration, we trained ten times and used the model showing the best accuracy": a best-of-10 choice, probably judged on held-out data.
+- **Results:**
+  - DCNN OA 0.85 vs RF 0.77, but **RF used only the centre pixel** of each block, so spatial context was given to one model only.
+  - Per date: 0.79 at jointing (25 April) rising to ~0.85–0.90 at grain filling. Rust-class F1 ranged from 0.69 to 0.85.
+  - On the healthy-plot map, RF marked 29% of the area as rust.
+
+**What to take into v3.**
+1. My earlier critique (spatial leakage) holds and is stronger than I wrote: 2 vs 2 plots, plot-membership labels, random block split. **Not a benchmark.**
+2. **If your hyperspectral camera is a snapshot or pan-sharpened type** (Cubert-like), report the **native spectral GSD**, not the fused one. Extract plot-mean spectra at native resolution, and do not treat pan-sharpened texture as hyperspectral texture.
+3. Supports your feature-based design over raw-cube CNNs for Task C. Keep pseudo-image networks for Tasks A/B only, as decided.
+4. Use the "RF on centre pixel vs CNN on block" mismatch as an example of an **unfair comparison**. Your comparisons should give every model the same information, folds and tuning budget.
+
+---
+
+## + Entry 83, Kokaly & Clark 1999: full text read
+
+**Corrections and additions to the entry above.**
+- **All calibration and validation used dried, ground leaves**: 840 ACCP samples from 7 sites, measured on a laboratory NIRSystems 6250/6500 monochromator, 1.1–2.5 µm, 10 nm bandpass. The remote-sensing claims rest on **simulations** that add water (Hapke model), soil (linear mixing) and a 50 m atmosphere to dry-leaf spectra. No fresh leaf or canopy was analysed.
+- **Method details:**
+  - Fixed continuum endpoints (Table 2): 1.652–1.778 µm (centre 1.728), 2.030–2.218 µm (2.106) and 2.238–2.366 µm (2.304).
+  - Band depth D = 1 − R′.
+  - Two normalisations: D/D(centre), or D/area. **Area normalisation was better for N and lignin**; centre normalisation was slightly better for cellulose.
+  - Stepwise MLR wavelengths were picked on **2 sites only**, then refitted at the other 5.
+- **Transfer is good for N, not for lignin or cellulose.**
+  - Calibration on 2/3 of the eastern forests, area normalised: N validation R² 0.85–0.94, RMSE 0.12–0.23% N, across slash pine, rice, Douglas-fir and LTER.
+  - Lignin and cellulose **failed** for rice (R² ≈ 0.0–0.3, large bias) and for LTER.
+  - My earlier "equations transferred across sites" is true **for nitrogen only**.
+- **Leaf water is the dominant problem.**
+  - Fresh leaves are 40–80% water.
+  - Adding more than 20% water makes the lignin and cellulose errors explode. N stays stable up to about 20% and then degrades.
+  - Water must be removed to within about **10%** before the dry-leaf equations apply.
+  - The 1.73 and 2.10 µm features become **convex** at high water content, while the 2.30 µm feature stays more stable.
+- **Robustness from normalisation:**
+  - N tolerates up to about 40% soil cover (Table 9).
+  - Path radiance is additive, so normalised depths are largely insensitive to it.
+  - N held up with bandpass up to 30 nm (R² 0.94) and even 78 nm (0.91). Lignin degrades above 18 nm.
+- **Noise:** S/N of about 700 is needed on dry leaves (about 5600 on a 5%-reflectance canopy) for ±0.5% N. Averaging pixels or channels helps.
+- Under combined water, soil and atmosphere effects, the band-depth method had far lower errors than first- or second-derivative log(1/R) methods (Table 10).
+
+**What to take into v3.**
+1. Cite Kokaly for the **method** (fixed endpoints, band depth, normalisation by band area) and its robustness *in principle* to additive offsets and soil. Do **not** cite it as showing that continuum removal works on fresh canopies; it did not test that.
+2. **Specify your continuum-removal setup:**
+   - Use **fixed endpoints**, as in Kokaly Table 2, for each VNIR region (e.g. blue 400–550, red 550–750, and NIR features if used), rather than a per-spectrum convex hull.
+   - State whether depths are normalised by centre or by area.
+   - Keep the same endpoints across all dates and plots.
+   This makes your "4 regions × 3 parameters" reproducible.
+3. **For the ASD SWIR leaf analysis (S42) on fresh leaves:** the 2.1 and 2.3 µm features are masked by leaf water, so do not expect dry-matter or protein band depths to work without water compensation. A water index (e.g. 970 nm or 1200 nm depth) is a safer SWIR feature for disease.
+4. Kokaly's practice of selecting wavelengths on some sites and testing on others is an early example of the external validation your plot-grouped CV approximates. One line in the discussion is enough.
