@@ -1,0 +1,2374 @@
+{
+ "order": [
+  "A1",
+  "A1.1",
+  "A1.2",
+  "A2",
+  "A2.1",
+  "A3",
+  "A3.1",
+  "A4",
+  "A5",
+  "A6",
+  "A7",
+  "A8",
+  "A9",
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5",
+  "B6",
+  "B7",
+  "B8",
+  "B9",
+  "B10",
+  "B10.1",
+  "B11",
+  "B12",
+  "B13",
+  "C1",
+  "C1.1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "D1",
+  "D2",
+  "D3",
+  "D4",
+  "D5",
+  "1.1.1",
+  "1.1.2",
+  "1.1.3",
+  "1.1.4",
+  "1.2.1",
+  "1.2.2",
+  "1.3.1",
+  "1.3.2",
+  "1.3.3",
+  "1.4.1",
+  "1.4.2",
+  "1.5.1",
+  "1.5.2",
+  "1.6.1",
+  "1.6.2",
+  "1.6.3",
+  "1.6.4",
+  "1.6.5",
+  "1.6.6",
+  "1.6.7",
+  "1.7.1",
+  "1.7.2",
+  "1.8.0",
+  "1.8.1",
+  "1.8.2",
+  "1.8.3",
+  "1.9.1",
+  "1.9.2",
+  "1.9.3",
+  "2.1",
+  "2.2",
+  "2.3",
+  "2.4",
+  "2.5",
+  "2.5.1",
+  "2.6",
+  "2.7",
+  "2.8",
+  "2.9",
+  "2.10",
+  "2.11",
+  "3.1",
+  "3.2",
+  "3.3",
+  "3.4",
+  "3.5",
+  "3.6",
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S6",
+  "S7",
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5.1",
+  "L5.2",
+  "L5.3",
+  "L5.4",
+  "L5.5",
+  "L5.6",
+  "L5.7",
+  "L6",
+  "L7",
+  "L8",
+  "L9",
+  "K1",
+  "K2",
+  "K3",
+  "K4",
+  "K5",
+  "K6",
+  "K7",
+  "N1",
+  "N2",
+  "N3",
+  "N4",
+  "N5",
+  "N6",
+  "N7",
+  "N8",
+  "N9",
+  "N10",
+  "N11",
+  "N12",
+  "N13",
+  "N14",
+  "N15",
+  "N16",
+  "N17"
+ ],
+ "steps": {
+  "A1": {
+   "title": "Experimental design and treatments",
+   "did": [
+    "Mishra et al. (2009): Six Brassica juncea genotypes (including Varuna) inoculated with Albugo candida at 1.44 × 105 zoosporangia mL−1, with uninoculated control plants; disease components and biochemical constituents compared.",
+    "Guo et al. (2021): Wheat yellow rust; inoculated and healthy plots to create a range of disease for UAV hyperspectral detection.",
+    "Liu et al. (2024): Wheat powdery mildew; artificially inoculated and healthy field plots monitored by UAV at early, middle and late infection stages.",
+    "Blasch et al. (2023): Wheat yellow and stem rust; randomised field trial with varieties of different resistance, monitored by UAV and satellite.",
+    "Chattopadhyay et al. (2011): Indian mustard (cv. Varuna and a local cultivar) sown on 10 dates at weekly intervals at Bharatpur, New Delhi and Kangra; white rust related to weather to build forecasting models."
+   ],
+   "follow": [
+    "Mishra et al. (2009): Same host and pathogen; a zoosporangial suspension of similar strength and uninoculated healthy controls.",
+    "Guo et al. (2021): Inoculated replications plus healthy plots create the severity range seen by the UAV.",
+    "Liu et al. (2024): Inoculated and healthy plots create the severity range seen by the UAV.",
+    "Blasch et al. (2023): Three varieties are included so that the models are tested across varieties.",
+    "Chattopadhyay et al. (2011): Staggered sowing dates give crops of different ages under the same weather, for the same crop and disease."
+   ],
+   "concept": "",
+   "why": "The design creates a range of severity (different crop ages at inoculation and different varieties) and gives healthy plots of the same age and variety; it also defines the plots that are kept together in the split."
+  },
+  "A1.1": {
+   "title": "Inoculation date and procedure: is 30 December 2026 suitable?",
+   "did": [
+    "Dev et al. (2019): Pathogenic diversity of 44 Albugo candida isolates from 17 Indian states inoculated on the susceptible cultivar Varuna; isolates differed in pustule pattern, size and colour.",
+    "Chattopadhyay et al. (2011): White rust of Indian mustard at Bharatpur, New Delhi and Kangra, 10 weekly sowings over nine seasons; leaf severity favoured by > 40% afternoon RH, > 97% morning RH and 16–24 °C Tmax; more than 10 h of leaf wetness in the preceding 3 days favoured disease progress; first appearance on leaves between 36 and 131 days after sowing; later sowings had higher severity (New Delhi, Varuna: 12.2% for 1 October vs 31.4% for 3 December sowing).",
+    "Pandey et al. (2013): Seven A. candida isolates (including Delhi) on Brassica genotypes at 18–20 °C: incubation period 4–9 days and latent period 9–12 days (Delhi isolate on Rohini 5 and 10 days); zoosporangial suspension 2.5 × 105 mL−1 after 4 h at 18 °C; sporangial germination 90% after 7 h at 10 °C.",
+    "Chatterjee et al. (2022): Indian mustard cv. Varuna, three white rust isolates; cotyledons and true leaves (14 days after germination) inoculated; incubation period 10–13 days, pustules about 10 days after inoculation; disease index of true leaves 31–50% at 14 and 21 days after inoculation.",
+    "Chou et al. (2000): Arabidopsis thaliana leaves inoculated with A. candida zoospores (22/15 °C): white blisters visible 8 days after inoculation, chlorosis by day 14; photosynthesis and invertase changed from 6 days after inoculation, before blisters.",
+    "Verma et al. (2023): White rust of four mustard varieties at Banda (Uttar Pradesh), 2020-21: first symptoms in the 2nd standard meteorological week (12 weeks after sowing) with mean Tmax 20.28 °C, Tmin 7.57 °C, RH 99.57% (max) and 66.28% (min); later sowings had higher PDI, AUDPC and apparent infection rate.",
+    "Mishra et al. (2009): Brassica juncea genotypes inoculated with 1.44 × 10 5 zoosporangia mL−1 with uninoculated controls."
+   ],
+   "follow": [
+    "Dev et al. (2019): Inoculum from one local (Delhi) isolate, recorded with its source, because isolates differ in pathogenicity.",
+    "Chattopadhyay et al. (2011): Weather limits for choosing the inoculation day; later sowings expected to be more severe.",
+    "Pandey et al. (2013): Expected time to symptoms and the suspension procedure.",
+    "Chatterjee et al. (2022): Young true leaves (D4) can be infected; symptoms expected about 10 days after inoculation.",
+    "Chou et al. (2000): Physiological changes start before visible pustules – the basis of pre-symptomatic detection.",
+    "Verma et al. (2023): Natural onset of white rust in north India in the second week of January.",
+    "Mishra et al. (2009): Suspension strength and mock-inoculated controls."
+   ],
+   "concept": "",
+   "why": "Pre-symptomatic data need a known infection date and symptoms that appear after a known latent period; if infection fails or symptoms appear early, Objective 3 has no valid samples."
+  },
+  "A1.2": {
+   "title": "Keeping the healthy plots healthy (metalaxyl and other measures)",
+   "did": [
+    "Sanjana Veni et al. (2024): White rust of mustard (Dharwad, lab and field trials): metalaxyl 8% + mancozeb 64% at 0.2% and azoxystrobin 18.2% + difenoconazole 11.4% SC at 0.1% reduced white rust incidence; the same molecules should not be used for long periods because of possible resistance.",
+    "Ram and Awasthi (2018): Nine Indian mustard varieties in protected and unprotected subplots (split plot, RBD, two seasons, Pantnagar); protected plots sprayed alternately with mancozeb 0.2% and Ridomil MZ 0.25% at weekly intervals; mancozeb also used to limit resistance; white rust index of protected plots was 0–13.62% (2011-12) and about 24–25% (2012-13) against up to 57% and 38% in unprotected plots.",
+    "Chattopadhyay et al. (2011): Fungicides are the only effective means of managing mustard white rust; airborne sporangia from oilseed and vegetable Brassica crops and alternative hosts are the primary inoculum.",
+    "Mishra et al. (2009): Uninoculated control plants kept beside inoculated Brassica juncea genotypes."
+   ],
+   "follow": [
+    "Sanjana Veni et al. (2024): Metalaxyl + mancozeb for the healthy block; azoxystrobin + difenoconazole as the rotation partner if needed.",
+    "Ram and Awasthi (2018): Same products, doses and weekly alternation for the healthy block; scoring of the healthy plots because protection is incomplete.",
+    "Chattopadhyay et al. (2011): Preventive sprays and removal of crucifer weeds near the healthy block.",
+    "Mishra et al. (2009): Uninoculated (mock-sprayed) healthy controls."
+   ],
+   "concept": "",
+   "why": "The healthy plots provide the negatives of Task A, the pre-symptomatic healthy class and the healthy references of Steps C5 and 3.2. Fungicide protection alone is not complete: in protected plots sprayed with Ridomil MZ 0.25% and mancozeb 0.2% alternately every week, the white rust index on leaves still reached about 24–25% in a high-pressure season (Ram and Awasthi, 2018); therefore spraying, distance and hygiene are combined and every healthy plot is checked by scoring."
+  },
+  "A2": {
+   "title": "Unmanned aerial vehicle (UAV) flights and the four cameras",
+   "did": [
+    "Feng et al. (2022): Wheat powdery mildew; canopy spectra (spectroradiometer), thermal infrared images and RGB images collected in the flowering and filling periods and fused.",
+    "Liu et al. (2024): Wheat powdery mildew; UAV multispectral and thermal images flown between 11:30 and 12:30 h with 80% / 85% overlap at early, middle and late infection stages.",
+    "Calderón et al. (2014): Downy mildew of opium poppy; UAV multispectral and thermal imagery at high resolution.",
+    "Guo et al. (2021): Wheat yellow rust; UAV hyperspectral imaging with reflectance panels.",
+    "Ma et al. (2026): Rice blast; UAV hyperspectral images (400–1000 nm, 1.26 cm ground pixel).",
+    "Nguyen et al. (2023): Spring wheat yellow rust; multispectral UAV imagery: red-edge (690–740 nm) and near-infrared bands separated healthy and severely infected plots."
+   ],
+   "follow": [
+    "Feng et al. (2022): Several sensors measured on the same dates.",
+    "Liu et al. (2024): Multispectral and thermal cameras flown together around midday with high overlap.",
+    "Calderón et al. (2014): UAV thermal + multispectral for a foliar disease.",
+    "Guo et al. (2021): UAV hyperspectral flights with panels.",
+    "Ma et al. (2026): UAV hyperspectral camera at centimetre resolution.",
+    "Nguyen et al. (2023): A multispectral camera with red-edge and near-infrared bands."
+   ],
+   "concept": "",
+   "why": "Each camera records a different effect of infection: pigments and structure (HS, MS), colour and texture of pustules (RGB), and transpiration (thermal)."
+  },
+  "A2.1": {
+   "title": "Baseline flight one day before inoculation (DAI −1)",
+   "did": [
+    "Stewart-Oaten et al. (1986): Before–after–control–impact (BACI) design: measurements on control and treated sites both before and after the treatment; the treatment effect is the change in the treated– control difference from before to after.",
+    "Vickers and Altman (2001): Controlled trials with baseline and follow-up measurements: analysis of covariance with the baseline as covariate is more powerful than comparing follow-up values or change scores alone.",
+    "Lv et al. (2023): Southern corn leaf blight; spectra of every date rescaled with the ratio between the healthy mean of that date and a healthy baseline spectrum before asymptomatic detection.",
+    "Chou et al. (2000): Changes in photosynthesis and invertase of A. candida-infected leaves from 6 days after inoculation, before blisters."
+   ],
+   "follow": [
+    "Stewart-Oaten et al. (1986): Baseline (before) and later flights (after) on healthy (control) and inoculated (treated) plots.",
+    "Vickers and Altman (2001): Baseline value used as covariate (and change from baseline) in Step 1.8.0.",
+    "Lv et al. (2023): Healthy baseline spectrum taken from the baseline date (Step 3.2).",
+    "Chou et al. (2000): Small pre-symptomatic changes need a plot-specific reference."
+   ],
+   "concept": "",
+   "why": "The healthy plots are other plots: soil, emergence, plant density and microsite differ from the inoculated plots, and before symptoms the disease signal is small compared with these plot differences. A baseline date lets every plot serve as its own control (change from its own baseline), while the healthy plots remove the effect of the date – the before–after × control–treatment design. The baseline also (1) proves that no plot was diseased before inoculation, (2) tests that healthy and inoculated plots were alike before treatment, (3) records both blocks before any fungicide spray, and (4) gives the healthy baseline spectrum of Step 3.2 on one date for all varieties."
+  },
+  "A3": {
+   "title": "Plant scoring and disease index of each subplot",
+   "did": [
+    "Liu et al. (2024): Wheat powdery mildew; the disease was surveyed at the centre and four corners of each plot (twenty plants per point), leaves graded by severity class (national standard) and combined into DI = Σ(grade × leaves)/(highest grade × leaves examined) × 100 as the target of UAV models.",
+    "Mishra et al. (2009): White rust of Indian mustard; DI = sum of all numerical ratings × 100 / (maximum grade × number of leaves examined), on a 0–9 scale (cotyledons) and a 0–5 leaf-area scale (true leaves).",
+    "Conn et al. (1990): Disease assessment key for Alternaria blackspot of rapeseed and mustard: standard area diagrams of leaves with 1, 5, 10, 20, 30 and 50% of the area covered by lesions; the authors state that the key can also be used for white rust.",
+    "Chen et al. (2023): Tobacco viruses; leaves graded healthy, 1, 3, 5, 7 or 9 by the fraction of the leaf with symptoms (Chinese standard GB/T 23222-2008).",
+    "Mandal et al. (2023): Rice blast scored on the IRRI 0–9 scale (lesion type and percentage of leaf area) and related to canopy spectra.",
+    "Bock et al. (2010): Reviewed visual severity assessment: raters disagree most between neighbouring classes; clear class limits and trained raters reduce error.",
+    "Zhang et al. (2022): Rice leaf blast; the disease grade of each leaf classified from hyperspectral images at the jointing, booting and heading stages.",
+    "Chou et al. (2000): Albugo candida on Arabidopsis: blisters became visible on the lower leaf surface 8 days after inoculation although no symptoms were apparent on the upper surface."
+   ],
+   "follow": [
+    "Liu et al. (2024): Centre and four corners scored; subplot DI from graded leaves is the target of the UAV models.",
+    "Mishra et al. (2009): Same DI formula for white rust, with grades of leaf area covered by pustules.",
+    "Conn et al. (1990): Area diagrams for grading the leaves with the limits 1–5, 6–10, 11–25, 26–50 and > 50%, which are also the limits of the subplot DI classes.",
+    "Chen et al. (2023): The same six grade values defined by leaf area.",
+    "Mandal et al. (2023): A 0–9 scale defined by leaf area.",
+    "Bock et al. (2010): Written grade limits and one trained scorer for all dates.",
+    "Zhang et al. (2022): Leaf grades recorded on every date across growth stages.",
+    "Chou et al. (2000): Both leaf surfaces inspected before grading."
+   ],
+   "concept": "",
+   "why": "The DI is the reference (label) of every UAV model; five plants spread over the subplot represent the area seen by the cameras, and the centre plant also carries the ASD readings (Step A4)."
+  },
+  "A3.1": {
+   "title": "Checking that infection is present before symptoms (confirmation leaves)",
+   "did": [
+    "Tian et al. (2021): Rice leaf blast, leaf spectra: \"the leaves that eventually exhibited obvious and stable spindle disease lesions were classified as infected samples although the spots were invisible to the naked eyes at the asymptomatic stage\"; leaves with a clean surface on all sampling days were healthy; microscopy showed that the fungus collapsed the intercellular structure.",
+    "Lv et al. (2023): Southern corn leaf blight, leaf spectra: leaves of the inoculated group were infected samples \"if they finally manifest stable SCLB lesions\"; control leaves with clean surfaces on all measurement days were healthy.",
+    "Bohnenkamp et al. (2021): Five foliar diseases of wheat, hyperspectral time series: symptomatic pixels at the end of the series were traced back in time; leaf sections sampled on the same day as imaging were stained (Uvitex 2B) and examined by fluorescence microscopy (100× and 200×) to follow fungal growth; mock-inoculated control leaves.",
+    "Zhang et al. (2024): Tomato bacterial leaf spot: pathogen counted by culture on inoculated plants – absent before inoculation, 10⁵ CFU/cm² 2 h after inoculation, growing from 0 to 3 days after inoculation with no visible symptoms; uninoculated plants stayed free of the pathogen; the authors note that other pre-symptomatic studies did not check that asymptomatic samples were free of the pathogen.",
+    "Zarco-Tejada et al. (2018): Xylella fastidiosa in olive: pre-visual detection confirmed by qPCR; visually asymptomatic trees flagged by remote sensing developed symptoms at almost double the rate of trees not flagged.",
+    "Abdulridha et al. (2019): Citrus canker: PCR confirmed the infection of the selected leaves and fruits before imaging of asymptomatic, early and late stages.",
+    "Nguyen et al. (2021): Grapevine vein-clearing virus: PCR is the only method that can confirm the virus on a vine; infected vines detected at the asymptomatic stage from hyperspectral images.",
+    "Mishra et al. (2009): White rust of Indian mustard: after inoculation, plants kept in a humid chamber (80–90% RH, 19 °C); incubation period (inoculation to first symptoms) 10–13 days on cotyledonary and true leaves.",
+    "Chou et al. (2000): Albugo candida on Arabidopsis: blisters visible on the lower leaf surface 8 days after inoculation while the upper surface showed no symptoms; in the invaded region soluble sugars rose and photosynthetic gene expression fell from 6 days, and chlorophyll-fluorescence imaging showed photosynthesis declining."
+   ],
+   "follow": [
+    "Tian et al. (2021): Labels from later symptoms, supported by microscopy.",
+    "Lv et al. (2023): Labels from later symptoms.",
+    "Bohnenkamp et al. (2021): Leaves sampled on the imaging day and checked under the microscope.",
+    "Zhang et al. (2024): Presence of the pathogen checked in inoculated and healthy plants.",
+    "Zarco-Tejada et al. (2018): Laboratory confirmation beside later symptoms.",
+    "Abdulridha et al. (2019): Laboratory confirmation of infected samples.",
+    "Nguyen et al. (2021): PCR as the confirmation test (optional here).",
+    "Mishra et al. (2009): Moist box at 18–20 °C kept for 14 days, longer than the incubation period.",
+    "Chou et al. (2000): Infection changes the leaf before pustules; both leaf surfaces must be checked."
+   ],
+   "concept": "",
+   "why": "Pre-symptomatic labels come from symptoms seen later (Step A5), as in Tian et al. (2021) and Lv et al. (2023). In the field this alone cannot show that the pathogen was already present on the flight day: a plot can be infected later by spores from neighbouring plots, and infected tissue may never form pustules. Studies with stronger evidence also checked the tissue itself, by microscopy (Bohnenkamp et al., 2021), culture (Zhang et al., 2024), PCR (Abdulridha et al., 2019; Nguyen et al., 2021) or qPCR (Zarco-Tejada et al., 2018). Zhang et al. (2024) note that many pre-symptomatic studies did not check that the \"healthy\" samples were free of the pathogen."
+  },
+  "A4": {
+   "title": "Leaf spectra with the ASD FieldSpec spectroradiometer on the centre plant of each subplot",
+   "did": [
+    "Chen et al. (2023): Tobacco TMV and PVY; leaves measured with an ASD FieldSpec 4 (350–2500 nm; probe 10 cm above the leaf, six points per leaf averaged; white reference every ten plants) and graded healthy, 1, 3, 5, 7, 9.",
+    "Tian et al. (2021): Rice leaf blast; ASD FieldSpec 4 with a leaf clip (own lamp, white and black panels); three readings per leaf (1/3, 1/2 and 2/3 of the length, midrib avoided) averaged as the leaf spectrum.",
+    "Mandal et al. (2023): Rice blast (IARI); handheld ASD spectroradiometer (350–2500 nm), white reference before measurement, 30 scans averaged per spectrum; canopy spectra of plants scored 0–9.",
+    "Lv et al. (2023): Southern corn leaf blight; leaf-clip spectra (portable spectroradiometer with the halogen lamp of the clip; white and black panels of the clip) of healthy and infected leaves for asymptomatic detection and severity classes.",
+    "Selvaprakash et al. (2026): Rice blast (IARI); 800 leaf spectra (handheld spectroradiometer, 350–2500 nm, Spectralon reference) of healthy, early, moderate and severe leaves used for early detection; the index held across independent seasons (F1 0.95).",
+    "Martínez-Martínez et al. (2018): Bean angular leaf spot; ASD FieldSpec HandHeld-2 with a leaf clip; spectra in contact with the leaf estimated severity well (R² up to 0.87), spectra taken above the canopy did not.",
+    "Yu et al. (2021): Pine wilt disease; field portable spectrometer measurements collected with UAV hyperspectral images.",
+    "Mandal et al. (2022): Rice blast (IARI); reflectance of ten genotypes scored 0–9; correlation above 0.6 with severity in 550–760 and 1140–1300 nm.",
+    "Zhang et al. (2022): Rice leaf blast; hyperspectral images normalised against the white reference; the whole leaf traced as the region of interest and its average reflectance extracted.",
+    "Hueni and Bialek (2017): ASD FieldSpec 3 and 4 tested in a climate chamber: the radiometric steps at the joins of the VNIR, SWIR1 and SWIR2 detectors are driven by the ambient temperature (a long warm-up does not remove them) and depend on the at-sensor radiance; humidity had no detectable effect; errors of the VNIR and SWIR2 relative to the quasi-stable SWIR1 reached 16% and 21% (reflectance errors 2–6%); the parabolic correction of the ASD software differed by less than 2% from their temperature model and is preferred over additive, multiplicative or linear-interpolation corrections."
+   ],
+   "follow": [
+    "Chen et al. (2023): Same instrument, full range, several readings per leaf averaged, graded leaves.",
+    "Tian et al. (2021): Leaf clip, readings on the lamina avoiding the midrib, averaged per leaf.",
+    "Mandal et al. (2023): Full-range ASD spectra related to a 0–9 grade; here at leaf level with the leaf clip.",
+    "Lv et al. (2023): Leaf clip with its own lamp.",
+    "Selvaprakash et al. (2026): A leaf data set of similar size per date is sufficient for leaf models.",
+    "Martínez-Martínez et al. (2018): Leaf-clip contact measurement of single leaves.",
+    "Yu et al. (2021): Leaf spectra collected on the same dates as the UAV flights.",
+    "Mandal et al. (2022): Leaf reflectance of plants scored on the 0–9 scale.",
+    "Zhang et al. (2022): Readings relative to a white reference; one average spectrum per leaf.",
+    "Hueni and Bialek (2017): Parabolic splice correction with SWIR1 as the reference, and a check of the residual step of every spectrum (Step L1)."
+   ],
+   "concept": "",
+   "why": "A leaf spectrum of a graded leaf records the disease without sun, sky, soil or atmosphere and links leaf and canopy data; one plant per subplot keeps the work to one team per date while covering all 192 subplots."
+  },
+  "A5": {
+   "title": "Labels and the datasets",
+   "did": [
+    "Lv et al. (2023): Southern corn leaf blight; asymptomatic and symptomatic detection plus severity classes.",
+    "Chen et al. (2023): Tobacco viruses; binary (healthy/infected) and six-grade models.",
+    "Mandal et al. (2023): Rice blast; the same spectra used for classification of the ten severity levels and for regression of the 0–9 score; regression was more reliable because neighbouring classes overlapped.",
+    "Zhu et al. (2017): Tobacco mosaic virus; leaves of inoculated and healthy plants imaged 2, 4 and 6 days after inoculation, before visible symptoms appeared (about 5 days).",
+    "Tian et al. (2021): Rice leaf blast; at the asymptomatic stage, leaves that later showed stable lesions were labelled infected and leaves clean on all days healthy.",
+    "Pandey et al. (2013): A. candida isolates (including Delhi) at 18–20 °C: incubation period 4–9 days and latent period 9–12 days."
+   ],
+   "follow": [
+    "Lv et al. (2023): Detection task plus severity classes.",
+    "Chen et al. (2023): Task A and six-class Task B.",
+    "Mandal et al. (2023): Classification (Task B) and regression (Task C) on the same samples.",
+    "Zhu et al. (2017): Separate early-date samples of infected and healthy plants; here infection is confirmed by later symptoms.",
+    "Tian et al. (2021): Pre-symptomatic labels from the later status.",
+    "Pandey et al. (2013): Pustules from the 30 December inoculation are expected after the 9–12-day latent period, i.e. from the first post-symptomatic date (12 DAI)."
+   ],
+   "concept": "",
+   "why": "Each task answers a different question (is it diseased? how severe? what score?) and needs its own models and metrics."
+  },
+  "A6": {
+   "title": "Calendar and crop covariates and the weather record",
+   "did": [
+    "Rana et al. (2017): Phenology of mustard varieties (RCC-4, Kranti, Varuna) in Himachal Pradesh: growing degree days to flower initiation (492), 50% flowering (682) and pod initiation (742) for the 10 October sowing decreased with later sowing.",
+    "Zhang et al. (2014a): Wheat powdery mildew; a logistic regression forecast from meteorological factors alone compared with one that added two remotely sensed features; overall accuracy rose from 69% to 78%.",
+    "Chattopadhyay et al. (2011): White rust of Indian mustard at Bharatpur, New Delhi and Kangra: leaf severity favoured by > 40% afternoon RH, > 97% morning RH and 16–24 °C maximum temperature; staghead by 20–29 °C maximum temperature, aided by > 12 °C minimum temperature and > 97% morning RH; weather models were built across sowing dates, seasons and sites.",
+    "Blasch et al. (2023): Wheat rusts; detection by UAV changed with the crop growth stage."
+   ],
+   "follow": [
+    "Rana et al. (2017): Growth stage recorded on every date for each sowing, because stages are reached at different crop ages.",
+    "Zhang et al. (2014a): The idea of a sensor-free baseline against which the cameras are judged; here, within one season, the baseline uses calendar and crop information.",
+    "Chattopadhyay et al. (2011): The favourable-day limits (checked in the full text) describe the 2026-27 epidemic; their models needed several sowings, seasons and sites.",
+    "Blasch et al. (2023): Growth stage recorded as a covariate and for results by stage."
+   ],
+   "concept": "",
+   "why": "Severity rises with time and depends on variety and crop age, so a camera model can look accurate by learning the calendar; these covariates form the calendar and crop baseline of Steps 2.9, 3.5 and L8. Within one season and one site every subplot has the same weather on a date, so weather only codes the date and is not a model input."
+  },
+  "A7": {
+   "title": "Biochemical and biophysical parameters",
+   "did": [
+    "Mishra et al. (2009): White rust of Indian mustard; protein, total phenols, total, reducing and nonreducing sugars of inoculated leaves of six genotypes related to the disease index.",
+    "Calderón et al. (2013): Verticillium wilt of olive; airborne fluorescence, temperature and narrow-band indices related to disease severity and to field physiological measurements.",
+    "Zarco-Tejada et al. (2018): Xylella in olive; plant traits (pigments, fluorescence, temperature) retrieved from imagery changed before visible symptoms.",
+    "Baranowski et al. (2015): Oilseed rape (Brassica napus) leaves infected by Alternaria; hyperspectral and thermal responses.",
+    "Chatterjee et al. (2022): White rust of Indian mustard; biochemical changes in infected plants in relation to the pathogenic variability of the pathogen.",
+    "Yu et al. (2025): Rice sheath blight; ASD spectra measured with gas exchange (LI-6800) and chlorophyll fluorescence during infection; Pearson correlation picked eight physiological parameters that, with the spectral bands, gave 94% early detection."
+   ],
+   "follow": [
+    "Mishra et al. (2009): Biochemical parameters of infected vs healthy plants of the same host–pathogen system.",
+    "Calderón et al. (2013): Plant physiology measured to explain thermal and spectral signals.",
+    "Zarco-Tejada et al. (2018): Pigments and gas exchange explain pre-symptomatic signals (7 January).",
+    "Baranowski et al. (2015): Brassica leaf responses to a fungal disease.",
+    "Chatterjee et al. (2022): Recent biochemical study of the same host and disease.",
+    "Yu et al. (2025): Gas exchange and other physiology measured on the same plants as the spectra."
+   ],
+   "concept": "",
+   "why": "They show what white rust does to the plant and explain the camera responses (Activity 1.7); they are not model inputs."
+  },
+  "A8": {
+   "title": "Independent test data in farmers' fields (GPS and coloured flags)",
+   "did": [
+    "Ma et al. (2026): Rice blast in the field: diseased patches graded on the ground (levels 0–4) and marked with coloured flags (white = 1, yellow = 2, blue = 3, red = 4; healthy patches without a flag) and their positions recorded by GPS; the flags were found in the UAV hyperspectral images (DJI M600 PRO with a Gaisky-mini2-VN camera, 100 m, 1.26 cm, 400–1000 nm), a 3 × 3-pixel region beside each flag gave one labelled sample (2690 samples in 2023 and 2024); models built on 2023 data were tested on the independent 2024 data.",
+    "Yuan et al. (2025): Rice bacterial blight; UAV models carried to other areas and scales (UAV to satellite).",
+    "Liu et al. (2026a): Wheat powdery mildew; a disease index developed on the ground and applied to UAV images of other fields and dates.",
+    "Chattopadhyay et al. (2011): White rust field experiments at Bharatpur, New Delhi and Kangra with weather-based forecasting models."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same GPS + coloured-flag link between ground grades and UAV pixels; a sixth class colour is added for the six DI classes; the data are an independent test only.",
+    "Yuan et al. (2025): Transfer of UAV disease models to new fields.",
+    "Liu et al. (2026a): A model built in one setting applied to new fields.",
+    "Chattopadhyay et al. (2011): Bharatpur is an established white rust area."
+   ],
+   "concept": "",
+   "why": "A test on other fields under natural infection shows whether the models transfer. The flags make every graded patch visible in the UAV image, so the label and the pixels come from the same place."
+  },
+  "A9": {
+   "title": "Glasshouse pot study (summary; full method in Part N)",
+   "did": [
+    "Mishra et al. (2009): Potted seedlings of six Brassica juncea genotypes inoculated with 10-µL droplets of a zoosporangial suspension (1.44 × 105 mL−1); disease index at 14 and 21 days after inoculation.",
+    "Mahlein et al. (2013): Sugar-beet leaf diseases inoculated under controlled conditions; disease-specific indices from leaf spectra.",
+    "Baranowski et al. (2015): Oilseed rape leaves inoculated with Alternaria species under controlled conditions; hyperspectral and thermal imaging."
+   ],
+   "follow": [
+    "Mishra et al. (2009): Same droplet inoculation of potted plants and repeated disease-index scoring.",
+    "Mahlein et al. (2013): Leaf spectra under controlled inoculation.",
+    "Baranowski et al. (2015): Brassica leaves under controlled infection."
+   ],
+   "concept": "",
+   "why": "The main need of the pot experiment is that moisture can be maintained so that the disease is induced; controlled conditions also separate the disease response from field variation and support the field results."
+  },
+  "B1": {
+   "title": "Radiometric calibration",
+   "did": [
+    "Aasen et al. (2018): Review of UAV spectral remote sensing: sensor technology, measurement procedures, geometric processing and radiometric calibration, with good-practice procedures for data quality.",
+    "Ma et al. (2026): Rice blast; two-point (empirical line) reflectance calibration of the UAV hyperspectral images with calibration targets.",
+    "Guo et al. (2021): Wheat yellow rust; radiometric calibration of the UAV hyperspectral camera before every flight.",
+    "Yuan et al. (2025): Rice bacterial blight; a calibrated white panel placed on the ground before and after the flight for radiometric calibration.",
+    "Blasch et al. (2023): Wheat yellow and stem rust; multispectral images calibrated with the manufacturer's reflectance panel and the sunshine sensor of each flight.",
+    "Liu et al. (2024): Wheat powdery mildew; UAV multispectral images converted to reflectance with an empirical method and three target cloths."
+   ],
+   "follow": [
+    "Aasen et al. (2018): Panel-based calibration and quality checks follow these good-practice procedures.",
+    "Ma et al. (2026): Same empirical line calibration with panels.",
+    "Guo et al. (2021): Calibration on every flight date.",
+    "Yuan et al. (2025): Panels before and after the flight.",
+    "Blasch et al. (2023): Panel plus downwelling light sensor for the multispectral camera.",
+    "Liu et al. (2024): Empirical line calibration with reference targets."
+   ],
+   "concept": "",
+   "why": "Only calibrated values can be compared between dates, plots and cameras."
+  },
+  "B2": {
+   "title": "Orthomosaics and georeferencing",
+   "did": [
+    "Ma et al. (2026): Rice blast; lens distortion correction, reflectance calibration and mosaicking of the hyperspectral images before extracting samples.",
+    "Guo et al. (2021): Wheat yellow rust; georeferenced UAV hyperspectral mosaics of the field.",
+    "Liu et al. (2024): Wheat powdery mildew; multispectral and thermal images aligned and mosaicked in Photoscan (structure-from-motion) with ground control points (errors within 1 cm)."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same correction and mosaicking chain.",
+    "Guo et al. (2021): Georeferenced hyperspectral mosaics.",
+    "Liu et al. (2024): Structure-from-motion mosaics with the same ground control points."
+   ],
+   "concept": "",
+   "why": "Subplot ROIs (B7) must fall on the same ground on every date and in every camera."
+  },
+  "B3": {
+   "title": "Hyperspectral band subset (613 → 483 bands)",
+   "did": [
+    "Mandal et al. (2023): Rice blast; the 1351–1439, 1801–1949 and 2351–2500 nm regions removed because of noise from water absorption.",
+    "Ma et al. (2026): Rice blast; the noisy 400–450 nm region of the UAV hyperspectral camera was not used for analysis.",
+    "Feng et al. (2022): Wheat powdery mildew; noisy spectral regions removed before smoothing and indices."
+   ],
+   "follow": [
+    "Mandal et al. (2023): The same water-vapour and end regions removed (wider limits for sunlit UAV data).",
+    "Ma et al. (2026): Noisy regions excluded before the analysis.",
+    "Feng et al. (2022): Noisy regions removed first, smoothing next."
+   ],
+   "concept": "",
+   "why": "Under sunlight the water-vapour regions carry almost no signal and the ends of the detectors are noisy; noisy bands would distort smoothing, the first derivative and every band-pair search."
+  },
+  "B4": {
+   "title": "Savitzky–Golay smoothing",
+   "did": [
+    "Ma et al. (2026): Rice blast; Savitzky–Golay smoothing of the canopy spectra to reduce sensor noise.",
+    "Chen et al. (2023): Tobacco viruses; Savitzky–Golay smoothing with a second-order polynomial and a 5point window gave the best severity models.",
+    "Mandal et al. (2023): Rice blast; Savitzky–Golay filter to reduce random noise after removing noisy regions."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same filter.",
+    "Chen et al. (2023): Same window (5) and order (2).",
+    "Mandal et al. (2023): Smoothing after band removal."
+   ],
+   "concept": "",
+   "why": "Random sensor noise is amplified by the first derivative (Step C1); a short window removes noise without flattening the narrow red-edge features."
+  },
+  "B5": {
+   "title": "Projection and clipping to the field",
+   "did": [
+    "Liu et al. (2024): Wheat powdery mildew; multispectral and thermal images geographically corrected with the same ground control points and clipped to the plots.",
+    "Guo et al. (2021): Wheat yellow rust; georeferenced UAV hyperspectral mosaics clipped to the experimental plots."
+   ],
+   "follow": [
+    "Liu et al. (2024): One coordinate frame and plot clipping for all cameras.",
+    "Guo et al. (2021): Plot-level clipping of the mosaics."
+   ],
+   "concept": "",
+   "why": "One projection lets one set of plot and subplot polygons serve all dates and cameras; clipping removes roads, bunds and borders and reduces file size."
+  },
+  "B6": {
+   "title": "Co-registration to the hyperspectral image (no resampling)",
+   "did": [
+    "Aasen et al. (2018): Review of UAV spectral remote sensing (sensor technology, measurement procedures, data correction); snapshot systems record all bands at the same time, which has the advantage that no spatial co-registration needs to be carried out – images recorded separately must be co-registered.",
+    "Leinonen and Jones (2004): Thermal and visible images combined to estimate canopy temperature: the visible (red/NIR) image was warped onto the thermal image in ENVI with ground control points, a firstorder polynomial warp and nearest-neighbour resampling so that both had the same area and pixel size; supervised classification of the visible image separated sunlit leaves, shaded leaves and background; the classified leaf area was overlaid on the thermal image to compute canopy temperature without soil; the classification was checked against a grid of visually labelled sample pixels.",
+    "Fei et al. (2023): Wheat yield from UAV RGB, multispectral and thermal sensors: the ortho-mosaic of each sensor was segmented into the same 180 plot polygons (ArcMap 10.5), the plot edges were omitted, and the average of the extracted pixel values of each plot was used as the feature (ENVI 5.3).",
+    "Maimaitijiang et al. (2020): Soybean yield (method support): average pixel values of each spectral, structure, thermal and texture raster layer were computed at plot level with zonal statistics (Arcpy), after a binary soil/weed mask from an SVM classification of the multispectral mosaic.",
+    "Liu et al. (2024): Wheat powdery mildew; multispectral and thermal images aligned and geographically corrected with the same ground control points (errors within 1 cm); the stitched multispectral and thermal images were resampled to 1 cm and plot vectors drawn in ArcGIS to extract the plot means.",
+    "Zhang et al. (2020b): Seedling rapeseed; UAV multispectral images flown at real ground sampling distances of 1.35–11.61 cm compared with images resampled from 1.35 cm: resampled NDRE was similar to real NDRE at 2.61–5.73 cm (R² > 0.956, nRMSE < 4.09%) but differed at 11.61 cm (R² = 0.789, nRMSE 8.99%); conclusions from resampled images may not apply to real images."
+   ],
+   "follow": [
+    "Aasen et al. (2018): The four cameras record separately, so they are co-registered and checked with check points.",
+    "Leinonen and Jones (2004): First-order polynomial warp with GCPs and nearest neighbour; here each image keeps its own pixel size.",
+    "Fei et al. (2023): Same plot polygons on each camera's own mosaic; one mean per plot and camera.",
+    "Maimaitijiang et al. (2020): Zonal statistics of each camera layer at plot level; no common grid needed.",
+    "Liu et al. (2024): Same GCPs for all cameras; their resampling to one grid is the alternative not needed here.",
+    "Zhang et al. (2020b): Each camera is used at its real (native) resolution."
+   ],
+   "concept": "",
+   "why": "Fusion is done at subplot level (Step 2.2): each camera gives one value per feature per subplot, so the cameras need the same ground position, not the same pixel grid. Co-registration makes the subplot ROIs (B7) and the crop polygons (B11) fall on the same plants in every camera. Resampling is not needed and would interpolate measured values; texture changes with pixel size (Yue et al., 2019). Plot-level multisensor studies extracted the features of each sensor from its own orthomosaic with the same plot polygons (Fei et al., 2023; Maimaitijiang et al., 2020)."
+  },
+  "B7": {
+   "title": "Plot and subplot boundaries",
+   "did": [
+    "Liu et al. (2024): Wheat powdery mildew; one region of interest per plot used for every flight.",
+    "Ma et al. (2026): Rice blast; regions of interest delineated in ENVI 5.6 for the samples."
+   ],
+   "follow": [
+    "Liu et al. (2024): Fixed ROIs for all dates.",
+    "Ma et al. (2026): ROIs drawn in ENVI."
+   ],
+   "concept": "",
+   "why": "The subplot is the unit that carries the DI (Step A3); its ROI must exclude border rows and bunds."
+  },
+  "B8": {
+   "title": "Training regions of the cover classes",
+   "did": [
+    "Kruse et al. (1993): Spectral image processing system; the spectral angle mapper compares each pixel spectrum with reference spectra taken from the image or a library.",
+    "Calderón et al. (2013): Verticillium wilt of olive; pure tree-crown pixels separated from soil and shadow before extracting the crown spectra and temperatures."
+   ],
+   "follow": [
+    "Kruse et al. (1993): Reference spectra from image ROIs.",
+    "Calderón et al. (2013): Pure crop pixels separated from soil and shadow."
+   ],
+   "concept": "",
+   "why": "The spectral angle mapper needs one reference spectrum per class taken from the image itself; mustard flowers belong to the crop and are included in the mustard class."
+  },
+  "B9": {
+   "title": "Spectral angle mapper classification and NDVI",
+   "did": [
+    "Kruse et al. (1993): Spectral angle mapper: the angle between pixel and reference spectra, insensitive to illumination; a maximum angle threshold decides the class.",
+    "Rouse et al. (1974): Normalised difference vegetation index from red and near-infrared reflectance."
+   ],
+   "follow": [
+    "Kruse et al. (1993): SAM with a maximum angle.",
+    "Rouse et al. (1974): NDVI from R898 and R684."
+   ],
+   "concept": "",
+   "why": "SAM separates mustard from soil, shadow and grass by the shape of the spectrum, independent of brightness; NDVI adds a vegetation-vigour condition."
+  },
+  "B10": {
+   "title": "Hyperspectral crop mask",
+   "did": [
+    "Guo et al. (2021): Wheat yellow rust, UAV hyperspectral images; vegetation NDVI usually lies between 0.3 and 1.0, and after many attempts an NDVI threshold of 0.42 separated wheat pixels from soil before spectra and textures were extracted.",
+    "Calderón et al. (2013): Verticillium wilt of olive; automatic object-based crown detection separated pure olive crowns from sunlit and shaded soil in the hyperspectral, multispectral and thermal images; purecrown reflectance differed from the aggregated crown + soil reflectance.",
+    "Ma et al. (2026): Rice blast; the sample spectrum was the average reflectance of the rice pixels in each ROI.",
+    "Zhang et al. (2020a): Shadow detection and restoration in high-resolution hyperspectral images; shadowed pixels have spectra that differ from sunlit spectra of the same material and disturb classification."
+   ],
+   "follow": [
+    "Guo et al. (2021): NDVI threshold for the crop mask, set by testing on the images (0.6 for these mustard images).",
+    "Calderón et al. (2013): Pure crop pixels for spectra and temperature.",
+    "Ma et al. (2026): Crop pixels only in the subplot average.",
+    "Zhang et al. (2020a): Shadow pixels form their own class and are excluded from the crop mask."
+   ],
+   "concept": "",
+   "why": "Soil, shadow and grass between the rows change the subplot spectrum and temperature independently of disease; the same mask on all cameras keeps the fused features on the same ground."
+  },
+  "B10.1": {
+   "title": "Transfer of the hyperspectral crop mask to the RGB, multispectral and thermal images of the same date",
+   "did": [
+    "Leinonen and Jones (2004): Thermal and visible images combined to estimate canopy temperature: the visible (red/NIR) image was warped onto the thermal image in ENVI with ground control points, a firstorder polynomial warp and nearest-neighbour resampling so that both had the same area and pixel size; supervised classification of the visible image separated sunlit leaves, shaded leaves and background; the classified leaf area was overlaid on the thermal image to compute canopy temperature without soil; the classification was checked against a grid of visually labelled sample pixels.",
+    "Zhang et al. (2019a): Maize canopy temperature from UAV thermal and RGB images: two common ways to exclude soil – thresholding or co-registration; a canopy map from the RGB image (Otsu threshold of the red–green ratio index, 1.25 cm) was resampled to the 7.8-cm thermal grid by nearest neighbour; the extracted canopy temperature agreed with ground truth (R² 0.94, RMSE 0.7 °C); mixed pixels of the coarse thermal camera biased canopy temperature.",
+    "Fei et al. (2023): Wheat yield from UAV RGB, multispectral and thermal sensors: the ortho-mosaic of each sensor was segmented into the same 180 plot polygons with IDs (ArcMap 10.5); to minimise marginal effects the edge of each plot was omitted when the shapefile was created; the average of the extracted pixel values of each plot was the feature.",
+    "Maimaitijiang et al. (2020): Soybean yield (method support): a binary mask from an SVM classification of the multispectral mosaic excluded soil and weed pixels from all spectral, structure, thermal and texture features; average pixel values of each raster layer were computed at plot level with zonal statistics (Arcpy).",
+    "Aasen et al. (2018): Review of UAV spectroscopy; images recorded separately need spatial coregistration (snapshot systems avoid it).",
+    "Calderón et al. (2013): Verticillium wilt of olive; automatic object-based crown detection in the hyperspectral, multispectral and thermal images separated pure crowns from sunlit and shaded soil; purecrown temperature and reflectance were used because crown + soil values differ.",
+    "Woebbecke et al. (1995): Colour indices for separating plants from soil and residue in RGB images; the excess green index separated plants best.",
+    "Otsu (1979): Automatic threshold that maximises the between-class variance of a grey-level histogram.",
+    "Congalton (1991): Accuracy assessment of classified images with a confusion matrix, overall accuracy and kappa."
+   ],
+   "follow": [
+    "Leinonen and Jones (2004): The same transfer: the mask is made on the image that separates plants best (here the HS image) and laid over the thermal image after co-registration; the transferred mask is checked with sample pixels.",
+    "Zhang et al. (2019a): Mask from the finer image used on the coarse thermal image; mixed edge pixels removed by the inner buffer (or the crop-fraction limit).",
+    "Fei et al. (2023): Same polygons on each camera's own mosaic, with the edge left out (here the inner buffer).",
+    "Maimaitijiang et al. (2020): One crop mask for all cameras; zonal statistics of each camera layer.",
+    "Aasen et al. (2018): Transfer only after co-registration (Step B6).",
+    "Calderón et al. (2013): Soil and shadow removed from every camera before features are extracted.",
+    "Woebbecke et al. (1995): ExG mask as the RGB check of the transferred mask.",
+    "Otsu (1979): Threshold of the ExG image.",
+    "Congalton (1991): Agreement of the transferred and camera-native masks."
+   ],
+   "concept": "",
+   "why": "The HS mask is the most accurate one because SAM uses the whole spectrum and separates mustard (including flowers) from soil, shadow and grass; the RGB, MS and thermal cameras have too few bands to do this reliably (yellow flowers have low greenness; soil and dry leaves look alike in three bands; thermal has one band). One mask for all cameras keeps the fused features of a subplot on the same plants. The buffer is needed because the mask edge follows 2.2-cm HS steps, the images can be shifted by up to the co-registration RMSE, and a coarse pixel on the edge mixes crop and soil: mixed pixels bias canopy"
+  },
+  "B11": {
+   "title": "Crop polygons",
+   "did": [
+    "Fei et al. (2023): Wheat yield from UAV RGB, multispectral and thermal sensors: plot polygons with IDs created in ArcMap 10.5 and used on the mosaic of each sensor.",
+    "Maimaitijiang et al. (2020): Soybean yield (method support): soil and weed pixels removed with a binary mask and the raster layers summarised at plot level with zonal statistics (Arcpy).",
+    "Liu et al. (2024): Wheat powdery mildew; plot vectors drawn in ArcGIS to extract the spectral and canopy-temperature means of each plot."
+   ],
+   "follow": [
+    "Fei et al. (2023): Polygons made once in ArcMap and used for every camera.",
+    "Maimaitijiang et al. (2020): Crop area per plot used for the zonal statistics of every layer.",
+    "Liu et al. (2024): Crop area inside each plot."
+   ],
+   "concept": "",
+   "why": "Polygons have no pixel size, so the same crop area can be used in ENVI and ArcMap for all four cameras at their native resolution, and they give the crop area of each subplot."
+  },
+  "B12": {
+   "title": "SMACC endmembers (description and check only)",
+   "did": [
+    "Gruninger et al. (2004): SMACC: sequential maximum angle convex cone algorithm that finds endmembers and their abundances from the image.",
+    "Kruse et al. (1993): Spectral angle between spectra as the similarity measure."
+   ],
+   "follow": [
+    "Gruninger et al. (2004): SMACC endmembers in ENVI.",
+    "Kruse et al. (1993): Endmember spectra compared with the SAM reference spectra."
+   ],
+   "concept": "",
+   "why": "Endmembers show the purest healthy, diseased, flower and soil spectra and reveal mask errors; they are not used as the sample spectrum, because one endmember per subplot is not the average signal that the DI describes."
+  },
+  "B13": {
+   "title": "Subplot spectrum: mean of the crop-mask pixels",
+   "did": [
+    "Ma et al. (2026): Rice blast; the average reflectance of the rice pixels in each ROI was the sample spectrum.",
+    "Liu et al. (2024): Wheat powdery mildew; the mean of all pixels in each plot ROI used as plot features.",
+    "Guo et al. (2021): Wheat yellow rust; mean canopy spectra of plots after removing soil pixels, related to the disease index."
+   ],
+   "follow": [
+    "Ma et al. (2026): Mean of the crop pixels as the sample spectrum.",
+    "Liu et al. (2024): Mean of the pixels as the field-level sample.",
+    "Guo et al. (2021): Crop-pixel means as samples."
+   ],
+   "concept": "",
+   "why": "The subplot is the unit of the DI; averaging the crop pixels gives one sample per subplot-date and reduces noise; flowers and stagheads are part of the infected crop, and growth stage is in the baseline (Step 2.9)."
+  },
+  "C1": {
+   "title": "Hyperspectral bands, first derivative and red-edge parameters",
+   "did": [
+    "Yu et al. (2021): Pine wilt disease; red-edge parameters were the best features for the early stage from UAV hyperspectral data.",
+    "Zhang et al. (2012): Wheat powdery mildew; derivative features (amplitude, position and area of the red edge) among the spectral features.",
+    "Lv et al. (2023): Southern corn leaf blight; first-order spectral derivatives at every band were one of four spectral enhancement features; combining them with bands and indices improved accuracy by about 1– 2%.",
+    "Ma et al. (2026): Rice blast; reflectance bands as the first feature group.",
+    "Demetriades-Shah et al. (1990): High-resolution derivative spectra in remote sensing: derivatives suppress background and illumination effects and resolve overlapping absorption features.",
+    "Mandal et al. (2022): Rice blast; the amplitude of the red-edge first-derivative peak fell as severity increased."
+   ],
+   "follow": [
+    "Yu et al. (2021): Red-edge parameters as features.",
+    "Zhang et al. (2012): Same three red-edge parameters.",
+    "Lv et al. (2023): First derivative at every band.",
+    "Ma et al. (2026): Reflectance bands as a feature group.",
+    "Demetriades-Shah et al. (1990): First derivative kept beside reflectance.",
+    "Mandal et al. (2022): Red-edge amplitude as a feature."
+   ],
+   "concept": "",
+   "why": "The derivative removes brightness offsets and sharpens the red edge; chlorophyll loss moves the red edge to shorter wavelengths."
+  },
+  "C1.1": {
+   "title": "Continuum removal and absorption-feature parameters (hyperspectral camera)",
+   "did": [
+    "Shukla et al. (2023): Alternaria blight of mustard (Bharatpur, 2016-17 and 2017-18); ASD FieldSpec 4 leaf spectra of severity grades 0–4; noisy regions removed and Savitzky–Golay smoothing; sensitivity analysis (correlation of reflectance, first and second derivatives with the grade, r > 0.65) and continuum removal (convex hull through the local maxima, end bands = 1) used side by side to select sensitive regions; continuum-removed spectra differed between grades in 400–560, 561–750, 750–760, 930–1100 and 1110–1350 nm, with sensitive bands at 424, 712 and 757 nm; both methods gave nearly the same regions.",
+    "Kokaly and Clark (1999): Leaf biochemistry from dried-leaf spectra: continuum removed over absorption features (around 1730, 2100 and 2300 nm), band depth BD = 1 − R/R c normalised by the depth at the band centre, and related to nitrogen, lignin and cellulose by stepwise regression."
+   ],
+   "follow": [
+    "Shukla et al. (2023): Continuum removal by convex hull, CR spectra by severity and sensitive regions; same regions where the UAV bands allow.",
+    "Kokaly and Clark (1999): Band depth from the continuum-removed spectrum; area and depth of each feature as parameters."
+   ],
+   "concept": "",
+   "why": "Continuum removal puts every absorption feature on a common baseline (0–1), so pigment and water absorptions can be compared between dates, plots and severity classes independently of overall brightness; in mustard it selected nearly the same Alternaria-sensitive regions as the correlation of reflectance and derivatives (Shukla et al., 2023)."
+  },
+  "C2": {
+   "title": "Published vegetation and disease indices",
+   "did": [
+    "Ma et al. (2026): Rice blast; common vegetation indices (PSSRb, SR, GNDVI, RVI, RVSI, WBI and others) computed from UAV spectra.",
+    "Mandal et al. (2023): Rice blast; 26 published indices evaluated and two new blast indices (RBI, NDBI).",
+    "Mahlein et al. (2013): Sugar-beet diseases; the Healthy Index and disease-specific indices.",
+    "Apan et al. (2004): Sugarcane orange rust; disease–water stress indices (DWSI) from Hyperion.",
+    "Das et al. (2015): Rice bacterial leaf blight; PSRI and PSSRb from ground hyperspectral data.",
+    "Kundu et al. (2021): Potato late blight; field hyperspectral observations; the disease–water stress index correlated with severity (r ≈ −0.84)."
+   ],
+   "follow": [
+    "Ma et al. (2026): All indices of Ma et al. are in the list.",
+    "Mandal et al. (2023): RBI and NDBI included.",
+    "Mahlein et al. (2013): HI included.",
+    "Apan et al. (2004): DWSI-1 to DWSI-5 included.",
+    "Das et al. (2015): PSRI and PSSR included.",
+    "Kundu et al. (2021): DWSI indices included for a foliar disease."
+   ],
+   "concept": "",
+   "why": "Indices summarise pigments, structure, water and disease effects and can be compared with other studies and sensors."
+  },
+  "C3": {
+   "title": "Hyperspectral texture",
+   "did": [
+    "Wijayanto et al. (2024): Rice bacterial leaf blight from drone data: a normalised difference texture index from Haralick (GLCM) features with thermal data; random forest with texture and vegetation indices reached 0.984 accuracy, better than spectral indices alone.",
+    "Ma et al. (2026): Rice blast; GLCM texture (3 × 3 window, distance 1, four directions, 64 grey levels, 8 measures) of principal-component images (PC2-Mea, PC3-Mea …).",
+    "Guo et al. (2021): Wheat yellow rust; texture of principal-component images combined with vegetation indices.",
+    "Liu et al. (2020): Wheat Fusarium head blight; bands, indices and texture as feature groups from UAV hyperspectral images.",
+    "Yue et al. (2019): Winter-wheat above-ground biomass from UAV RGB textures computed at 1–30 cm ground resolution: textures depend on the image ground resolution and on canopy cover; VAR, CON, DIS, EN and DR were positively correlated with biomass at 1–5 cm but negatively at 15–30 cm, so textures from images of different resolution or window size need special consideration."
+   ],
+   "follow": [
+    "Wijayanto et al. (2024): GLCM texture as a separate feature group beside the indices.",
+    "Ma et al. (2026): Same window, directions, grey levels and measures.",
+    "Guo et al. (2021): Texture of PCA images.",
+    "Liu et al. (2020): Texture as a separate feature group.",
+    "Yue et al. (2019): Texture of each camera at its own fixed resolution; never mixed across resolutions."
+   ],
+   "concept": "",
+   "why": "Pustules and chlorotic patches make the canopy uneven; spectra do not record this spatial pattern."
+  },
+  "C4": {
+   "title": "Multispectral and red–green–blue camera features",
+   "did": [
+    "Su et al. (2018): Wheat yellow rust from a five-band MicaSense RedEdge camera on a UAV (16–24 m, 1– 1.5 cm pixels) in plots inoculated with different inoculum levels; bands and spectral vegetation indices selected and classified with random forest.",
+    "Liu et al. (2024): Wheat powdery mildew; band reflectance, nine vegetation indices (NDRE, PSRI, NDVI, SAVI, MCARI, MTCI, GNDVI, OSAVI, MSR) and eight GLCM textures of each of the five multispectral bands, combined into three-band texture combination indices.",
+    "Maimaitijiang et al. (2020): Soybean yield (method support); UAV RGB, multispectral and thermal images gave spectral, structure, thermal and GLCM texture (8 measures) features, kept by modality.",
+    "Blasch et al. (2023): Wheat yellow and stem rust; multispectral and very-high-resolution indices from UAV and satellite.",
+    "Feng et al. (2022): Wheat powdery mildew; texture features of RGB and thermal infrared images fused with hyperspectral vegetation indices.",
+    "Nguyen et al. (2023): Spring wheat yellow rust; CRI2, SAVI2 and GLCM contrast from multispectral UAV images were the features most correlated with the disease.",
+    "Zhang et al. (2020b): Seedling rapeseed; real UAV multispectral images at 1.35–11.61 cm ground sampling distance: NDRE resampled from 1.35 cm was similar to real NDRE at 2.61–5.73 cm (R² > 0.956, nRMSE < 4.09%) but not at 11.61 cm; NDRE×plant height at about 2.61 cm was recommended, and 1.35cm images took about three times as long to collect and process.",
+    "Yue et al. (2019): Winter-wheat biomass; UAV RGB textures depend on the image ground resolution (1– 30 cm) and canopy cover; the sign of the texture–biomass correlation changed between 10 and 15 cm."
+   ],
+   "follow": [
+    "Su et al. (2018): Same multispectral camera; band and index features of the MS camera.",
+    "Liu et al. (2024): Same MS indices and GLCM measures.",
+    "Maimaitijiang et al. (2020): Features of each camera kept as their own groups.",
+    "Blasch et al. (2023): MS indices for rust detection.",
+    "Feng et al. (2022): RGB texture features.",
+    "Nguyen et al. (2023): Multispectral indices plus texture.",
+    "Zhang et al. (2020b): MS indices computed from the real (native) about-2-cm images.",
+    "Yue et al. (2019): RGB and MS textures at native resolution, compared only within each camera."
+   ],
+   "concept": "",
+   "why": "The cheaper cameras need their own features so that their value can be compared with the HS camera."
+  },
+  "C5": {
+   "title": "Thermal features",
+   "did": [
+    "Fei et al. (2023): Wheat yield from UAV RGB, multispectral and thermal sensors; GLCM texture computed from the thermal canopy-temperature image as well as from multispectral bands and crop height.",
+    "Calderón et al. (2014): Downy mildew of opium poppy; canopy temperature and canopy minus air temperature from UAV thermal images detected infected plants.",
+    "Feng et al. (2022): Wheat powdery mildew; thermal infrared temperature parameters as a separate data source in fusion with spectral indices and texture.",
+    "Liu et al. (2024): Wheat powdery mildew; canopy temperature from UAV thermal images analysed with spectral and texture features to estimate the disease index.",
+    "Oerke et al. (2006): Cucumber downy mildew; the maximum temperature difference within a leaf increased during pathogenesis and was related to severity, but air temperature and humidity also changed leaf temperature.",
+    "Maimaitijiang et al. (2020): Soybean yield (method support); NRCT from the UAV thermal camera with the lowest and highest temperature of the field on the flight date.",
+    "Zhang et al. (2019a): Maize canopy temperature from UAV thermal (7.8 cm) and RGB images; mixed canopy–soil pixels of the coarse thermal camera biased canopy temperature, and soil was excluded with a canopy map from the finer RGB image."
+   ],
+   "follow": [
+    "Fei et al. (2023): GLCM texture of the temperature image.",
+    "Calderón et al. (2014): Canopy temperature and its normalised form.",
+    "Feng et al. (2022): Thermal features as a fusion group.",
+    "Liu et al. (2024): Canopy temperature added to optical features.",
+    "Oerke et al. (2006): MTD as a thermal feature; temperatures normalised for air temperature and by healthy plots.",
+    "Maimaitijiang et al. (2020): NRCT scaled within the image of each date.",
+    "Zhang et al. (2019a): Only thermal pixels wholly inside the crop polygons are used (inner buffer of one thermal pixel)."
+   ],
+   "concept": "",
+   "why": "Infection changes transpiration and leaf temperature."
+  },
+  "C6": {
+   "title": "Feature table of each camera",
+   "did": [
+    "Feng et al. (2022): Wheat powdery mildew; vegetation indices, temperature parameters and texture features of each sample combined for modelling.",
+    "Liu et al. (2024): Wheat powdery mildew; multi-feature table (spectral, texture, thermal) per plot."
+   ],
+   "follow": [
+    "Feng et al. (2022): One feature table per camera for fusion.",
+    "Liu et al. (2024): Same organisation of feature groups."
+   ],
+   "concept": "",
+   "why": "Sensor sets are then simple joins of camera tables by subplot and date."
+  },
+  "D1": {
+   "title": "The 7:3 split by whole plots",
+   "did": [
+    "Ma et al. (2026): Rice blast; samples divided by stratified sampling into training and test sets at 7:3, with 10% of the training set as validation; features selected and models trained on the 2023 data and tested on an independent 2024 data set.",
+    "Mandal et al. (2023): Rice blast; the 600 canopy spectra divided into two-thirds for calibration of all models and one-third for validation.",
+    "Cross et al. (2024): Wheat stripe rust; random-forest severity models on leaf and canopy reflectance checked on a random 20% hold-out, repeated 200 times.",
+    "Bijlwan et al. (2025): Wheat yellow rust and powdery mildew; data split into 70% training and 30% testing sets."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same 7:3 proportion and stratification; whole plots are assigned instead of single samples, as the cross-year test of Ma et al. kept test data independent.",
+    "Mandal et al. (2023): A hold-out of about one third, with all modelling on the training part.",
+    "Cross et al. (2024): A hold-out test set kept apart from training, as in recent disease spectroscopy.",
+    "Bijlwan et al. (2025): Same 70:30 proportion."
+   ],
+   "concept": "",
+   "why": "The test plots must be fixed before any step learns from the data; whole plots are kept together because subplots and leaves of one plot share soil, crop and inoculum, and a test on new plots is what the model will face."
+  },
+  "D2": {
+   "title": "Validation inside the training plots",
+   "did": [
+    "Ma et al. (2026): Rice blast; 10% of the training set as validation; the model with the highest validation accuracy was kept and then tested once.",
+    "Tian et al. (2021): Rice leaf blast; SFFS wrapped around LDA, k-NN and SVM with 4-fold cross-validation repeated 100 times.",
+    "Lv et al. (2023): Southern corn leaf blight; RELIEF-F, SFFS and an SVM evaluated with 4-fold crossvalidation repeated 100 times.",
+    "Bijlwan et al. (2025): Wheat yellow rust and powdery mildew; 3-fold cross-validation inside the 70% training set for hyper-parameter tuning.",
+    "Hastie et al. (2009): Elements of Statistical Learning, Section 7.2: with enough data, divide into training, validation and test parts, typically 50%, 25% and 25%; the validation part chooses the model and the test part assesses it once."
+   ],
+   "follow": [
+    "Ma et al. (2026): Validation inside the training part, test used once – but by whole plots.",
+    "Tian et al. (2021): k-fold cross-validation inside the training data for the ML models.",
+    "Lv et al. (2023): Cross-validated SFFS and tuning; here GroupKFold(3) by plot.",
+    "Bijlwan et al. (2025): Three inner folds for tuning, here grouped by plot.",
+    "Hastie et al. (2009): Fitting : validation = 2 : 1 inside the training plots (22 : 11 plots), test plots used once."
+   ],
+   "concept": "",
+   "why": "A model must be tuned on data it is not tested on; tuning on the test plots would make the test accuracy optimistic."
+  },
+  "D3": {
+   "title": "z-score of every feature, once, at the beginning (one normalisation scheme for the whole analysis)",
+   "did": [
+    "Feng et al. (2020): Rice leaf diseases from multisource spectra (visible–near-infrared, mid-infrared and laser-induced breakdown spectroscopy): the spectra of the different sensors were rescaled by z-score (StandardScaler fitted on the training set and applied unchanged to the validation and test sets) before fusion; the joined spectra and their PCA features were then modelled with SVM and logistic regression.",
+    "Huang et al. (2020): Wheat Fusarium head blight severity from image and spectral feature fusion: spectral, colour and texture feature values were standardised before they were fused and modelled.",
+    "Shafiee et al. (2021): Wheat yield from UAV multispectral bands and indices (method support): z-score (mean 0, variance 1) applied once as pre-processing, before sequential forward selection and SVR on the 70% training set.",
+    "Bijlwan et al. (2025): Crop disease severity from weather: inputs centred and scaled after the 70:30 split with the training-part constants; random forest used without scaling; variables z-scored before principal component analysis.",
+    "Nguyen et al. (2023): Wheat yellow rust from multispectral UAV images: vegetation indices with different ranges were re-scaled (standard or min–max scaling) in the pipeline before dimension reduction and the models.",
+    "Nguyen et al. (2021): Grapevine vein-clearing virus from hyperspectral images: the data were scaled before feature selection and modelling.",
+    "Yu et al. (2025): Rice sheath blight, dual-branch multimodal model of spectral and physiological signatures: the spectral data were min–max normalised during pre-processing (with Savitzky–Golay smoothing and MSC) before the model.",
+    "Patil and Kumar (2022): Rice-Fusion: continuous sensor features min–max normalised and image pixels scaled to 0–1 before the multimodal fusion network.",
+    "Hastie et al. (2009): Elements of Statistical Learning, Section 7.10.2: unsupervised pre-processing that does not use the labels may be done before the cross-validation folds; any step that uses the labels must be repeated inside the folds.",
+    "Feng et al. (2022): Wheat powdery mildew; CTD = CT − AT, CTR = CT/AT and NRCT = (CT − CTmin)/(CTmax − CTmin) computed to remove the effect of air temperature on canopy temperature."
+   ],
+   "follow": [
+    "Feng et al. (2020): One z-score fitted on the training plots, applied to all plots, before the cameras are joined and modelled.",
+    "Huang et al. (2020): Features of different types put on one scale before fusion.",
+    "Shafiee et al. (2021): z-score before SFFS and SVM/SVR.",
+    "Bijlwan et al. (2025): One z-score with training-part constants; random forest unaffected; PCA on zscored variables.",
+    "Nguyen et al. (2023): Indices of different ranges scaled before reduction and models.",
+    "Nguyen et al. (2021): Scaling before selection and modelling.",
+    "Yu et al. (2025): Scaling done once in pre-processing (min–max form).",
+    "Patil and Kumar (2022): Scaling done once before fusion (min–max form).",
+    "Hastie et al. (2009): One unsupervised z-score before all folds; label-using selection stays inside the training plots and folds.",
+    "Feng et al. (2022): Thermal normalisation by formula (layer 2, Step C5)."
+   ],
+   "concept": "",
+   "why": "Features of different cameras and types have very different units and ranges (reflectance 0–1, first derivative about 100 times smaller, temperature in °C, texture contrast in tens or hundreds), and PLS (inside CARS), PCA, SVM/SVR, k-NN and the networks are sensitive to these ranges. One z-score at the beginning puts every feature on the same scale for every step, so the feature selection, the joining (fusion) of the cameras and the models all see the same values. The z-score uses no labels, so one set of trainingplot constants can serve all inner folds (Hastie et al., 2009, Section 7.10.2), and the test plots never contribute to it (Step D5). The disease and fusion studies in the table below scaled their features once, before selection, fusion and modelling."
+  },
+  "D4": {
+   "title": "Class balance",
+   "did": [
+    "Ma et al. (2026): Rice blast; cross-entropy loss with label smoothing 0.01 for DT-EDNet and the comparison networks.",
+    "Abdulridha et al. (2023): Wheat stem rust; four severity classes and mild vs healthy with unequal class sizes classified with QDA, random forest, decision tree and SVM."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same loss settings for the networks.",
+    "Abdulridha et al. (2023): Unequal severity classes handled in the classifiers."
+   ],
+   "concept": "",
+   "why": "Healthy and severe classes have unequal numbers of samples; balanced weights stop the models from ignoring rare classes."
+  },
+  "D5": {
+   "title": "Leakage rules",
+   "did": [
+    "Ma et al. (2026): Rice blast; feature selection and model training on the 2023 data; evaluation on the independent 2024 data.",
+    "Mandal et al. (2023): Rice blast; all selection and calibration on the calibration set; validation set kept apart."
+   ],
+   "follow": [
+    "Ma et al. (2026): Features selected on the training plots only and used unchanged by the models.",
+    "Mandal et al. (2023): Test plots kept apart from all selection."
+   ],
+   "concept": "",
+   "why": "These rules make the test accuracy an honest estimate for new plots."
+  },
+  "1.1.1": {
+   "title": "Mean spectra and curves by disease index class",
+   "did": [
+    "Ma et al. (2026): Rice blast; mean canopy spectra of each severity level after smoothing; the red edge (680–800 nm) and near-infrared separated the levels best.",
+    "Mahlein et al. (2013): Sugar-beet diseases; spectral signatures of each disease and severity.",
+    "Guo et al. (2021): Wheat yellow rust; canopy spectra of plots with different disease index.",
+    "Mandal et al. (2023): Rice blast; canopy spectra of each 0–9 severity level and the difference of each level from healthy plants; the red (about 690 nm) and near-infrared (800–1100 nm) regions differed most.",
+    "Bohnenkamp et al. (2021): Wheat foliar diseases; hyperspectral library from infection to symptoms with spectral turning points confirmed by histology."
+   ],
+   "follow": [
+    "Ma et al. (2026): Mean spectra by severity class from UAV hyperspectral data.",
+    "Mahlein et al. (2013): Class-wise spectral signatures.",
+    "Guo et al. (2021): Canopy spectra by severity from a UAV.",
+    "Mandal et al. (2023): Mean curves and difference from class 0.",
+    "Bohnenkamp et al. (2021): Spectral signatures described stage by stage and class by class."
+   ],
+   "concept": "",
+   "why": "The first, model-free evidence of where and in which direction white rust changes the signal; it guides the reading of every selected feature."
+  },
+  "1.1.2": {
+   "title": "Correlation of each feature with the disease index",
+   "did": [
+    "Zhang et al. (2012): Wheat powdery mildew; correlation coefficient of each of 32 leaf spectral features with the disease index (higher |r| = more sensitive) and t-tests between damage levels.",
+    "Ma et al. (2026): Rice blast; correlation of vegetation indices and texture features with severity.",
+    "Guo et al. (2021): Wheat yellow rust; correlation of indices and texture with the disease index."
+   ],
+   "follow": [
+    "Zhang et al. (2012): Univariate correlation of every feature with the DI.",
+    "Ma et al. (2026): Correlation of indices and texture with severity.",
+    "Guo et al. (2021): Same analysis on UAV features."
+   ],
+   "concept": "",
+   "why": "Shows the strength and sign of the relation at every wavelength and for every feature."
+  },
+  "1.1.3": {
+   "title": "Response by variety, sowing date, growth stage and days after inoculation (weather described)",
+   "did": [
+    "Blasch et al. (2023): Wheat rusts; UAV detection depended on the crop growth stage.",
+    "Liu et al. (2024): Wheat powdery mildew; spectral, texture and canopy-temperature features compared between healthy and infected plots at early, middle and late infection stages (Zadoks stage recorded).",
+    "Chattopadhyay et al. (2011): White rust of mustard; disease development related to weather in different sowings.",
+    "Zhang et al. (2022): Rice leaf blast severity classified separately at the jointing, booting and heading stages."
+   ],
+   "follow": [
+    "Blasch et al. (2023): Results by growth stage.",
+    "Liu et al. (2024): Responses reported by stage.",
+    "Chattopadhyay et al. (2011): DI related to weather and sowing date.",
+    "Zhang et al. (2022): Results reported within each growth stage."
+   ],
+   "concept": "",
+   "why": "Growth stage (especially flowering) and date change the canopy signal independently of disease; the disease signal must hold within each stratum. Weather is the same for all plots on one date, so it is described, not used as a separate stratum or model input."
+  },
+  "1.1.4": {
+   "title": "Continuum-removed spectra by disease index class and sensitive regions",
+   "did": [
+    "Shukla et al. (2023): Alternaria blight of mustard (Bharatpur, 2016-17 and 2017-18); ASD FieldSpec 4 leaf spectra of severity grades 0–4; noisy regions removed and Savitzky–Golay smoothing; sensitivity analysis (correlation of reflectance, first and second derivatives with the grade, r > 0.65) and continuum removal (convex hull through the local maxima, end bands = 1) used side by side to select sensitive regions; continuum-removed spectra differed between grades in 400–560, 561–750, 750–760, 930–1100 and 1110–1350 nm, with sensitive bands at 424, 712 and 757 nm; both methods gave nearly the same regions.",
+    "Kokaly and Clark (1999): Continuum-removed band depth over absorption features related to leaf chemistry."
+   ],
+   "follow": [
+    "Shukla et al. (2023): Same CR curves by severity, the same r > 0.65 rule and the same comparison of regions from R, FD and CR.",
+    "Kokaly and Clark (1999): Band depth as the measure of each absorption feature."
+   ],
+   "concept": "",
+   "why": "Shows which absorption features white rust deepens or flattens, and whether continuum removal and the correlation of reflectance and derivatives point to the same regions (as found for Alternaria blight of mustard)."
+  },
+  "1.2.1": {
+   "title": "Effective wavelength ranges from normalised difference spectral index and ratio spectral index maps",
+   "did": [
+    "Ma et al. (2026): Rice blast; R² contour maps of NDSI and RSI with severity (450–1000 nm, reduced sampling); effective ranges were the regions where R² of both indices exceeded 0.5 (455–503, 520–661 and 702–1000 nm).",
+    "Tian et al. (2021): Rice leaf blast; kept the top 5% of features by separability when choosing diseasesensitive features.",
+    "Mandal et al. (2023): Rice blast; R² contour maps of ratio and normalised-difference indices of all band pairs (350–2500 nm) against the blast score, first with reduced spectral sampling and then refined at 1-nm intervals in the sensitive regions, drawn on the two-thirds calibration data only.",
+    "Huang et al. (2014): Winter wheat diseases (powdery mildew, yellow rust) and aphids: the most and least relevant wavelengths were found with RELIEF-F on leaf spectra, normalised wavelength differences were formed from all their combinations, and new indices combined a single band with a normalised difference of two bands."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same maps, indices and 0.5 threshold.",
+    "Tian et al. (2021): Top-5% fall-back if no pair reaches 0.5.",
+    "Mandal et al. (2023): Band-pair R² maps on the training data only, with reduced sampling.",
+    "Huang et al. (2014): Search over band combinations before building the disease indices."
+   ],
+   "concept": "",
+   "why": "The maps show which band combinations follow the disease and restrict SHAP-CARS to informative regions."
+  },
+  "1.2.2": {
+   "title": "Optimal wavelengths by Shapley additive explanations and competitive adaptive reweighted sampling",
+   "did": [
+    "Ma et al. (2026): Rice blast; SHAP-CARS – an ensemble model ranked the bands by mean |SHAP|, MCCV chose the PLS components, CARS eliminated redundant variables over many iterations, and the subset was fixed by validation performance; 12 key wavelengths were kept.",
+    "Tian et al. (2021): Rice leaf blast; reflectance bands, 97 indices and wavelet features screened by their single-threshold separability of infected and healthy leaves on each day; the top 5% kept and only one representative feature per common region retained before modelling.",
+    "Bijlwan et al. (2025): Crop disease severity models; inputs of the artificial neural network centred and scaled, random forest used without scaling."
+   ],
+   "follow": [
+    "Ma et al. (2026): The three stages in the same order.",
+    "Tian et al. (2021): Band selection before the models.",
+    "Bijlwan et al. (2025): PLS/CARS on the z-scored table of Step D3; the random forest SHAP ranking is unaffected by the scaling."
+   ],
+   "concept": "",
+   "why": "Hundreds of correlated bands cannot be given directly to a model; SHAP removes uninformative bands, then CARS removes redundant ones."
+  },
+  "1.3.1": {
+   "title": "Best normalised difference spectral index and ratio spectral index",
+   "did": [
+    "Ma et al. (2026): Rice blast; best NDSI and RSI from the band-pair maps.",
+    "Mandal et al. (2023): Rice blast; new ratio and normalised-difference blast indices RBI = R1148/R1301 and NDBI (R1148, R1301) from the highest-R² band pair (R² 0.85 and 0.86)."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same indices.",
+    "Mandal et al. (2023): Best two-band combination as a new index."
+   ],
+   "concept": "",
+   "why": "The best two-band indices are simple, data-driven white rust indices."
+  },
+  "1.3.2": {
+   "title": "White Rust Index",
+   "did": [
+    "Mahlein et al. (2013): Sugar-beet diseases; each spectral disease index = a normalised difference of two wavelengths at least 50 nm apart plus a weighted single wavelength (weights −1, −0.5, 0, 0.5, 1); spectral resolution reduced to 6 nm; the best 25% of RELIEF-F-weighted wavelengths and differences searched exhaustively; balanced accuracy with an optimised threshold.",
+    "Zheng et al. (2018): Wheat yellow rust; a new three-band index for Sentinel-2.",
+    "Liu et al. (2026a): Wheat powdery mildew; a specific vegetation index developed on the ground and used from UAV."
+   ],
+   "follow": [
+    "Mahlein et al. (2013): Same form, 6-nm steps, 50-nm rule, weights and balanced accuracy.",
+    "Zheng et al. (2018): Three-band disease index.",
+    "Liu et al. (2026a): A disease-specific index for field use."
+   ],
+   "concept": "",
+   "why": "A third band can correct an effect that a two-band index cannot; the index is specific to white rust and can be carried to cheaper sensors."
+  },
+  "1.3.3": {
+   "title": "Two-band indices of the multispectral camera",
+   "did": [
+    "Ma et al. (2026): Rice blast; normalised difference indices from band pairs.",
+    "Liu et al. (2024): Wheat powdery mildew; red-edge multispectral indices for severity."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same index form.",
+    "Liu et al. (2024): MS two-band indices."
+   ],
+   "concept": "",
+   "why": "Gives the cheaper camera its own data-driven index."
+  },
+  "1.4.1": {
+   "title": "Redundancy filter of the indices",
+   "did": [
+    "Lin et al. (2024): Early detection of rice sheath blight from ASD FieldSpec 3 canopy spectra (5–7 days after inoculation): key wavelengths and vegetation indices kept by random-forest recursive feature elimination were ranked by their Jeffries–Matusita distance between healthy and diseased samples; the top feature was kept and every feature with Pearson r > 0.9 to it was removed, and this was repeated until no feature was left.",
+    "Anderegg et al. (2019): Septoria tritici blotch of wheat, ASD canopy spectra over the season: redundant spectral vegetation indices removed by pairwise Pearson correlation of their temporal-dynamics parameters – maximum r = 0.9 for change parameters and r = 0.95 for key time-points (more collinear); of a redundant pair one index was kept, preferring narrow-band, physiologically interpretable and wheatspecific indices.",
+    "Ruan et al. (2022): Wheat stripe rust predicted from Sentinel-2 phenology-based vegetation indices and meteorological features: candidate features screened by an independent t-test (p < 0.001) and then features correlated with each other at |R| > 0.9 removed (applied to the meteorological features).",
+    "Ma et al. (2026): Rice blast; correlation analysis among vegetation indices showed that PSSRb, SR, RNDVI and FRI3 were strongly correlated (redundant) while WBI and others carried different information.",
+    "Lv et al. (2023): Southern corn leaf blight; features sensitive in two experiments were merged when they lay within 10 nm of each other, giving one pool before SFFS.",
+    "Nitu et al. (2025): Ten vegetation indices (NDVI, DVI, SAVI, VARI, GNDVI, ARVI, EVI, GEMI, GARI, LAI) compared on PRISMA hyperspectral satellite images with Pearson and Spearman correlation, Euclidean distance and image similarity (SSIM) by land-cover zone, and tested as features for crop classification (RF, MLP, SVM, GBM) on UAV hyperspectral data; NDVI and GNDVI correlated above 0.95 in crop areas; no universal threshold exists, and coefficients above 0.9 were taken as strong redundancy, 0.6–0.9 as partial similarity and below 0.6 as distinct."
+   ],
+   "follow": [
+    "Lin et al. (2024): Same greedy correlation step with r > 0.9 on wavelengths and indices of a crop disease; relevance by |r| with the DI (Tasks B, C) or JM distance (Task A, as Lin et al.).",
+    "Anderegg et al. (2019): Pairwise correlation filter among vegetation indices in a crop disease study, with 0.9 as one of its limits.",
+    "Ruan et al. (2022): Same |r| > 0.9 rule between features in a crop disease study.",
+    "Ma et al. (2026): Correlation among indices to remove redundancy.",
+    "Lv et al. (2023): Near-duplicate features merged before selection.",
+    "Nitu et al. (2025): Same statistics (Pearson and Spearman between indices) and the same 0.9 cut-off for redundancy."
+   ],
+   "concept": "",
+   "why": "Many indices are near-copies (NDVI family, simple ratios); ReliefF ranks are unreliable among nearidentical features."
+  },
+  "1.4.2": {
+   "title": "Relief-F ranking of the indices",
+   "did": [
+    "Ma et al. (2026): Rice blast; the Relief algorithm selected the five vegetation indices with the highest weights (RVI, PSSRb, CIre, CIgreen, SR).",
+    "Mahlein et al. (2013): Sugar-beet diseases; RELIEF-F weighted single wavelengths and normalised wavelength differences by how well they separated near samples of different classes; the best 25% were kept for the index search.",
+    "Lv et al. (2023): Southern corn leaf blight; RELIEF-F weights ranked bands, indices, first derivatives and wavelet features; the top 10% were kept before SFFS."
+   ],
+   "follow": [
+    "Ma et al. (2026): Relief ranking, top five.",
+    "Mahlein et al. (2013): ReliefF for disease features.",
+    "Lv et al. (2023): Relief-F ranking before the next selection step (here the top five)."
+   ],
+   "concept": "",
+   "why": "ReliefF rewards features that separate classes among similar samples and can reward a feature that is useful together with others."
+  },
+  "1.5.1": {
+   "title": "Minimum redundancy maximum relevance selection of texture features",
+   "did": [
+    "Ma et al. (2026): Rice blast; mRMR ranked the texture features; the six with the strongest relevance and smallest redundancy were PC2-Mea, PC3-Mea, PC2-Dis, PC2-Con, PC2-Var and PC2-Hom.",
+    "Yuan et al. (2025): Rice bacterial blight; mRMR selection of UAV and satellite features."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same method and number (six).",
+    "Yuan et al. (2025): mRMR for disease features."
+   ],
+   "concept": "",
+   "why": "Texture features are many and correlated; mRMR keeps features relevant to the DI and different from each other."
+  },
+  "1.5.2": {
+   "title": "Tri-band Texture Fusion Index",
+   "did": [
+    "Ma et al. (2026): Rice blast; ordered triplets of the six mRMR texture features combined into TTFIs; TTFI3 had the highest correlation with infection (|r| = 0.756) and was used for modelling."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same construction and selection by |r|."
+   ],
+   "concept": "",
+   "why": "One combination of three texture features can describe roughness, heterogeneity and structure together."
+  },
+  "1.6.1": {
+   "title": "Feature selection for the hyperspectral camera",
+   "did": [
+    "Ma et al. (2026): Rice blast; UAV hyperspectral bands selected by SHAP-CARS, vegetation indices by Relief (top five) and texture by mRMR (top six) with the TTFI; the selected groups were then combined as model input.",
+    "Guo et al. (2021): Wheat yellow rust; UAV hyperspectral vegetation indices and texture of principalcomponent images computed as separate groups and then combined in one model.",
+    "Mustafa et al. (2023): Wheat Fusarium head blight; disease-sensitive features selected by Boruta within each data source (hyperspectral reflectance, chlorophyll-fluorescence imaging, phenotyping images), then VIF < 10 and ML-SFFS for the optimal combination."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same three groups, selectors and numbers.",
+    "Guo et al. (2021): Indices and texture as separate HS groups.",
+    "Mustafa et al. (2023): Selection inside each sensor before any fusion."
+   ],
+   "concept": "",
+   "why": "Bands are many and collinear, indices must separate overlapping classes and texture features are correlated, so each type gets its own selector, as in the core reference."
+  },
+  "1.6.2": {
+   "title": "Feature selection for the multispectral camera",
+   "did": [
+    "Liu et al. (2024): Wheat powdery mildew; from UAV multispectral images: band reflectance, nine vegetation indices (NDRE, PSRI and MTCI tracked the disease in the middle and late stages) and threeband texture combination indices built from the 40 textures (5 bands × 8 GLCM measures); features chosen by Pearson correlation and recursive feature elimination with 10-fold cross-validation repeated 500 times.",
+    "Nguyen et al. (2023): Spring wheat yellow rust; CRI2, SAVI2 and GLCM contrast of multispectral UAV images were the features most correlated with the disease.",
+    "Ma et al. (2026): Rice blast; Relief top five for indices, mRMR top six and TTFI for texture."
+   ],
+   "follow": [
+    "Liu et al. (2024): An MS spectral group and an MS texture group with a three-texture index (TTFI-MS).",
+    "Nguyen et al. (2023): MS indices and MS texture both considered.",
+    "Ma et al. (2026): Same selectors and numbers as for the HS camera."
+   ],
+   "concept": "",
+   "why": "Five bands are too few for SHAP-CARS, so the bands enter the spectral group with the indices; multispectral texture is as correlated as hyperspectral texture and is treated the same way."
+  },
+  "1.6.3": {
+   "title": "Feature selection for the red–green–blue camera",
+   "did": [
+    "Huang et al. (2020): Wheat Fusarium head blight; nine colour features (mean, SD and skewness of R, G and B) and GLCM texture of sensitive-band images; colour and texture features were each screened by correlation analysis and then fused with the spectral bands chosen by the successive projections algorithm (spectral + colour best: 92% on the prediction set with PSO-SVM).",
+    "Feng et al. (2022): Wheat powdery mildew; texture features of RGB (and thermal) images used as their own data source beside vegetation indices and temperature parameters.",
+    "Ma et al. (2026): Rice blast; Relief for indices, mRMR and TTFI for texture."
+   ],
+   "follow": [
+    "Huang et al. (2020): Colour and texture groups screened separately, then fused.",
+    "Feng et al. (2022): RGB texture as a separate group.",
+    "Ma et al. (2026): Same selectors as for the HS camera."
+   ],
+   "concept": "",
+   "why": "Colour indices record chlorosis and the white pustules; texture records the uneven canopy; both are cheap features whose value must be judged on their own."
+  },
+  "1.6.4": {
+   "title": "Feature selection for the thermal camera",
+   "did": [
+    "Feng et al. (2022): Wheat powdery mildew; canopy temperature parameters from thermal images, corrected for the daily change of air temperature (CTD, CTR, NRCT), used as one data source together with texture of the thermal images.",
+    "Calderón et al. (2013): Verticillium wilt of olive; airborne canopy minus air temperature and the crop water stress index detected infected trees early and followed the fall of stomatal conductance.",
+    "Maimaitijiang et al. (2020): Soybean yield (method support); NRCT = (T i − Tmin)/(Tmax − Tmin) with the lowest and highest temperature of the whole field used as the thermal feature of the UAV thermal camera.",
+    "Oerke et al. (2006): Cucumber downy mildew; the maximum temperature difference within leaves rose with infection, but air temperature and humidity also changed leaf temperature."
+   ],
+   "follow": [
+    "Feng et al. (2022): Normalised temperatures and thermal texture as the thermal group.",
+    "Calderón et al. (2013): A weather-corrected canopy temperature is always kept.",
+    "Maimaitijiang et al. (2020): NRCT computed over the field on each date.",
+    "Oerke et al. (2006): MTD as a candidate; normalised forms always kept."
+   ],
+   "concept": "",
+   "why": "The thermal group is small, so one group is enough; raw temperatures follow the air temperature and humidity of the flight, so the forms normalised by air temperature and by the healthy plots (Step C5) are kept whatever their rank."
+  },
+  "1.6.5": {
+   "title": "Variance inflation factor and the disease-specific feature set of each camera",
+   "did": [
+    "Lv et al. (2023): Southern corn leaf blight; features with a variance inflation factor above 10 were not used for model development.",
+    "Tian et al. (2021): Rice leaf blast; the collinearity of the disease-specific feature pool was reduced by VIF and only features with VIF < 10 entered ML-SFFS.",
+    "Mustafa et al. (2023): Wheat Fusarium head blight; VIF analysis on the Boruta-selected features of the hyperspectral, fluorescence and phenotyping data; features with VIF < 10 kept as the selected diseasespecific features."
+   ],
+   "follow": [
+    "Lv et al. (2023): Same VIF < 10 rule.",
+    "Tian et al. (2021): VIF before SFFS.",
+    "Mustafa et al. (2023): VIF on the selected features of each sensor."
+   ],
+   "concept": "",
+   "why": "Bands, indices and texture of one camera overlap; collinear inputs make models unstable and explanations unreliable."
+  },
+  "1.6.6": {
+   "title": "Stability of the selected features across growth stages and severity levels",
+   "did": [
+    "Tian et al. (2021): Rice leaf blast; sensitive features found on each day after inoculation, and only the features common to the days were kept as disease-specific features.",
+    "Liu et al. (2024): Wheat powdery mildew; spectral, texture and temperature features compared between healthy and infected plots at early, middle and late stages; only NDRE, PSRI and MTCI captured the change consistently in the middle to late stages.",
+    "Mustafa et al. (2023): Wheat Fusarium head blight; only seven spectral features (CAR, SRPI, RR, PSSRb, NDVI, PSNDa, RARSb) showed consistently stable responses to the disease.",
+    "Zhang et al. (2024): Tomato bacterial leaf spot; the critical bands and indices changed between the four disease stages (water and 750 nm early, leaf structure later)."
+   ],
+   "follow": [
+    "Tian et al. (2021): Features judged by their consistency over time.",
+    "Liu et al. (2024): Stage-by-stage check of the features.",
+    "Mustafa et al. (2023): Consistency reported for each selected feature.",
+    "Zhang et al. (2024): Stage-dependent features are expected and reported."
+   ],
+   "concept": "",
+   "why": "Flowering and pod formation change the canopy signal; a feature chosen on pooled data should be shown to follow white rust within each stage before it is interpreted (disease characterisation at different severity levels and growth stages)."
+  },
+  "1.6.7": {
+   "title": "Complementarity of the cameras",
+   "did": [
+    "Mahlein et al. (2019): Fusarium head blight of wheat; thermal, fluorescence and hyperspectral parameters were correlated with each other and with severity (except MTD); an SVM on thermal + hyperspectral parameters was best (mean 90%), and adding the third sensor did not improve accuracy (87%).",
+    "Feng et al. (2022): Wheat powdery mildew; vegetation indices were the best single source, followed by temperature parameters and texture; fusing all three gave the best model."
+   ],
+   "follow": [
+    "Mahlein et al. (2019): Correlation between cameras judges what a fusion can add.",
+    "Feng et al. (2022): Fusion of complementary cameras."
+   ],
+   "concept": "",
+   "why": "Cameras that carry different information are the ones worth fusing (Objective 2)."
+  },
+  "1.7.1": {
+   "title": "Effect of white rust on the plant parameters",
+   "did": [
+    "Mishra et al. (2009): White rust of Indian mustard; protein, phenols and sugars of inoculated leaves of six genotypes related to the disease index.",
+    "Calderón et al. (2013): Verticillium wilt of olive; physiological measurements compared between severity levels.",
+    "Tian et al. (2021): Rice leaf blast; chlorophyll, carotenoid, anthocyanin and water content of infected and healthy leaves compared on each day by paired t-test (Wilcoxon test if not normal), after outliers beyond the median ± 3 SD were removed."
+   ],
+   "follow": [
+    "Mishra et al. (2009): Infected vs healthy comparison of biochemical parameters.",
+    "Calderón et al. (2013): Physiology by disease level.",
+    "Tian et al. (2021): Infected vs healthy tests per date after outlier screening."
+   ],
+   "concept": "",
+   "why": "Shows what white rust does to pigments, water, membranes and gas exchange in this experiment."
+  },
+  "1.7.2": {
+   "title": "Relation of the plant parameters with the disease index and the camera features",
+   "did": [
+    "Calderón et al. (2013): Verticillium wilt of olive; airborne fluorescence, temperature and narrow-band indices related to leaf physiology and disease severity.",
+    "Zarco-Tejada et al. (2018): Xylella in olive; pigment, fluorescence and temperature traits from imagery explained the disease signal."
+   ],
+   "follow": [
+    "Calderón et al. (2013): Camera features related to measured physiology.",
+    "Zarco-Tejada et al. (2018): Traits explain the spectral signal."
+   ],
+   "concept": "",
+   "why": "Links each selected feature to a physiological change (for example red edge with chlorophyll, thermal with stomatal conductance)."
+  },
+  "1.8.0": {
+   "title": "Baseline flight analysis: balance and change from baseline",
+   "did": [
+    "Stewart-Oaten et al. (1986): BACI design: the treatment effect is the change in the treated–control difference between the before and after periods.",
+    "Vickers and Altman (2001): Trials with baseline and follow-up: ANCOVA adjusting for the baseline is more powerful than follow-up scores or change scores.",
+    "Lv et al. (2023): Southern corn leaf blight; healthy-baseline normalisation removed cultivar and date differences before asymptomatic detection.",
+    "Tian et al. (2021): Rice leaf blast; physiological and spectral differences of infected vs healthy leaves tested day by day before symptoms (paired t-test; Wilcoxon if not normal)."
+   ],
+   "follow": [
+    "Stewart-Oaten et al. (1986): Later-infected vs healthy difference measured relative to the baseline date.",
+    "Vickers and Altman (2001): ANCOVA with the DAI −1 value as covariate.",
+    "Lv et al. (2023): Baseline-based correction before pre-symptomatic analysis.",
+    "Tian et al. (2021): Day-by-day tests of the pre-symptomatic difference."
+   ],
+   "concept": "",
+   "why": "Before symptoms the infection signal is small; removing each plot's own starting level and the common date effect leaves the part that is due to infection."
+  },
+  "1.8.1": {
+   "title": "Pre-symptomatic response curves and tests",
+   "did": [
+    "Veys et al. (2019): Light leaf spot (Pyrenopeziza brassicae) in oilseed rape (Brassica napus): multispectral imaging with feature selection and novelty detection detected infection with 92% accuracy on whole plants imaged from above 12 days after inoculation and 13 days before visible symptoms.",
+    "Zhu et al. (2017): Tobacco mosaic virus; hyperspectral images of inoculated and healthy leaves 2, 4 and 6 days after inoculation, before visible symptoms.",
+    "Terentev et al. (2023): Wheat leaf rust; hyperspectral images (snapshot camera) of inoculated and healthy plants compared day by day; changes found before visible symptoms.",
+    "Gold et al. (2020): Potato late and early blight; contact leaf spectra separated infected from healthy plants with more than 80% accuracy two to four days before visible symptoms; shortwave-infrared bands were important.",
+    "Zhang et al. (2024): Tomato bacterial leaf spot; pre-symptomatic detection relied on water-related (about 1400 nm) and red-edge (about 750 nm) bands rather than pigments."
+   ],
+   "follow": [
+    "Veys et al. (2019): Pre-symptomatic detection of a foliar pathogen in a Brassica crop from spectral images.",
+    "Zhu et al. (2017): Pre-symptomatic comparison of the two groups.",
+    "Terentev et al. (2023): Early spectral differences day by day.",
+    "Gold et al. (2020): Pre-symptomatic spectral difference, including SWIR.",
+    "Zhang et al. (2024): Water and red-edge features examined before symptoms."
+   ],
+   "concept": "",
+   "why": "Shows whether and where a signal exists before pustules are visible."
+  },
+  "1.8.2": {
+   "title": "Pre-symptomatic feature selection",
+   "did": [
+    "Tian et al. (2021): Rice leaf blast; asymptomatic leaves labelled by their later lesions; sensitive features chosen by their separability of infected and healthy leaves on each day (top 5%), and SFFS found the optimal combination for each infection stage.",
+    "Ma et al. (2026): Rice blast; the same selection chain for early detection.",
+    "Terentev et al. (2023): Wheat leaf rust detected with 97–100% accuracy from the fourth day after inoculation with an SVM; the most important wavebands (502, 466, 598, 718 nm …) were identified."
+   ],
+   "follow": [
+    "Tian et al. (2021): Separate selection for the early stage with the later-status label.",
+    "Ma et al. (2026): Same chain.",
+    "Terentev et al. (2023): Selection of the bands that respond earliest."
+   ],
+   "concept": "",
+   "why": "Features that respond before symptoms can differ from those that grade visible severity."
+  },
+  "1.8.3": {
+   "title": "Earliest-responding features",
+   "did": [
+    "Mahlein et al. (2019): Fusarium head blight under controlled conditions; the pigment-specific simple ratios PSSRa and PSSRb from hyperspectral images separated infected from non-inoculated spikelets 3 days after inoculation; thermal temperature differences and the maximal fluorescence yield (Fm) from 5 days.",
+    "Zarco-Tejada et al. (2018): Xylella; traits that changed before visual symptoms."
+   ],
+   "follow": [
+    "Mahlein et al. (2019): Earliest responding feature per sensor.",
+    "Zarco-Tejada et al. (2018): Earliest responding traits."
+   ],
+   "concept": "",
+   "why": "Tells which camera and feature responds first."
+  },
+  "1.9.1": {
+   "title": "Disease progress variables of every plot and treatment group",
+   "did": [
+    "Chattopadhyay et al. (2011): White rust of Indian mustard; crop age at first appearance, highest severity and crop age at peak severity of every sowing as the variables to forecast.",
+    "Singh et al. (2024): White rust of mustard at Pantnagar, 112 epidemics (8 weekly sowings, 2006–2021): crop age at first appearance, crop age at highest severity, highest severity and AUDPC (trapezoid method) as response variables.",
+    "Verma et al. (2023): White rust of Indian mustard; PDI, AUDPC and the apparent infection rate r (Vanderplank, 1963) compared between sowing dates.",
+    "Shaner and Finney (1977): AUDPC computed by the trapezoid rule from repeated severity assessments."
+   ],
+   "follow": [
+    "Chattopadhyay et al. (2011): Same disease variables per plot and group.",
+    "Singh et al. (2024): AUDPC by the trapezoid rule and the same four variables.",
+    "Verma et al. (2023): Apparent infection rate between scoring dates.",
+    "Shaner and Finney (1977): AUDPC formula."
+   ],
+   "concept": "",
+   "why": "Cumulative DI rises with time whatever the weather; weather acts on the new infections of an interval, which the rate of increase measures."
+  },
+  "1.9.2": {
+   "title": "Date level: station weather of the 7 days before each scoring date and the rate of disease increase",
+   "did": [
+    "Mehta (2019): Review of prediction models for rapeseed-mustard diseases: temperature, relative humidity, rainfall, wind, leaf wetness duration and solar radiation act on infection and disease development, and their relation with disease is the basis of the prediction models.",
+    "Chattopadhyay et al. (2011): Weather variables of 1 week preceding each assessment (Tmax, Tmin, morning and afternoon RH, sunshine, wind) related to leaf severity and staghead formation by regression; composite weather indices weighted by correlation, stepwise multiple regression; models built on 8 seasons and validated on the 9th with a paired t-test.",
+    "Singh et al. (2024): Daily weather converted to weekly means; weighted and unweighted weather indices as predictors of white rust variables; ANN, elastic net, LASSO, ridge and random forest; random 70:30 calibration–validation split and 10-fold cross-validation; one model per sowing date.",
+    "Verma et al. (2023): Weekly PDI of four varieties correlated with Tmax, Tmin, RH (max, min) and rainfall of the observatory, and a multiple linear regression fitted (R² 0.97–0.98); four sowing dates compared by PDI, AUDPC and apparent infection rate.",
+    "Pandey et al. (2013): Latent period of A. candida 9–12 days at 18–20 °C."
+   ],
+   "follow": [
+    "Mehta (2019): Station weather variables related to disease development.",
+    "Chattopadhyay et al. (2011): Same 7-day window and variables; here at the date level of one season.",
+    "Singh et al. (2024): Weekly summaries and weather indices; multi-season data needed for predictive models.",
+    "Verma et al. (2023): Correlation and regression of disease with weekly weather; here the rate of increase is used to avoid the common time trend.",
+    "Pandey et al. (2013): Infection window 10–16 days before each scoring date."
+   ],
+   "concept": "",
+   "why": "The station summary is the same for all plots, so it cannot explain differences between plots on a date; it can explain why the disease increased faster in some intervals than in others. This is the use of weather in the white rust studies, which relate severity to the weather of the week before assessment."
+  },
+  "1.9.3": {
+   "title": "Sowing-date level: favourable days from sowing and within each crop stage",
+   "did": [
+    "Chattopadhyay et al. (2011): Ten weekly sowings at New Delhi and two other sites; weather of the weeks from the pre-sowing week up to the week of prediction combined into weather indices; highest leaf severity increased with later sowing (Varuna at New Delhi 12.2% for 1 October vs 31.4% for 3 December).",
+    "Singh et al. (2024): One model per sowing date; weekly weather from the first date of sowing summarised as weighted and unweighted weather indices.",
+    "Verma et al. (2023): Four sowings (27 October to 27 November): lowest PDI, AUDPC and apparent infection rate in the first sowing; disease appeared earlier in later sowings."
+   ],
+   "follow": [
+    "Chattopadhyay et al. (2011): Weather counted from sowing; sowing date as the source of different exposure.",
+    "Singh et al. (2024): Weather counted from sowing, per sowing date.",
+    "Verma et al. (2023): Sowing-date comparison of progress variables."
+   ],
+   "concept": "",
+   "why": "All plots meet the same weather, but each sowing meets it at a different crop age and stage; counting from each sowing date gives a value per sowing date – the design of white rust sowing-date experiments, which counted weather from the week of sowing (Chattopadhyay et al., 2011; Singh et al., 2024)."
+  },
+  "2.1": {
+   "title": "Three tasks and 15 sensor sets",
+   "did": [
+    "Maimaitijiang et al. (2020): Soybean yield from UAV RGB, multispectral and thermal cameras (method support); PLSR, random forest, SVR and DNN-F1 run on every single camera and every camera combination, DNN-F2 on the two- and three-camera combinations; 70% training and 30% test samples.",
+    "Tian et al. (2021): Rice leaf blast; infected vs healthy leaves classified separately at the asymptomatic, early and mild stages.",
+    "Feng et al. (2022): Wheat powdery mildew; models from each single data source (indices, temperature, texture) compared with fused sources.",
+    "Abdulridha et al. (2023): Wheat stem rust; drone hyperspectral data of 960 plots classified into four severity classes (healthy, mild, moderate, severe) and mild vs healthy (88%).",
+    "Mahlein et al. (2019): Fusarium head blight; SVM on each sensor alone and on every combination of thermal, fluorescence and hyperspectral parameters (seven data sets)."
+   ],
+   "follow": [
+    "Maimaitijiang et al. (2020): All single cameras and all combinations modelled with the same models and split.",
+    "Tian et al. (2021): Detection task (Task A).",
+    "Feng et al. (2022): Single cameras and their combinations compared.",
+    "Abdulridha et al. (2023): Detection plus severity classes.",
+    "Mahlein et al. (2019): Every single sensor and every combination compared."
+   ],
+   "concept": "",
+   "why": "The objective asks which camera or combination works best; all combinations are tested on the same plots so that differences are due to the cameras."
+  },
+  "2.2": {
+   "title": "Feature-level fusion of the camera feature sets selected in Objective 1",
+   "did": [
+    "Feng et al. (2020): Rice leaf diseases identified from multisource spectral data; fusion of the sources compared with single sources, including decision-level fusion that combined single-model predictions by majority voting.",
+    "Maimaitijiang et al. (2017): Soybean phenotyping: features from UAV RGB, multispectral and thermal sensors fused to estimate biochemical and biophysical parameters with extreme learning regression and other models.",
+    "Moshou et al. (2005): Wheat yellow rust: hyperspectral reflectance (450–900 nm) and multispectral fluorescence images of the same plants fused with Kohonen self-organising maps for early detection under field conditions.",
+    "Samadzadegan et al. (2025): Review of more than 950 multi-sensor and multi-platform remote-sensing fusion studies: feature-level fusion was the most common approach, ahead of pixel-level and decisionlevel fusion.",
+    "Ma et al. (2026): Rice blast; feature selection and model training on the 2023 data only; testing on independent 2024 data.",
+    "Feng et al. (2022): Wheat powdery mildew; vegetation indices, thermal temperature parameters and texture features fused at feature level; PLSR, random forest and SVR compared.",
+    "Liu et al. (2024): Wheat powdery mildew; spectral, texture and canopy-temperature features fused after Pearson correlation and recursive feature elimination.",
+    "Huang et al. (2020): Wheat Fusarium head blight; spectral bands, colour and texture features, each screened on its own, fused for severity diagnosis; spectral + colour fusion was best (PSO-SVM, 92% on the prediction set).",
+    "Mustafa et al. (2023): Wheat Fusarium head blight; the selected features of the hyperspectral, fluorescence and phenotyping data were fused after VIF < 10 and ML-SFFS chose the combination; two to three kinds of features were optimal for asymptomatic detection (87.04%)."
+   ],
+   "follow": [
+    "Feng et al. (2020): Fusion compared with single sources; feature-level fusion chosen here.",
+    "Maimaitijiang et al. (2017): The same three UAV cameras fused at feature level.",
+    "Moshou et al. (2005): Fusion of two optical sensors for disease detection.",
+    "Samadzadegan et al. (2025): Feature-level fusion of the camera feature sets.",
+    "Ma et al. (2026): Features chosen on the training data and used unchanged for the models.",
+    "Feng et al. (2022): Feature-level fusion by concatenation.",
+    "Liu et al. (2024): Same fusion level after selection.",
+    "Huang et al. (2020): Features selected within each group, then fused at feature level.",
+    "Mustafa et al. (2023): Per-sensor selected features joined, VIF, then SFFS (Step 2.3)."
+   ],
+   "concept": "",
+   "why": "Each sensor set needs one input table; joining features of different cameras creates new collinearity, which VIF removes. No new selection is needed because the camera feature sets were already chosen on the training plots only, and no new scaling is needed because every column is already a z-score (Step D3), as the fusion studies scaled features once before joining them (Feng et al., 2020; Huang et al., 2020)."
+  },
+  "2.3": {
+   "title": "Sequential floating forward selection",
+   "did": [
+    "Tian et al. (2021): Rice leaf blast; SFFS wrapped around LDA, k-NN and SVM found optimal combinations of 2–4 features (SVM-SFFS best); 4-fold cross-validation repeated 100 times, the most frequently selected combination retained.",
+    "Lv et al. (2023): Southern corn leaf blight; RELIEF-F followed by SFFS determined the optimal feature combination; models evaluated by overall accuracy and macro-F1 (SVM, 4-fold cross-validation repeated 100 times).",
+    "Mustafa et al. (2023): Wheat Fusarium head blight; ML-SFFS with k-NN, random forest and SVM (mlxtend) on the VIF-screened features of three sensors; the k-NN model was best for severity (R² 0.92).",
+    "Shafiee et al. (2021): Wheat yield from UAV multispectral bands and indices (method support); sequential forward selection wrapped around SVR chose the best feature subset, compared with LASSO."
+   ],
+   "follow": [
+    "Tian et al. (2021): SFFS wrapped around each model; selection frequency over 100 repetitions for the best model.",
+    "Lv et al. (2023): SFFS after Relief-F and VIF; macro-F1 reported.",
+    "Mustafa et al. (2023): SFFS wrapped around k-NN, random forest and SVM on fused sensor features.",
+    "Shafiee et al. (2021): Sequential selection wrapped around SVR (Task C)."
+   ],
+   "concept": "",
+   "why": "Each model may need a different, smaller subset of the DSF."
+  },
+  "2.4": {
+   "title": "Models, tuning grids and final fit",
+   "did": [
+    "Tian et al. (2021): Rice leaf blast; SVM (RBF) C and γ by grid search; k-NN and LDA as the other criterion models; 4-fold cross-validation repeated 100 times.",
+    "Chen et al. (2023): Tobacco viruses; SVM penalty C and the number of random-forest trees chosen by grid search with cross-validation in the training set only (random 8:2 split); test set used once.",
+    "Bijlwan et al. (2025): Wheat yellow rust and powdery mildew; model settings tuned by grid search with 3-fold cross-validation inside the 70% training set.",
+    "Abdulridha et al. (2023); Yuan et al. (2025): Wheat stem rust: QDA, random forest, decision tree and SVM on UAV hyperspectral bands and indices (random forest best, 85%; 70:30, 10 runs); rice bacterial blight: random forest, SVM and k-NN on UAV features.",
+    "Zhang et al. (2012); Mandal et al. (2023); Krishna et al. (2014): Wheat powdery mildew: PLSR of the disease index (7 components) and Fisher discriminant of damage levels; rice blast: PLS, random forest, MARS and SVM for severity regression and classification; wheat yellow rust (IARI): full-spectrum PLSR of disease severity."
+   ],
+   "follow": [
+    "Tian et al. (2021): SVM C and γ tuned by grid search with cross-validation.",
+    "Chen et al. (2023): Grid search inside the training data; test used once.",
+    "Bijlwan et al. (2025): Grid search inside the training data.",
+    "Abdulridha et al. (2023); Yuan et al. (2025): Random forest, SVM and k-NN on UAV data.",
+    "Zhang et al. (2012); Mandal et al. (2023); Krishna et al. (2014): PLS-DA / PLSR among the models."
+   ],
+   "concept": "",
+   "why": "Classical models are the reference for the networks and are used in most disease studies."
+  },
+  "2.5": {
+   "title": "Feature-fusion networks: input-level (DNN-F1) and intermediate-level (DNN-F2)",
+   "did": [
+    "Patil and Kumar (2022): Rice-Fusion: CNN image features fused with agro-meteorological sensor (IoT) data for rice disease diagnosis, because a single modality may not be accurate.",
+    "Maimaitijiang et al. (2020): Soybean yield from UAV RGB, multispectral and thermal cameras (method support); DNN-F1 joined all features at the input, DNN-F2 had one sub-network per modality joined by a concatenation layer (ReLU, dropout, batch normalisation); DNN-F2 was used only for camera combinations and consistently beat DNN-F1 (best R² 0.720).",
+    "Deng et al. (2024): Wheat stripe rust; RustQNet gave UAV RGB, multispectral and index images each its own encoder and fused them inside the network to estimate the DI (R² 0.80 for three modalities, better than one or two).",
+    "Liu et al. (2020): Wheat Fusarium head blight; a neural network classifier on UAV hyperspectral bands, indices and texture.",
+    "Martínez-Martínez et al. (2018): Bean angular leaf spot; PCA followed by an artificial neural network estimated severity from leaf reflectance (R² up to 0.87)."
+   ],
+   "follow": [
+    "Patil and Kumar (2022): Separate branches for different data sources fused inside the network.",
+    "Maimaitijiang et al. (2020): Same two fusion levels and architecture; DNN-F2 only for the fused sensor sets.",
+    "Deng et al. (2024): One branch per camera fused inside the network, and regression of the DI.",
+    "Liu et al. (2020): Neural network on selected UAV features.",
+    "Martínez-Martínez et al. (2018): Network regression of severity."
+   ],
+   "concept": "",
+   "why": "Tests whether a neural network gains over the ML models on the same Objective 1 features, and whether learning each camera separately before joining (DNN-F2) helps more than joining at the input (DNN-F1)."
+  },
+  "2.5.1": {
+   "title": "Model-level (decision-level) fusion of the single-camera models",
+   "did": [
+    "Maimaitijiang et al. (2020): Soybean yield from UAV RGB, multispectral and thermal data; multimodal fusion can be done at data level (early fusion), feature level and decision level (late fusion), and within a network at input-level or intermediate-level features.",
+    "Ouhami et al. (2021): Review of computer vision, IoT and data fusion for crop disease detection: in decision (late) fusion the data of each sensor are processed separately to reach preliminary decisions, which are combined in a second stage.",
+    "Feng et al. (2020): Rice leaf diseases from three spectral datasets (hyperspectral imaging, mid-infrared, LIBS): decision-level fusion by majority voting with equal weights – the value predicted by two or three of the single-dataset models was the final prediction, otherwise the sample was unidentified.",
+    "Fei et al. (2023): Wheat yield from UAV RGB, multispectral and thermal sensors: stacking ensemble with base learners including ridge regression and random forest and ridge regression as the second-level learner.",
+    "Lu et al. (2025): Litchi downy blight from hyperspectral and environmental data: a feature-level fusion network compared with a classical decision-level (Bayesian) fusion over two seasons.",
+    "Samadzadegan et al. (2025): Review of more than 950 remote-sensing fusion studies: fusion at pixel, feature and decision levels; feature-level fusion most common."
+   ],
+   "follow": [
+    "Maimaitijiang et al. (2020): The three fusion levels compared in this study.",
+    "Ouhami et al. (2021): One model per camera, decisions combined afterwards.",
+    "Feng et al. (2020): Majority voting with equal votes.",
+    "Fei et al. (2023): Stacking with a ridge second-level learner (Task C).",
+    "Lu et al. (2025): Decision-level fusion compared with feature-level fusion on the same data.",
+    "Samadzadegan et al. (2025): Decision-level fusion as the alternative to the feature-level approach."
+   ],
+   "concept": "",
+   "why": "Decision-level fusion is the third classic fusion level besides data-level and feature-level fusion. It keeps each camera's model separate, so a camera that is missing or noisy on a date affects only its own vote, and it shows whether combining decisions is as good as combining features (Step 2.2) or learning a joint representation (DNN-F2, Step 2.5)."
+  },
+  "2.6": {
+   "title": "Pseudo-image networks: Dual Transformer Early Detection Network and its comparison networks",
+   "did": [
+    "Zhang et al. (2019b): Wheat yellow rust detected from very high resolution UAV hyperspectral images with a deep convolutional network built from multiple Inception-ResNet layers.",
+    "Albattah et al. (2022): Drone system for multiclass plant disease detection with an improved EfficientNetV2-B4 (added dense layers at the end of the architecture).",
+    "Ma et al. (2026): Rice blast; DT-EDNet compared with EfficientNet, ResNet18 and ConvNeXt V2 under identical settings (AdamW 6 × 10−4, weight decay 10−5, cosine to 10−6 over 300 epochs, batch 32, label smoothing 0.01, clipping 1.2, patience 60, minimum improvement 5 × 10 −5); the input feature vector was reshaped into a pseudo-2D representation; the model with the highest validation OA was kept; feature configurations and module ablation compared."
+   ],
+   "follow": [
+    "Zhang et al. (2019b): Deep networks on UAV hyperspectral data for a rust disease.",
+    "Albattah et al. (2022): EfficientNet as a comparison network for disease classes.",
+    "Ma et al. (2026): Same networks, settings, model selection, configurations and ablation; validation on whole plots (Step D2)."
+   ],
+   "concept": "",
+   "why": "DT-EDNet is the network of the core reference paper; the three others are its comparison networks."
+  },
+  "2.7": {
+   "title": "Test metrics",
+   "did": [
+    "Ma et al. (2026): Rice blast; OA, specificity, precision, recall, F1, kappa, macro-average recall and F1, and per-class precision, recall and F1 on the test set.",
+    "Liu et al. (2020): Wheat Fusarium head blight; the area under the ROC curve to judge disease detection.",
+    "Guo et al. (2021); Feng et al. (2022): Wheat yellow rust; wheat powdery mildew: R² and RMSE of disease-index estimation (Feng et al.: R² 0.872 calibration, 0.862 validation for the fused random forest).",
+    "Mandal et al. (2023): Rice blast; R², RMSE and RPD of severity models.",
+    "Cross et al. (2024): Wheat stripe rust; exact severity-class accuracy 45–52% rose to 79–96% when a prediction one class off was accepted.",
+    "Abdulridha et al. (2023); Deng et al. (2024): Wheat stem rust: mildly diseased vs healthy plots classified separately (88%); wheat stripe rust: RMSE reported for DI ≤ 10 (5.47) to judge early detection.",
+    "Cohen (1968): Weighted kappa: agreement corrected for chance with disagreement weights, so that near misses of ordered classes count less than far misses.",
+    "Brodersen et al. (2010): Balanced accuracy = mean of the per-class accuracies (recalls), which does not reward predicting the largest class."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same classification metrics.",
+    "Liu et al. (2020): AUC for Task A.",
+    "Guo et al. (2021); Feng et al. (2022): R² and RMSE for Task C.",
+    "Mandal et al. (2023): RPD for Task C.",
+    "Cross et al. (2024): Accuracy within one class reported for Task B.",
+    "Abdulridha et al. (2023); Deng et al. (2024): Low-severity check of Tasks A and C.",
+    "Cohen (1968): Quadratic weighted kappa for the ordered DI classes.",
+    "Brodersen et al. (2010): Balanced accuracy with unequal class sizes."
+   ],
+   "concept": "",
+   "why": "The test plots were never used for selection, tuning or early stopping, so their metrics estimate performance on new plots."
+  },
+  "2.8": {
+   "title": "Comparison of sensor sets and models, ablation and Shapley additive explanations",
+   "did": [
+    "Feng et al. (2022): Wheat powdery mildew; accuracy of the fused model compared with each single data source; random forest regression was stable in multi-source fusion.",
+    "Ma et al. (2026): Rice blast; network comparison on feature configurations, DT-EDNet module ablation and SHAP analysis of features.",
+    "Deng et al. (2024): Wheat stripe rust; the three-modality model improved R² by 17.65–35.59% over single modalities and by 1.27–6.67% over two-modality models (R² 0.8024).",
+    "Mahlein et al. (2019): Fusarium head blight; thermal + hyperspectral was the best combination (90%) and adding fluorescence did not help (87%)."
+   ],
+   "follow": [
+    "Feng et al. (2022): Fusion gain over single cameras.",
+    "Ma et al. (2026): Same comparison, ablation and SHAP.",
+    "Deng et al. (2024): Fusion gain over single cameras and over pairs.",
+    "Mahlein et al. (2019): Drop-one-camera ablation: more cameras are not always better."
+   ],
+   "concept": "",
+   "why": "Answers which camera or combination is best and why."
+  },
+  "2.9": {
+   "title": "Calendar and crop baseline: what the cameras add to the calendar and the crop",
+   "did": [
+    "Meyer et al. (2018): Spatio-temporal random-forest models of air temperature (Antarctica) and soil water content (a farm); random k-fold cross-validation (R² 0.90 and 0.92) was over-optimistic compared with leave-location-out validation (R² 0.24 and 0.49); leave-time-out and leave-location-and-time-out validation were also used, and forward feature selection removed misleading variables and reduced overfitting.",
+    "Roberts et al. (2017): Cross-validation for data with temporal, spatial or hierarchical structure; blocks of structure (time, space, groups) must be kept apart, or errors are underestimated.",
+    "Zhang et al. (2014a): Wheat powdery mildew at regional scale: a forecast from meteorological factors compared with one that added two remotely sensed features; overall accuracy rose from 69% to 78%.",
+    "Chattopadhyay et al. (2011): White rust of Indian mustard; crop age at first appearance and peak severity differed between sowings and were related to weather."
+   ],
+   "follow": [
+    "Meyer et al. (2018): M0 tests how much a model learns from the calendar alone; leave-one-date-out tests the cameras on an unseen date.",
+    "Roberts et al. (2017): Whole plots kept together in bootstrap and folds; dates held out as blocks.",
+    "Zhang et al. (2014a): A non-sensor model as the reference; sensors credited only with their gain.",
+    "Chattopadhyay et al. (2011): Sowing date and crop age (calendar and crop) as baseline inputs."
+   ],
+   "concept": "",
+   "why": "White rust severity rises with days after inoculation and differs by variety, sowing date and growth stage, so a camera model can look accurate by learning the calendar. Within one season the weather has one value per flight date for all plots, so weather variables only repeat the date and are not used. Healthy plots are left out because their DI is 0 by design whatever the date: M0 would misclassify them and the gain of the cameras would be inflated."
+  },
+  "2.10": {
+   "title": "Results by stratum and severity maps",
+   "did": [
+    "Liu et al. (2024): Wheat powdery mildew; severity results by growth stage and severity maps from UAV.",
+    "Blasch et al. (2023): Wheat rusts; detection by growth stage and variety.",
+    "Deng et al. (2024): Wheat stripe rust; the DI estimated for every pixel of the UAV images over the epidemic and summarised per plot."
+   ],
+   "follow": [
+    "Liu et al. (2024): Results by stage and maps.",
+    "Blasch et al. (2023): Results by stratum.",
+    "Deng et al. (2024): DI predicted for every subplot and drawn on the field layout."
+   ],
+   "concept": "",
+   "why": "Shows where the models work and where they fail, and gives the field maps."
+  },
+  "2.11": {
+   "title": "Independent testing in farmers' fields",
+   "did": [
+    "Ma et al. (2026): Rice blast; trained models evaluated on an independent 2024 data set from natural infection.",
+    "Yuan et al. (2025): Rice bacterial blight; UAV disease models applied at another scale and area.",
+    "Liu et al. (2026a): Wheat powdery mildew; an index developed on the ground applied to UAV images of other fields.",
+    "Poblete et al. (2023): Vascular pathogens (Xylella, Verticillium) in olive and almond; detection with WorldView-2 and -3 satellite imagery compared with airborne hyperspectral and thermal results."
+   ],
+   "follow": [
+    "Ma et al. (2026): Frozen models tested once on independent data.",
+    "Yuan et al. (2025): Transfer of UAV models.",
+    "Liu et al. (2026a): Application to new fields.",
+    "Poblete et al. (2023): Testing whether UAV-level detection holds on other data."
+   ],
+   "concept": "",
+   "why": "Shows whether the models work in other fields under natural infection."
+  },
+  "3.1": {
+   "title": "Pre-symptomatic samples and labels",
+   "did": [
+    "Zhu et al. (2017): Tobacco mosaic virus; inoculated and healthy leaves imaged 2, 4 and 6 days after inoculation, before visible symptoms.",
+    "Tian et al. (2021): Rice leaf blast; leaves that eventually showed stable lesions were labelled infected although the spots were invisible at the asymptomatic stage; leaves clean on all days were healthy.",
+    "Lv et al. (2023): Southern corn leaf blight; inoculated leaves were infected samples if they finally showed stable lesions; control leaves clean on all days were healthy.",
+    "Yu et al. (2021): Pine wilt disease; early-stage trees identified by their later development."
+   ],
+   "follow": [
+    "Zhu et al. (2017): Early-date samples of infected and healthy plants; here infection is confirmed by later symptoms.",
+    "Tian et al. (2021): Later-infected class from the later symptoms.",
+    "Lv et al. (2023): Same labelling rule.",
+    "Yu et al. (2021): Early stage defined by later status."
+   ],
+   "concept": "",
+   "why": "Before symptoms the label cannot be seen; it comes from the later status of the same subplot (Tian et al., 2021; Lv et al., 2023). Both leaf surfaces are checked (Step A3), and the confirmation leaves (Step A3.1) show whether the plots carried the pathogen on the flight days."
+  },
+  "3.2": {
+   "title": "Baseline corrections of the pre-symptomatic features and their single z-score",
+   "did": [
+    "Lv et al. (2023): Southern corn leaf blight; to remove differences between cultivars and measurement dates, the spectra of every date were rescaled with the ratio between the healthy mean spectrum of that date and the healthy baseline spectrum, before asymptomatic detection.",
+    "Stewart-Oaten et al. (1986): Before–after–control–impact design: the treatment effect is the change in the treated–control difference from before to after.",
+    "Vickers and Altman (2001): Trials with baseline and follow-up measurements: using the baseline (as covariate or change score) is more precise than comparing follow-up values alone.",
+    "Bijlwan et al. (2025): Inputs centred and scaled with the constants of the training part only.",
+    "Oerke et al. (2006): Cucumber downy mildew; infected and healthy leaf areas separated in thermograms before visible symptoms, while air temperature and humidity changed leaf temperature.",
+    "Calderón et al. (2014): Downy mildew of opium poppy; canopy temperature normalised by air temperature and compared between asymptomatic and symptomatic plants at similar growth (NDVI) levels.",
+    "Zarco-Tejada et al. (2018): Xylella in olive; plant traits from airborne imagery separated infected trees before visible symptoms; trees flagged as affected developed symptoms at about twice the rate of the others."
+   ],
+   "follow": [
+    "Lv et al. (2023): Same healthy-baseline normalisation (version 1), here per date and variety.",
+    "Stewart-Oaten et al. (1986): Change from each subplot's own baseline (version 2), compared between later-infected and healthy subplots.",
+    "Vickers and Altman (2001): Own baseline used to remove plot differences.",
+    "Bijlwan et al. (2025): One z-score per version with pre-symptomatic training constants.",
+    "Oerke et al. (2006): Thermal features compared with healthy plants of the same date.",
+    "Calderón et al. (2014): Comparison against healthy plants at the same date and growth stage.",
+    "Zarco-Tejada et al. (2018): Pre-visual differences judged against healthy plants; labels confirmed by later symptoms."
+   ],
+   "concept": "",
+   "why": "Version 1 removes the effect of the date and the variety, measured on the healthy plots; version 2 removes the differences between plots (soil, emergence, plant density), measured on each plot itself before inoculation. The corrected features are new variables with their own ranges, so they cannot use the post-symptomatic constants of Step D3; they get their own constants, computed once from the presymptomatic training samples."
+  },
+  "3.3": {
+   "title": "Pre-symptomatic feature sets and fusion on the training plots",
+   "did": [
+    "Tian et al. (2021): Rice leaf blast; features sensitive on the asymptomatic days chosen by separability (top 5%), VIF < 10, then SFFS with LDA, k-NN and SVM; 2–4 features gave over 65% accuracy at the asymptomatic stage.",
+    "Ma et al. (2026): Rice blast; selection on training data only."
+   ],
+   "follow": [
+    "Tian et al. (2021): Stage-specific selection, VIF and SFFS.",
+    "Ma et al. (2026): Training plots only."
+   ],
+   "concept": "",
+   "why": "Selection must not see the test plots."
+  },
+  "3.4": {
+   "title": "Pre-symptomatic models",
+   "did": [
+    "Zhu et al. (2017): Tobacco mosaic virus; BPNN, ELM and LS-SVM on SPA-selected wavelengths and GLCM texture detected infection 48 h after inoculation (up to 95% accuracy).",
+    "Tian et al. (2021): Rice leaf blast; LDA, k-NN and SVM with SFFS for asymptomatic detection (4-fold crossvalidation repeated 100 times).",
+    "Nguyen et al. (2023): Spring wheat yellow rust; a 3D-CNN on multispectral UAV images reached 60% accuracy early in the season, rising to 79% later."
+   ],
+   "follow": [
+    "Zhu et al. (2017): ML classifiers on selected spectral and texture features before symptoms.",
+    "Tian et al. (2021): Same model types with SFFS.",
+    "Nguyen et al. (2023): Detection accuracy reported date by date in the early stage."
+   ],
+   "concept": "",
+   "why": "Same models and folds as Objective 2, so the stages can be compared."
+  },
+  "3.5": {
+   "title": "Evaluation, earliest detection day and calendar and crop check",
+   "did": [
+    "Mahlein et al. (2019): Fusarium head blight; SVM accuracy of each sensor 3 days after inoculation (thermal 78%, fluorescence 56%, hyperspectral 78%) and over time compared.",
+    "Gold et al. (2020): Potato late and early blight; PLS-DA accuracy and kappa (100 permutations) for each day of disease development; above 80% two to four days before symptoms.",
+    "Meyer et al. (2018): Spatio-temporal machine learning; models that learn only time or place look accurate under random validation.",
+    "Zhang et al. (2024): Tomato bacterial leaf spot; seven models compared at four disease stages; accuracy rose from the pre-symptomatic to the symptomatic stages, and indices as inputs beat raw spectra by 26– 37%."
+   ],
+   "follow": [
+    "Mahlein et al. (2019): Accuracy and earliest detection day per sensor.",
+    "Gold et al. (2020): Accuracy by date before symptoms.",
+    "Meyer et al. (2018): M0 checks that the pre-symptomatic signal is not a calendar effect.",
+    "Zhang et al. (2024): Accuracy compared between dates and stages."
+   ],
+   "concept": "",
+   "why": "Tells how early and with which camera white rust can be predicted, and confirms that the prediction is not a calendar or variety effect."
+  },
+  "3.6": {
+   "title": "Risk maps and independent testing",
+   "did": [
+    "Zarco-Tejada et al. (2018): Xylella; maps of pre-visual infection over orchards from airborne imagery.",
+    "Nguyen et al. (2023): Spring wheat yellow rust; plots of the field identified as healthy, mild or severe from multispectral UAV images early in the season, giving growers a prevention period (3–7% of yield)."
+   ],
+   "follow": [
+    "Zarco-Tejada et al. (2018): Maps of infection before symptoms.",
+    "Nguyen et al. (2023): Plot-level predictions on the field layout before damage."
+   ],
+   "concept": "",
+   "why": "Risk maps show where preventive sprays would be needed."
+  },
+  "S1": {
+   "title": "Field assessment of staghead severity",
+   "did": [
+    "Ram and Awasthi (2018): White rust of nine Indian mustard varieties: staghead severity (%) = racemes showing staghead / total racemes × 100 on five affected plants, recorded one week before maturity.",
+    "Chattopadhyay et al. (2011): White rust of Indian mustard: staghead formation on 10 tagged plants per plot assessed twice a week and averaged for each date; first staghead 60–123 days after sowing.",
+    "Mishra et al. (2009); Chatterjee et al. (2022): Systemic infection of meristems and inflorescences gives malformed racemes (stagheads) through hypertrophy and hyperplasia, with sterile flowers."
+   ],
+   "follow": [
+    "Ram and Awasthi (2018): Same severity formula (incidence not used).",
+    "Chattopadhyay et al. (2011): Tagged plants assessed on every date from flowering.",
+    "Mishra et al. (2009); Chatterjee et al. (2022): Definition of a staghead for counting."
+   ],
+   "concept": "",
+   "why": "The canopy images are compared with the plot, so the label must describe the whole plot; severity tells how much of the inflorescence of the plot is malformed and is counted on the same tagged plants as the leaf grades."
+  },
+  "S2": {
+   "title": "Plot-level samples and labels",
+   "did": [
+    "Chattopadhyay et al. (2011): Staghead values of the tagged plants averaged per plot and date.",
+    "Su et al. (2018): Wheat yellow rust from UAV multispectral images: each plot (square) carried one severity label that was given to all its wheat pixels, because pixel-level labelling is not possible from the air; random forest classification."
+   ],
+   "follow": [
+    "Chattopadhyay et al. (2011): Plot-date as the unit.",
+    "Su et al. (2018): One label per plot for the UAV samples."
+   ],
+   "concept": "",
+   "why": "Stagheads develop on whole plants and are scored per plot; plot-dates keep the unit of the labels and the images the same."
+  },
+  "S3": {
+   "title": "Inflorescence features of each camera at plot level",
+   "did": [
+    "Moshou et al. (2005): Wheat yellow rust: the fraction of pixels of a fluorescence image recognised as diseased was used as the disease variable of the plant.",
+    "Huang et al. (2020): Wheat Fusarium head blight of ears: colour features (mean, SD and skewness of R, G and B) and GLCM texture of ear images fused with spectral bands for severity.",
+    "Liu et al. (2020): Wheat Fusarium head blight from UAV hyperspectral images at grain filling: original bands, vegetation indices and texture features; backward feature selection and an improved backpropagation network; red-region bands were important.",
+    "Mahlein et al. (2019): Fusarium head blight on spikelets: thermal, fluorescence and hyperspectral parameters measured and combined."
+   ],
+   "follow": [
+    "Moshou et al. (2005): Fraction of staghead pixels as a plot variable.",
+    "Huang et al. (2020): Colour and texture of the inflorescence.",
+    "Liu et al. (2020): Bands, indices and texture from UAV hyperspectral images for an inflorescence disease.",
+    "Mahlein et al. (2019): Thermal and spectral features of infected inflorescences."
+   ],
+   "concept": "",
+   "why": "Stagheads are swollen, greenish-white, distorted racemes among yellow flowers; their colour and shape differ from healthy inflorescences, so colour, texture and the share of staghead pixels carry the signal in addition to reflectance."
+  },
+  "S4": {
+   "title": "Feature selection for stagheads on the training plots",
+   "did": [
+    "Lin et al. (2024): Greedy removal of features correlated at r > 0.9 with a more relevant feature before modelling.",
+    "Lv et al. (2023): Features with VIF above 10 not used for modelling.",
+    "Liu et al. (2020): Backward feature selection before the Fusarium head blight model."
+   ],
+   "follow": [
+    "Lin et al. (2024): Same redundancy rule.",
+    "Lv et al. (2023): VIF < 10.",
+    "Liu et al. (2020): Selection of inflorescence features before modelling."
+   ],
+   "concept": "",
+   "why": "Features that grade leaf pustules need not grade stagheads; the staghead feature set must be selected with the staghead labels."
+  },
+  "S5": {
+   "title": "Staghead models",
+   "did": [
+    "Su et al. (2018): Random forest classification of yellow-rust-infected wheat from UAV multispectral bands and indices.",
+    "Huang et al. (2020): PSO-SVM on fused colour, texture and spectral features of wheat ears; spectral + colour best (92% on the prediction set)."
+   ],
+   "follow": [
+    "Su et al. (2018): Random forest on UAV features.",
+    "Huang et al. (2020): SVM on inflorescence colour and spectral features."
+   ],
+   "concept": "",
+   "why": "About 200–300 training plot-dates are too few for deep networks; the ML models of Objective 2 are used."
+  },
+  "S6": {
+   "title": "Evaluation, calendar and crop baseline and separation from leaf severity",
+   "did": [
+    "Meyer et al. (2018): Models that learn time or place look accurate under random validation.",
+    "Ram and Awasthi (2018): Leaf disease index and staghead severity recorded separately for the same plots."
+   ],
+   "follow": [
+    "Meyer et al. (2018): Calendar and crop baseline for stagheads.",
+    "Ram and Awasthi (2018): Staghead treated as a separate response from leaf severity."
+   ],
+   "concept": "",
+   "why": "Stagheads appear in a narrow window of crop stages and later sowings differ in staghead numbers, so stage and calendar must be ruled out; leaf and staghead infection are correlated in a plot, so the staghead signal must add to the leaf DI."
+  },
+  "S7": {
+   "title": "Stagheads, weather and sowing date; staghead maps",
+   "did": [
+    "Chattopadhyay et al. (2011): Staghead formation significantly and positively influenced by 20–29 °C maximum temperature, aided by > 12 °C minimum temperature and > 97% morning RH; models predicted staghead numbers.",
+    "Mehta (2019): Review of rapeseed-mustard disease prediction: mean temperature of 13–22 °C with RH above 60% was most congenial for maximum stagheads (from an earlier study cited in the review)."
+   ],
+   "follow": [
+    "Chattopadhyay et al. (2011): Staghead-favourable limits.",
+    "Mehta (2019): Second set of staghead limits (cited)."
+   ],
+   "concept": "",
+   "why": "Staghead formation follows different weather limits from leaf infection."
+  },
+  "L1": {
+   "title": "Leaf table and data checks",
+   "did": [
+    "Chen et al. (2023): Tobacco viruses; ASD FieldSpec 4 leaf spectra (350–2500 nm) organised with their severity grades.",
+    "Lv et al. (2023): Southern corn leaf blight; leaf-clip spectra of asymptomatic and symptomatic leaves organised by stage and severity.",
+    "Mandal et al. (2023): Rice blast; ASD spectra pre-processed before analysis (noisy water-absorption bands removed, Savitzky–Golay filter).",
+    "Hueni and Bialek (2017): ASD full-range spectroradiometers; climate-chamber experiments showed that the radiometric steps at the detector joins depend on instrument temperature (relative radiance errors up to 16% for VNIR and 21% for SWIR2; reflectance errors typically 2–6%); a physically based temperature model corrected them (RMSE 0.6% on other ASD instruments)."
+   ],
+   "follow": [
+    "Chen et al. (2023): Leaf spectra joined to their grades.",
+    "Lv et al. (2023): One spectrum per leaf with its labels.",
+    "Mandal et al. (2023): Checks and pre-processing before analysis.",
+    "Hueni and Bialek (2017): Remaining splice step checked for every leaf spectrum."
+   ],
+   "concept": "",
+   "why": "Every later step assumes one correct spectrum per leaf with the right label."
+  },
+  "L2": {
+   "title": "Same 7:3 split and inner validation",
+   "did": [
+    "Ma et al. (2026): Rice blast; 7:3 stratified split; 10% of the training set as validation; model with the highest validation accuracy tested once.",
+    "Tian et al. (2021); Lv et al. (2023): Rice leaf blast; southern corn leaf blight: 4-fold cross-validation repeated 100 times for SFFS and the SVM."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same proportion, validation inside training, test once – by whole plots.",
+    "Tian et al. (2021); Lv et al. (2023): Cross-validation inside the training data for ML; here GroupKFold(3) by plot."
+   ],
+   "concept": "",
+   "why": "Leaf and canopy models must be tested on the same new plots."
+  },
+  "L3": {
+   "title": "Pre-processing: smoothing, range, derivative and 5-nm bands",
+   "did": [
+    "Savitzky and Golay (1964): Smoothing and differentiation of data by a moving least-squares polynomial fitted in a window of 2n + 1 points; the same convolution gives the smoothed value and the derivatives.",
+    "Falcioni et al. (2026): ASD FieldSpec with a plant probe (contact), 400–2400 nm at 1 nm, ornamental plant identification: Savitzky–Golay smoothing with window length 11 and polynomial order 2; ReliefF band ranking, machine learning and 1-D deep learning.",
+    "Eljanyani et al. (2026): Olive leaf nitrogen from ASD FieldSpec 4 Hi-Res spectra with a plant probe: Savitzky–Golay filter with window 11 bands and polynomial order 2 for smoothing (and derivative order 1 for the first derivative).",
+    "Liu et al. (2026b): Peach leaf shot-hole disease severity graded from hyperspectral images of leaves: Savitzky–Golay smoothing with a window of 11 points and a second-order polynomial; first and second derivatives with the same filter.",
+    "Abdulridha et al. (2023): Wheat stem rust from drone hyperspectral images; spectra smoothed with a Savitzky–Golay procedure using an 11-band moving window and second-order polynomial fitting before classification and feature selection.",
+    "Anderegg et al. (2019): Septoria tritici blotch of wheat, ASD canopy spectra: Savitzky–Golay filter with a window of 11 spectral bands and a third-order polynomial.",
+    "Mandal et al. (2022): Rice blast, ASD spectra (IARI); Savitzky–Golay filter with a window of 2n + 1 points (n = half-width) used to reduce random noise; first derivative by least-squares polynomial fitting.",
+    "Ma et al. (2026); Selvaprakash et al. (2026): Rice blast; Savitzky–Golay smoothing of canopy (Ma) and leaf (Selvaprakash, 350–2500 nm) spectra before band selection.",
+    "Chen et al. (2023): Tobacco viruses; Savitzky–Golay smoothing of ASD leaf spectra gave the best SVM model; full 350–2500 nm range used.",
+    "Meng et al. (2020): Southern corn rust; leaf-clip spectra trimmed at the noisy ends (400–2450 nm) before building disease indices.",
+    "Lv et al. (2023); Zhang et al. (2012): Southern corn leaf blight: first derivatives at every band; wheat powdery mildew: derivative features of the red edge.",
+    "Mandal et al. (2023): Rice blast; 1-nm spectra averaged to 10-nm bands before band selection and the two-band index search.",
+    "Bijlwan et al. (2025): Crop disease severity models; inputs centred and scaled with the training-part constants."
+   ],
+   "follow": [
+    "Savitzky and Golay (1964): Smoothing and first derivative with one filter.",
+    "Falcioni et al. (2026): Same instrument mode, range and filter (11, 2).",
+    "Eljanyani et al. (2026): Same filter (11, 2) for smoothing and first derivative on ASD contact spectra.",
+    "Liu et al. (2026b): Same filter (11, 2) for leaf-level disease grading.",
+    "Abdulridha et al. (2023): Same 11-point window and second order.",
+    "Anderegg et al. (2019): An 11-band window on ASD data (here with second order).",
+    "Mandal et al. (2022): Window rule and derivative by the same filter on ASD data.",
+    "Ma et al. (2026); Selvaprakash et al. (2026): Same filter before the searches.",
+    "Chen et al. (2023): Smoothing; full range including water bands.",
+    "Meng et al. (2020): Noisy ends removed.",
+    "Lv et al. (2023); Zhang et al. (2012): First derivative.",
+    "Mandal et al. (2023): Band averaging (here 5 nm) for the searches.",
+    "Bijlwan et al. (2025): One z-score with training-leaf constants."
+   ],
+   "concept": "",
+   "why": "Smoothing must come before the derivative; the detector ends are noisy; with a contact probe the water bands measure leaf water; neighbouring 1-nm values are almost identical."
+  },
+  "L4": {
+   "title": "Indices, red-edge and continuum-removal parameters, and the single z-score of the leaf features",
+   "did": [
+    "Mandal et al. (2023): Rice blast; 26 published indices and two new blast indices; REP, red-edge amplitude and area.",
+    "Zhang et al. (2012): Wheat powdery mildew; 11 indices and red-edge parameters among the leaf spectral features.",
+    "Mahlein et al. (2013); Apan et al. (2004): Sugar-beet diseases (Healthy Index); sugarcane orange rust (DWSI).",
+    "Selvaprakash et al. (2026): Rice blast (IARI); leaf spectral index RBI = (R1068 − R1560)/(R1068 + R1560) from the best band pair.",
+    "Shukla et al. (2023): Alternaria blight of mustard (Bharatpur, 2016-17 and 2017-18); ASD FieldSpec 4 leaf spectra of severity grades 0–4; noisy regions removed and Savitzky–Golay smoothing; sensitivity analysis (correlation of reflectance, first and second derivatives with the grade, r > 0.65) and continuum removal (convex hull through the local maxima, end bands = 1) used side by side to select sensitive regions; continuum-removed spectra differed between grades in 400–560, 561–750, 750–760, 930–1100 and 1110–1350 nm, with sensitive bands at 424, 712 and 757 nm; both methods gave nearly the same regions.",
+    "Kokaly and Clark (1999): Leaf biochemistry from dried-leaf spectra: continuum removed over absorption features (around 1730, 2100 and 2300 nm), band depth BD = 1 − R/R c normalised by the depth at the band centre, and related to nitrogen, lignin and cellulose by stepwise regression."
+   ],
+   "follow": [
+    "Mandal et al. (2023): Published indices and red-edge parameters.",
+    "Zhang et al. (2012): Indices plus red-edge parameters at leaf level.",
+    "Mahlein et al. (2013); Apan et al. (2004): Disease indices included.",
+    "Selvaprakash et al. (2026): RBIR in its published normalised-difference form.",
+    "Shukla et al. (2023): Same continuum removal on ASD leaf spectra of mustard and the same five regions.",
+    "Kokaly and Clark (1999): SWIR absorption features at 2100 and 2300 nm added for the contact-probe spectra."
+   ],
+   "concept": "",
+   "why": "Same index set as the UAV HS data, so leaf and canopy indices can be compared."
+  },
+  "L5.1": {
+   "title": "Leaf response: mean spectra, differences and correlation",
+   "did": [
+    "Mandal et al. (2023): Rice blast; spectra of each severity level and their difference from healthy plants; correlation of 26 indices with the score (indices with r ≥ 0.8 used for regression).",
+    "Mahlein et al. (2010): Sugar-beet leaves with three diseases; spectral difference at each wavelength.",
+    "Lv et al. (2023); Tian et al. (2021): Leaf spectra compared stage by stage (asymptomatic, symptomatic).",
+    "Zhang et al. (2022): Rice leaf blast; the spread (standard deviation) of whole-leaf reflectance differed between disease grades.",
+    "Cross et al. (2024): Wheat stripe rust; leaf spectra scored in 10 classes and canopy spectra in 5; exact class accuracy 45–52%, rising to 79–96% when one class off was allowed (neighbouring classes overlap)."
+   ],
+   "follow": [
+    "Mandal et al. (2023): Class curves, difference from grade 0 and correlation.",
+    "Mahlein et al. (2010): Difference spectra.",
+    "Lv et al. (2023); Tian et al. (2021): Stage-wise comparison.",
+    "Zhang et al. (2022): Leaf spectra compared between grades.",
+    "Cross et al. (2024): Leaf spectra by severity class; overlap of neighbouring grades expected."
+   ],
+   "concept": "",
+   "why": "Model-free evidence of where and how white rust changes the leaf spectrum."
+  },
+  "L5.2": {
+   "title": "Effective wavelength ranges and optimal wavelengths by Shapley additive explanations and competitive",
+   "did": [
+    "Ma et al. (2026): Rice blast; NDSI/RSI R² maps (R² > 0.5) and SHAP-CARS with MCCV and CARS.",
+    "Tian et al. (2021): Rice leaf blast; top 5% of features by separability."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same maps and SHAP-CARS.",
+    "Tian et al. (2021): Top-5% fall-back."
+   ],
+   "concept": "",
+   "why": "Same chain as the UAV data (Steps 1.2.1–1.2.2)."
+  },
+  "L5.3": {
+   "title": "Leaf indices: best normalised difference and ratio spectral indices and the White Rust Index",
+   "did": [
+    "Mahlein et al. (2013): Sugar-beet diseases; spectral disease index = normalised difference of two wavelengths at least 50 nm apart plus a weighted single wavelength (weights −1 to 1); 6-nm resolution; best 25% of RELIEF-F wavelengths searched.",
+    "Ma et al. (2026): Rice blast; R² maps of all NDSI and RSI band pairs used to locate the bands related to severity.",
+    "Thenkabail et al. (2004): Hyperspectral narrow bands (400–2500 nm) for crops and vegetation: 22 optimal bands characterised and classified the vegetation; accuracy rose only marginally up to 30 bands, leaving 138 of 168 narrow bands redundant.",
+    "Mandal et al. (2023); Selvaprakash et al. (2026): Rice blast; exhaustive two-band searches gave new blast indices (Mandal et al.: RBI = R1148/R1301 and NDBI from the same pair; Selvaprakash et al.: RBI = (R1068 − R1560)/(R1068 + R1560))."
+   ],
+   "follow": [
+    "Mahlein et al. (2013): WRI form, 50-nm rule and weights (search space changed, see notes).",
+    "Ma et al. (2026): Candidate pairs taken from the R² map.",
+    "Thenkabail et al. (2004): Coarser steps (5 nm, λ3 10 nm) justified by band redundancy.",
+    "Mandal et al. (2023); Selvaprakash et al. (2026): Exhaustive pair search."
+   ],
+   "concept": "",
+   "why": "A data-driven leaf index for white rust that can be compared with the canopy WRI."
+  },
+  "L5.4": {
+   "title": "Redundancy filter and Relief-F ranking of the leaf indices",
+   "did": [
+    "Lin et al. (2024): Early detection of rice sheath blight from ASD FieldSpec 3 canopy spectra (5–7 days after inoculation): key wavelengths and vegetation indices kept by random-forest recursive feature elimination were ranked by their Jeffries–Matusita distance between healthy and diseased samples; the top feature was kept and every feature with Pearson r > 0.9 to it was removed, and this was repeated until no feature was left.",
+    "Anderegg et al. (2019): Septoria tritici blotch of wheat, ASD canopy spectra over the season: redundant spectral vegetation indices removed by pairwise Pearson correlation of their temporal-dynamics parameters – maximum r = 0.9 for change parameters and r = 0.95 for key time-points (more collinear); of a redundant pair one index was kept, preferring narrow-band, physiologically interpretable and wheatspecific indices.",
+    "Ruan et al. (2022): Wheat stripe rust predicted from Sentinel-2 phenology-based vegetation indices and meteorological features: candidate features screened by an independent t-test (p < 0.001) and then features correlated with each other at |R| > 0.9 removed (applied to the meteorological features).",
+    "Ma et al. (2026): Rice blast; correlation among indices and Relief ranking (top five).",
+    "Lv et al. (2023): Southern corn leaf blight; RELIEF-F weights ranked the features; the top 10% were kept.",
+    "Nitu et al. (2025): Pearson and Spearman correlation between vegetation indices; coefficients above 0.9 taken as strong redundancy (no universal threshold)."
+   ],
+   "follow": [
+    "Lin et al. (2024): Same greedy correlation step with r > 0.9 on wavelengths and indices of a crop disease; relevance by |r| with the DI (Tasks B, C) or JM distance (Task A, as Lin et al.).",
+    "Anderegg et al. (2019): Pairwise correlation filter among vegetation indices in a crop disease study, with 0.9 as one of its limits.",
+    "Ruan et al. (2022): Same |r| > 0.9 rule between features in a crop disease study.",
+    "Ma et al. (2026): Same filter idea and Relief ranking.",
+    "Lv et al. (2023): Relief-F ranking of leaf features.",
+    "Nitu et al. (2025): Same 0.9 redundancy cut-off for the leaf indices."
+   ],
+   "concept": "",
+   "why": "Same rule as the UAV indices (Activity 1.4)."
+  },
+  "L5.5": {
+   "title": "Variance inflation factor and the leaf disease-specific feature set",
+   "did": [
+    "Lv et al. (2023): Southern corn leaf blight; features with VIF above 10 not used for modelling."
+   ],
+   "follow": [
+    "Lv et al. (2023): Same rule."
+   ],
+   "concept": "",
+   "why": "Collinear inputs make leaf models unstable."
+  },
+  "L5.6": {
+   "title": "Separability of the leaf grades (Jeffries–Matusita distance)",
+   "did": [
+    "Mandal et al. (2023): Rice blast; Jeffries–Matusita distance between the ten severity levels on the bands chosen by GA-PLS; almost all pairs separable (JM > 1.92) except levels 4 and 5."
+   ],
+   "follow": [
+    "Mandal et al. (2023): Same JM analysis between grades."
+   ],
+   "concept": "",
+   "why": "Shows which grades the selected features separate before any classifier."
+  },
+  "L5.7": {
+   "title": "Principal component analysis of the leaf spectra",
+   "did": [
+    "Selvaprakash et al. (2026): Rice blast; PCA of leaf spectra; most variance in five components.",
+    "Shukla et al. (2024): Aphid-infested mustard; PCA loadings identified key bands.",
+    "Bijlwan et al. (2025): Wheat diseases; variables z-scored (mean 0, SD 1) before principal component analysis so that variables with large values do not dominate."
+   ],
+   "follow": [
+    "Selvaprakash et al. (2026): Exploratory PCA.",
+    "Shukla et al. (2024): PCA on mustard spectra.",
+    "Bijlwan et al. (2025): z-score before PCA."
+   ],
+   "concept": "",
+   "why": "Shows the main structure of the data and the overlap of grades."
+  },
+  "L6": {
+   "title": "Leaf models",
+   "did": [
+    "Ma et al. (2026): Rice blast; DT-EDNet and comparison networks with identical settings.",
+    "Tian et al. (2021); Lv et al. (2023): Leaf spectra; SFFS-wrapped SVM, k-NN and LDA.",
+    "Chen et al. (2023); Mandal et al. (2023): Tobacco viruses: SVM and random forest on ASD leaf spectra (binary and six-grade models); rice blast: SVM, random forest, PLS and MARS on ASD canopy spectra.",
+    "Zhang et al. (2022): Rice leaf blast severity grades classified with SVM and a probabilistic neural network (PNN) at the jointing, booting and heading stages; with the standard deviation of whole-leaf reflectance as input, SVM accuracy was 92.20–97.78% (full-spectrum SVM 85.26–88.89%)."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same networks and settings.",
+    "Tian et al. (2021); Lv et al. (2023): SFFS + ML models.",
+    "Chen et al. (2023); Mandal et al. (2023): Same ML models on ASD spectra.",
+    "Zhang et al. (2022): SVM and a neural network on leaf spectra for grades."
+   ],
+   "concept": "",
+   "why": "Gives the leaf-level detection and grading models and shows how much information a single leaf spectrum carries."
+  },
+  "L7": {
+   "title": "Leaf test metrics",
+   "did": [
+    "Ma et al. (2026): Rice blast; OA, kappa, macro recall, macro-F1 and per-class scores.",
+    "Lv et al. (2023): Southern corn leaf blight; overall accuracy and macro-F1 for asymptomatic detection, symptomatic detection and severity classes.",
+    "Mandal et al. (2023): Rice blast; R², RMSE and RPD.",
+    "Cohen (1968); Brodersen et al. (2010): Weighted kappa for ordered classes; balanced accuracy as the mean recall of the classes."
+   ],
+   "follow": [
+    "Ma et al. (2026): Same classification metrics.",
+    "Lv et al. (2023): Same metrics at leaf level.",
+    "Mandal et al. (2023): Regression metrics.",
+    "Cohen (1968); Brodersen et al. (2010): Quadratic weighted kappa and balanced accuracy."
+   ],
+   "concept": "",
+   "why": "Same metrics as the UAV models (Step 2.7)."
+  },
+  "L8": {
+   "title": "Leaf calendar and crop baseline",
+   "did": [
+    "Meyer et al. (2018): Spatio-temporal machine learning; models that learned time and location looked accurate under random validation; leave-time-out validation exposed it.",
+    "Roberts et al. (2017): Cross-validation for structured data; groups and time blocks must be held out together.",
+    "Zhang et al. (2014a): Wheat powdery mildew; a non-sensor forecast model compared with one that added remotely sensed features."
+   ],
+   "follow": [
+    "Meyer et al. (2018): Calendar-only M0 and leave-one-date-out test.",
+    "Roberts et al. (2017): Plot bootstrap and date blocks.",
+    "Zhang et al. (2014a): Non-sensor reference model; sensor credited with its gain."
+   ],
+   "concept": "",
+   "why": "Leaf grade rises with days after inoculation and differs by leaf position, variety and stage; the leaf spectrum is credited only with what it adds to this calendar and crop information. Leaves of healthy plots are left out because their grade is 0 by design."
+  },
+  "L9": {
+   "title": "Pre-symptomatic leaves",
+   "did": [
+    "Gold et al. (2020): Potato late and early blight; leaf spectra detected infection before symptoms.",
+    "Tian et al. (2021): Rice leaf blast; asymptomatic leaves detected from leaf spectra.",
+    "Lv et al. (2023): Southern corn leaf blight; asymptomatic detection from leaf-clip spectra.",
+    "Terentev et al. (2023): Wheat leaf rust; VIS-NIR leaf spectrometry agreed with hyperspectral images and detected infection from the fourth day after inoculation.",
+    "Zhang et al. (2024): Tomato bacterial leaf spot; water (about 1400 nm) and 750 nm bands drove presymptomatic detection."
+   ],
+   "follow": [
+    "Gold et al. (2020): Pre-symptomatic leaf spectra.",
+    "Tian et al. (2021): Asymptomatic leaf detection.",
+    "Lv et al. (2023): Asymptomatic leaf detection.",
+    "Terentev et al. (2023): Early leaf changes.",
+    "Zhang et al. (2024): Pre-symptomatic leaf features."
+   ],
+   "concept": "",
+   "why": "Tests whether the leaf spectrum shows white rust before symptoms and compares this with the canopy (Objective 3)."
+  },
+  "K1": {
+   "title": "Matching leaves to UAV subplot samples",
+   "did": [
+    "Martínez-Martínez et al. (2018): Common bean angular leaf spot; severity estimated from leaf reflectance and from canopy reflectance of the same crop, and the two scales compared.",
+    "Yu et al. (2021): Pine wilt disease; field spectrometer data of sampled trees and UAV hyperspectral data of the same trees compared for early detection.",
+    "Cross et al. (2024): Wheat stripe rust; leaf and canopy reflectance of the same plots used to predict severity with random forest."
+   ],
+   "follow": [
+    "Martínez-Martínez et al. (2018): Leaf and canopy spectra of the same plants compared.",
+    "Yu et al. (2021): Ground spectra matched to UAV pixels of the same plants.",
+    "Cross et al. (2024): Leaf and canopy data of the same plots."
+   ],
+   "concept": "",
+   "why": "Leaf and canopy can be compared only on the same plants, subplots and dates."
+  },
+  "K2": {
+   "title": "Agreement of the centre-plant grade with the subplot disease index",
+   "did": [
+    "Mishra et al. (2009): White rust of Indian mustard; leaf-based disease index from graded leaves.",
+    "Liu et al. (2024): Wheat powdery mildew; plot disease index from graded leaves of sampled plants compared with UAV plot features."
+   ],
+   "follow": [
+    "Mishra et al. (2009): Same disease index formula for the plant and the subplot.",
+    "Liu et al. (2024): Plot DI from sampled plants as the canopy label."
+   ],
+   "concept": "",
+   "why": "The ASD measures one plant, the UAV sees the whole subplot; the agreement of the labels limits how well leaf results can agree with canopy results."
+  },
+  "K3": {
+   "title": "Resampling the leaf spectra to the camera bands",
+   "did": [
+    "Zeng et al. (2017): Multispectral camera and spectrometer on one UAV: precise alignment of the spectrometer footprint with the image, then fusion to estimate spectra for every multispectral pixel.",
+    "Zheng et al. (2018): Wheat yellow rust; canopy hyperspectral data resampled to the Sentinel-2 bands with their spectral response functions to build and test a new index.",
+    "Poblete et al. (2023): Vascular pathogens; detection from satellite multispectral bands compared with airborne hyperspectral and thermal detection."
+   ],
+   "follow": [
+    "Zeng et al. (2017): Point spectra related to image pixels after alignment and band matching.",
+    "Zheng et al. (2018): Resampling to another sensor with its band responses.",
+    "Poblete et al. (2023): Transfer of disease features to a sensor with fewer bands."
+   ],
+   "concept": "",
+   "why": "Leaf and canopy spectra can be compared band by band, and leaf formulas applied to camera data, only on the same bands."
+  },
+  "K4": {
+   "title": "Band-wise agreement and response of leaf and canopy spectra",
+   "did": [
+    "Bohnenkamp et al. (2019): Wheat yellow rust; hyperspectral imaging from a ground vehicle and from a UAV compared; spectral differences between scales influenced which features were relevant.",
+    "Cross et al. (2024): Wheat stripe rust; leaf reflectance gave better severity models than canopy reflectance; important regions differed between scales.",
+    "Martínez-Martínez et al. (2018): Angular leaf spot; leaf and canopy spectra both related to severity, with different accuracy."
+   ],
+   "follow": [
+    "Bohnenkamp et al. (2019): Scale-dependent spectral response compared band by band.",
+    "Cross et al. (2024): Leaf vs canopy response compared.",
+    "Martínez-Martínez et al. (2018): Severity response at both scales."
+   ],
+   "concept": "",
+   "why": "Shows in which spectral regions the leaf signal of white rust is kept, weakened or changed at canopy scale (soil, shadow, structure and flowers act only at canopy scale)."
+  },
+  "K5": {
+   "title": "Overlap of the selected leaf and canopy features",
+   "did": [
+    "Lv et al. (2023): Southern corn leaf blight; sensitive features of two experiments merged when they lay within 10 nm of each other.",
+    "Bohnenkamp et al. (2019): Wheat yellow rust; feature sets transferred between scales performed worse than features selected on each data set itself."
+   ],
+   "follow": [
+    "Lv et al. (2023): The 10-nm rule for common bands.",
+    "Bohnenkamp et al. (2019): Leaf and canopy selections are made separately and only compared."
+   ],
+   "concept": "",
+   "why": "Features selected at both scales are robust white rust features; features found at one scale only show what the other scale misses."
+  },
+  "K6": {
+   "title": "Leaf indices computed on canopy spectra",
+   "did": [
+    "Liu et al. (2026a): Wheat powdery mildew; a specific vegetation index developed from ground spectra and used to track the disease from UAV images.",
+    "Mahlein et al. (2013): Spectral disease indices with a single optimised threshold scored by balanced accuracy.",
+    "Yu et al. (2021): Pine wilt disease; ground-spectrometer features compared with UAV hyperspectral features for early detection."
+   ],
+   "follow": [
+    "Liu et al. (2026a): Leaf/ground index tested at UAV scale.",
+    "Mahlein et al. (2013): Threshold and balanced accuracy for the transferred index.",
+    "Yu et al. (2021): Ground-derived features applied to UAV data."
+   ],
+   "concept": "",
+   "why": "A leaf index that still follows the DI on canopy spectra can be used from the UAV and carried to cheaper sensors."
+  },
+  "K7": {
+   "title": "Frozen leaf model applied to canopy spectra",
+   "did": [
+    "Bohnenkamp et al. (2019): Wheat yellow rust; models and features transferred from one imaging scale to another performed worse than those built on the data set itself.",
+    "Zheng et al. (2018): Index built on hyperspectral data and tested on simulated and real Sentinel-2 data.",
+    "Conn et al. (1990): Disease assessment key (area diagrams) for rapeseed-mustard, usable for white rust; leaf limits 1–5, 6–10, 11–25, 26–50 and > 50%."
+   ],
+   "follow": [
+    "Bohnenkamp et al. (2019): Transfer tested with a frozen model and compared with the canopy model.",
+    "Zheng et al. (2018): A model built at one scale tested on another sensor.",
+    "Conn et al. (1990): Same limits for leaf grades and DI classes, so classes can be compared."
+   ],
+   "concept": "",
+   "why": "Tests directly whether a model learned from leaves can grade canopies; the result is compared with the canopy model of Objective 2 on the same test plots."
+  },
+  "N1": {
+   "title": "Pots, treatments, plants and layout",
+   "did": [
+    "Mishra et al. (2009): White rust of Indian mustard: potted seedlings of six Brassica juncea genotypes inoculated with Albugo candida, with uninoculated control plants.",
+    "Veys et al. (2019): Light leaf spot of oilseed rape: 18 inoculated and 5 mock-inoculated plants grown in pots and imaged from 3 to 31 days after inoculation.",
+    "Baranowski et al. (2015): Oilseed rape grown in 7 × 7 cm pots (four replicates of 14 pots, one plant per pot) and inoculated with Alternaria species; control plants kept for comparison."
+   ],
+   "follow": [
+    "Mishra et al. (2009): Inoculated and uninoculated potted plants of the same host and pathogen.",
+    "Veys et al. (2019): Inoculated and healthy pots imaged over time.",
+    "Baranowski et al. (2015): One plant per pot of a Brassica crop for sensor measurements."
+   ],
+   "concept": "",
+   "why": "The same treatments as the field let the plant and field results be compared (Step N17); the healthy pots give the healthy reference of every treatment and date; one plant per pot makes each image, disease index and physiology sample belong to one plant."
+  },
+  "N2": {
+   "title": "Droplet inoculation and high humidity under a polythene cover",
+   "did": [
+    "Mishra et al. (2009): White rust of Indian mustard: potted plants inoculated with 10-µL droplets of a zoosporangial suspension (1.44 × 105 mL−1) and kept in a humid chamber at 80–90% RH and 19 °C for 3 days; incubation period 10–13 days.",
+    "Dev et al. (2019): After inoculation the plants were kept in a propagator box in the dark for 72 h at > 90% RH and 18 ± 2 °C, then at > 80% RH; disease appeared 10–15 days after inoculation.",
+    "Baranowski et al. (2015): Oilseed rape: relative humidity raised to 85% for 72 h by covering the plants with plastic hoods after inoculation.",
+    "Pandey et al. (2013): Zoosporangial suspension kept cool so that zoospores are released before inoculation; incubation period 4–9 days and latent period 9–12 days."
+   ],
+   "follow": [
+    "Mishra et al. (2009): Same droplet inoculation, humidity and temperature.",
+    "Dev et al. (2019): High humidity for 72 h; symptoms expected about 10–15 DAI.",
+    "Baranowski et al. (2015): A plastic cover for 72 h.",
+    "Pandey et al. (2013): Same suspension preparation as the field."
+   ],
+   "concept": "",
+   "why": "A. candida needs free water and high humidity to infect; maintaining this moisture is the reason for the pot experiment. Droplets of a known volume and concentration give a known dose on every leaf (Mishra et al., 2009), and the healthy plants receive the same treatment with water."
+  },
+  "N3": {
+   "title": "Data-collection dates and the order of work on each date",
+   "did": [
+    "Mahlein et al. (2019): Fusarium head blight under controlled conditions: thermal, fluorescence and hyperspectral measurements made one after another on the same day; thermal imaging in the greenhouse from 8:00 to 9:30 am.",
+    "Veys et al. (2019): Plants scanned at 3, 6, 9, 12, 15, 18, 21, 24, 27 and 31 days after inoculation."
+   ],
+   "follow": [
+    "Mahlein et al. (2019): All sensors on the same day, at a fixed time and in a fixed order.",
+    "Veys et al. (2019): Repeated measurements every few days from inoculation."
+   ],
+   "concept": "",
+   "why": "The same intervals as the field make the plant and canopy results comparable date by date; a fixed order keeps the measurements comparable: images first (leaves undisturbed), then ASD, then grading (leaves are turned over), then destructive samples."
+  },
+  "N4": {
+   "title": "Imaging each plant from above (RGB, MX, thermal and hyperspectral cameras)",
+   "did": [
+    "Veys et al. (2019): Whole oilseed rape plants imaged from above with a multispectral imaging system; infection detected 12 days after inoculation, 13 days before visible symptoms.",
+    "Baranowski et al. (2015): Thermal camera held perpendicular to the leaves (0.6 m and 1.5 m); emissivity of the leaves 0.98; measurements at 21 °C and 70% RH.",
+    "Zhang et al. (2024): Tomato leaves imaged on different background materials: in the visible–nearinfrared range the white and black backgrounds gave different reflectance; a black background is recommended for consistent results.",
+    "Yue et al. (2019): UAV RGB textures depend on the ground resolution (1–30 cm) and on canopy cover.",
+    "Leinonen and Jones (2004): Visible and thermal images registered with ground control points before the leaf area of the visible image was used on the thermal image.",
+    "Mahlein et al. (2019): Fusarium head blight under controlled conditions: hyperspectral images of inoculated and non-inoculated wheat ears recorded together with thermal and chlorophyll-fluorescence images on the days after inoculation."
+   ],
+   "follow": [
+    "Veys et al. (2019): Whole pot imaged from above.",
+    "Baranowski et al. (2015): Fixed distance, perpendicular view, emissivity 0.98, air conditions recorded.",
+    "Zhang et al. (2024): Same black background in every image.",
+    "Yue et al. (2019): Fixed distance so that pixel size and texture stay the same.",
+    "Leinonen and Jones (2004): Four markers in every image as control points (Step N9).",
+    "Mahlein et al. (2019): Hyperspectral images of inoculated and healthy plants beside thermal images."
+   ],
+   "concept": "",
+   "why": "A fixed distance keeps the pixel size the same on all dates, so texture and other features stay comparable (texture depends on pixel size; Yue et al., 2019). A fixed black background and reference targets in every image make the images comparable between pots and dates."
+  },
+  "N5": {
+   "title": "Leaf grading, plant disease index and labels",
+   "did": [
+    "Mishra et al. (2009): White rust of Indian mustard: DI = sum of all numerical ratings × 100 / (maximum grade × number of leaves examined).",
+    "Conn et al. (1990): Disease assessment key with area diagrams of 1, 5, 10, 20, 30 and 50% of the leaf area with lesions; usable for white rust.",
+    "Chou et al. (2000): Albugo candida on Arabidopsis: blisters visible on the lower surface 8 days after inoculation while the upper surface showed no symptoms.",
+    "Tian et al. (2021): Rice leaf blast: leaves that eventually showed stable lesions were labelled infected at the asymptomatic stage; leaves clean on all days were healthy.",
+    "Lv et al. (2023): Southern corn leaf blight: inoculated leaves were infected samples if they finally showed stable lesions; control leaves clean on all days were healthy."
+   ],
+   "follow": [
+    "Mishra et al. (2009): Same DI formula.",
+    "Conn et al. (1990): Same grading key as the field.",
+    "Chou et al. (2000): Both surfaces graded.",
+    "Tian et al. (2021): Pre-symptomatic labels from later symptoms.",
+    "Lv et al. (2023): Same labelling rule."
+   ],
+   "concept": "",
+   "why": "The plant DI is the reference of every plant model, computed with the same scale and formula as the field (Step A3), so that plant and field are comparable."
+  },
+  "N6": {
+   "title": "ASD leaf spectra of each plant (leaf level)",
+   "did": [
+    "Shukla et al. (2023): Alternaria blight of mustard: ASD FieldSpec 4 leaf spectra of severity grades 0–4; noisy regions removed and Savitzky–Golay smoothing.",
+    "Chen et al. (2023): Tobacco viruses: ASD FieldSpec 4 leaf spectra of graded leaves; Savitzky–Golay smoothing with a 5-point window and second-order polynomial.",
+    "Gold et al. (2020): Potato late and early blight: contact leaf spectra separated infected from healthy plants with more than 80% accuracy two to four days before visible symptoms."
+   ],
+   "follow": [
+    "Shukla et al. (2023): ASD leaf spectra of graded mustard leaves.",
+    "Chen et al. (2023): ASD leaf spectra related to leaf grades.",
+    "Gold et al. (2020): Contact leaf spectra for pre-symptomatic detection."
+   ],
+   "concept": "",
+   "why": "The contact probe has its own light source, so the readings do not depend on the light in the glasshouse; leaf spectra of graded leaves link the glasshouse to the leaf-level analysis of the field (Part L), while the hyperspectral image gives the plant-level spectrum."
+  },
+  "N7": {
+   "title": "Biophysical and biochemical parameters",
+   "did": [
+    "Mishra et al. (2009): White rust of Indian mustard: protein, total phenols and sugars of inoculated leaves of six genotypes related to the disease index.",
+    "Maimaitijiang et al. (2017): Soybean: biochemical (chlorophyll content, nitrogen concentration) and biophysical parameters (leaf area index, fresh and dry biomass) estimated from fused RGB, multispectral and thermal data.",
+    "Yu et al. (2025): Rice sheath blight: ASD spectra measured with gas exchange (LI-6800) and chlorophyll fluorescence during infection."
+   ],
+   "follow": [
+    "Mishra et al. (2009): Biochemical parameters of infected and healthy plants of the same host and pathogen.",
+    "Maimaitijiang et al. (2017): Parameters measured as targets for sensor-based estimation.",
+    "Yu et al. (2025): Gas exchange on the same plants as the spectra."
+   ],
+   "concept": "",
+   "why": "They show what the disease does to the plant and are the targets of the estimation models (Step N16)."
+  },
+  "N8": {
+   "title": "Calibration of the images",
+   "did": [
+    "Aasen et al. (2018): Review of UAV spectral sensing: radiometric calibration with reference panels and quality checks.",
+    "Liu et al. (2024): Wheat powdery mildew: multispectral images converted to reflectance with an empirical method and three target cloths.",
+    "Baranowski et al. (2015): Thermal images of oilseed rape leaves with an emissivity of 0.98, air temperature and RH recorded."
+   ],
+   "follow": [
+    "Aasen et al. (2018): Panel-based reflectance calibration.",
+    "Liu et al. (2024): Empirical line with a reference target.",
+    "Baranowski et al. (2015): Emissivity 0.98 and air conditions in the temperature conversion."
+   ],
+   "concept": "",
+   "why": "Only calibrated values can be compared between pots, dates and the field."
+  },
+  "N9": {
+   "title": "Band alignment and co-registration of the four cameras",
+   "did": [
+    "Leinonen and Jones (2004): The visible image was warped onto the thermal image with ground control points, a first-order polynomial and nearest neighbour, before the classified leaf area was laid over the thermal image.",
+    "Aasen et al. (2018): Images recorded by separate sensors need spatial co-registration."
+   ],
+   "follow": [
+    "Leinonen and Jones (2004): Markers as control points; first-order warp; nearest neighbour.",
+    "Aasen et al. (2018): All three cameras registered before the mask is shared."
+   ],
+   "concept": "",
+   "why": "The MX lenses are a few centimetres apart, which shifts the bands by many pixels at 1 m; the crop mask (Step N10) must fall on the same leaves in every camera."
+  },
+  "N10": {
+   "title": "Background removal: crop mask of each pot image",
+   "did": [
+    "Veys et al. (2019): Oilseed rape images: the background was removed with an OSAVI mask (soil factor 0.16, R800 and R670) corrected by an Otsu threshold.",
+    "Zhang et al. (2019a): Maize canopy temperature: canopy map from the RGB image by an Otsu threshold of the red–green ratio index; mixed canopy–soil pixels of the coarser thermal camera biased canopy temperature.",
+    "Baranowski et al. (2015): Thermal images of oilseed rape: the areas of individual leaves were selected with a polygon tool and the temperatures of all pixels inside were used.",
+    "Maimaitijiang et al. (2020): A binary mask from a classification of the multispectral image excluded soil and weed pixels from all spectral, structure, thermal and texture features.",
+    "Pandey et al. (2013): A. candida isolates: small pustules (0.5–1.5 mm) in the New Delhi and Hisar isolates.",
+    "Woebbecke et al. (1995): Colour indices for separating plants from soil and residue; the excess green index separated plants best.",
+    "Otsu (1979): Automatic threshold that maximises the between-class variance of a grey-level histogram."
+   ],
+   "follow": [
+    "Veys et al. (2019): Same OSAVI + Otsu background removal (MX bands 840 and 668 nm).",
+    "Zhang et al. (2019a): Mask from a finer image used on the thermal image; edge pixels left out by the buffer.",
+    "Baranowski et al. (2015): Leaf area as polygons on the thermal image; mean of the pixels inside.",
+    "Maimaitijiang et al. (2020): One crop mask for all cameras.",
+    "Pandey et al. (2013): Hole-filling size chosen to keep pustules inside the crop area.",
+    "Woebbecke et al. (1995): RGB check mask.",
+    "Otsu (1979): Threshold of the OSAVI image."
+   ],
+   "concept": "",
+   "why": "Soil, pot and background change reflectance and temperature independently of disease; only crop pixels are averaged (overall change of the pot). Pustules are white and have a low OSAVI, so without hole filling the threshold would remove part of the disease itself."
+  },
+  "N11": {
+   "title": "Plant features: averages over the crop mask",
+   "did": [
+    "Ma et al. (2026): Rice blast: the sample spectrum was the average reflectance of the rice pixels in each region of interest.",
+    "Fei et al. (2023): Wheat yield from RGB, multispectral and thermal sensors: the average of all extracted pixel values of each plot was used as its feature.",
+    "Oerke et al. (2006): Cucumber downy mildew: the maximum temperature difference within a leaf increased during pathogenesis, but air temperature and humidity also changed leaf temperature.",
+    "Liu et al. (2024): Wheat powdery mildew: band reflectance, vegetation indices, GLCM textures and canopy temperature per plot."
+   ],
+   "follow": [
+    "Ma et al. (2026): Mean of the crop pixels as the sample value.",
+    "Fei et al. (2023): One averaged value per unit and camera.",
+    "Oerke et al. (2006): MTD and normalised temperatures.",
+    "Liu et al. (2024): Same feature groups."
+   ],
+   "concept": "",
+   "why": "The overall change of the plant is used, not single spots; one value per feature and plant matches the plant DI."
+  },
+  "N12": {
+   "title": "Split by pot, inner validation and the single z-score",
+   "did": [
+    "Bijlwan et al. (2025): Wheat yellow rust and powdery mildew: 70% of the samples for training with grid search and 3-fold cross-validation, 30% for the test.",
+    "Ma et al. (2026): Rice blast: features selected and models trained on the training data only and tested once on independent data."
+   ],
+   "follow": [
+    "Bijlwan et al. (2025): About 70:30 split with 3-fold inner validation.",
+    "Ma et al. (2026): Test pots used once at the end."
+   ],
+   "concept": "",
+   "why": "All dates of a pot are related, so a pot must be either training or test; the same 33/15 ratio as the field keeps the designs comparable."
+  },
+  "N13": {
+   "title": "Objective 1 in pots: characterisation and feature selection",
+   "did": [
+    "Shukla et al. (2023): Alternaria blight of mustard: sensitive regions from the correlation of reflectance and derivatives with the grade and from continuum removal (400–560, 561–750, 750–760, 930–1100, 1110–1350 nm).",
+    "Mahlein et al. (2013): Sugar-beet leaf diseases under controlled inoculation: disease-specific indices from the most relevant wavelengths of leaf spectra.",
+    "Lin et al. (2024): Rice sheath blight: features ranked by relevance, and features with Pearson r above 0.9 with a better-ranked feature removed.",
+    "Mishra et al. (2009): White rust of Indian mustard: biochemical constituents of inoculated leaves related to the disease index."
+   ],
+   "follow": [
+    "Shukla et al. (2023): Sensitive regions of the plant and leaf spectra.",
+    "Mahlein et al. (2013): Disease-specific features under controlled conditions.",
+    "Lin et al. (2024): Same redundancy filter.",
+    "Mishra et al. (2009): Physiology related to DI."
+   ],
+   "concept": "",
+   "why": "Shows how white rust changes each sensor signal under controlled conditions and gives the input features of the models (N14–N16)."
+  },
+  "N14": {
+   "title": "Objective 2 in pots: single-sensor detection, severity grades, DI and multi-sensor fusion",
+   "did": [
+    "Mahlein et al. (2019): Fusarium head blight under controlled conditions: SVM on thermal, fluorescence and hyperspectral parameters alone and combined; thermal + hyperspectral gave the best mean accuracy (90%) and adding fluorescence did not improve it (87%).",
+    "Abdulridha et al. (2019): Citrus canker: laboratory hyperspectral leaf images classified with RBF and KNN into healthy and asymptomatic, early and late stages (RBF 94%, 96% and 100%).",
+    "Chen et al. (2023): Tobacco viruses: binary (healthy/infected) and six-grade models from ASD leaf spectra.",
+    "Feng et al. (2022): Wheat powdery mildew: indices, temperature parameters and texture fused at feature level; PLSR, random forest and SVR compared."
+   ],
+   "follow": [
+    "Mahlein et al. (2019): Every single sensor and every combination compared under controlled conditions.",
+    "Abdulridha et al. (2019): Detection and stage classification under controlled conditions.",
+    "Chen et al. (2023): Task A and grade classification.",
+    "Feng et al. (2022): Feature-level fusion of spectral, thermal and texture features."
+   ],
+   "concept": "",
+   "why": "Tests which sensor and which combination detects and grades white rust best when field variation is removed."
+  },
+  "N15": {
+   "title": "Objective 3 in pots: pre-symptomatic detection",
+   "did": [
+    "Mahlein et al. (2019): Fusarium head blight: pigment-specific simple ratios (PSSRa, PSSRb) from hyperspectral images separated infected from non-inoculated spikelets 3 days after inoculation; thermal and fluorescence responses from 5 days; SVM accuracy 3 days after inoculation 78% (thermal), 56% (fluorescence) and 78% (hyperspectral).",
+    "Veys et al. (2019): Oilseed rape light leaf spot: whole plants imaged from above; 92% accuracy 12 days after inoculation and 13 days before visible symptoms.",
+    "Zhu et al. (2017): Tobacco mosaic virus: hyperspectral images of inoculated and healthy plants 2, 4 and 6 days after inoculation, before visible symptoms.",
+    "Terentev et al. (2023): Wheat leaf rust: inoculated and healthy plants compared day by day; detected with 97–100% accuracy from the fourth day after inoculation with an SVM.",
+    "Lv et al. (2023): Southern corn leaf blight: spectra normalised to the healthy baseline before inoculation before asymptomatic detection.",
+    "Chou et al. (2000): A. candida on Arabidopsis: sugars rose and photosynthetic gene expression fell in the invaded region from 6 days after inoculation, before blisters at 8 days."
+   ],
+   "follow": [
+    "Mahlein et al. (2019): Earliest response and accuracy of each sensor under controlled conditions.",
+    "Veys et al. (2019): Pre-symptomatic detection of a Brassica disease from images of whole plants.",
+    "Zhu et al. (2017): Early dates compared with healthy plants.",
+    "Terentev et al. (2023): Day-by-day pre-symptomatic classification.",
+    "Lv et al. (2023): Baseline normalisation.",
+    "Chou et al. (2000): White rust changes the leaf before pustules."
+   ],
+   "concept": "",
+   "why": "In the glasshouse the inoculation date is exact, there is no outside inoculum and no fungicide, so a presymptomatic difference can only come from the infection."
+  },
+  "N16": {
+   "title": "Estimation of the biophysical and biochemical parameters from the sensors",
+   "did": [
+    "Maimaitijiang et al. (2017): Soybean: chlorophyll content, nitrogen concentration, leaf area index and biomass estimated from fused UAV RGB, multispectral and thermal data with extreme learning regression and other models.",
+    "Yu et al. (2025): Rice sheath blight: Pearson correlation selected eight physiological parameters that, with the spectral bands, gave 94% early detection.",
+    "Calderón et al. (2013): Verticillium wilt of olive: canopy temperature and narrow-band indices related to field physiological measurements."
+   ],
+   "follow": [
+    "Maimaitijiang et al. (2017): Plant parameters estimated from single and fused sensors.",
+    "Yu et al. (2025): Physiological parameters linked to spectra.",
+    "Calderón et al. (2013): Sensor features related to plant physiology."
+   ],
+   "concept": "",
+   "why": "Shows which sensor carries information on which plant process (for example pigments, water status, transpiration), which helps to explain the disease signals."
+  },
+  "N17": {
+   "title": "Comparison of the plant (glasshouse) and field results",
+   "did": [
+    "Abdulridha et al. (2019): Citrus canker detected in the laboratory and then in the grove with the same camera on a UAV; the water index and ARI/TCARI 1 detected canker in both the laboratory and the orchard.",
+    "Bohnenkamp et al. (2019): Wheat yellow rust: hyperspectral detection on a ground vehicle and a UAV; optimised feature sets applied across scales.",
+    "Zhang et al. (2024): Tomato bacterial leaf spot: models trained on flat detached leaves were difficult to apply to living plants because of different leaf angles and distances."
+   ],
+   "follow": [
+    "Abdulridha et al. (2019): Same features tested under controlled and field conditions.",
+    "Bohnenkamp et al. (2019): Features compared across measurement scales.",
+    "Zhang et al. (2024): Pot and field results compared, not transferred blindly."
+   ],
+   "concept": "",
+   "why": "Features and sensors that work in both settings are robust; differences show what field conditions change."
+  }
+ }
+}

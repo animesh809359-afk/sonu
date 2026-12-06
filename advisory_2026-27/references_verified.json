@@ -1,0 +1,359 @@
+{
+ "Aasen 2018": {
+  "full": "Aasen, H., Honkavaara, E., Lucieer, A., Zarco-Tejada, P.J. (2018). Quantitative remote sensing at ultra-high resolution with UAV spectroscopy: a review of sensor technology, measurement procedures, and data correction workflows. Remote Sensing 10(7), 1091.",
+  "link": "https://doi.org/10.3390/rs10071091"
+ },
+ "Abdulridha 2019": {
+  "full": "Abdulridha, J., Batuman, O., Ampatzidis, Y. (2019). UAV-based remote sensing technique to detect citrus canker disease utilizing hyperspectral imaging and machine learning. Remote Sensing 11(11), 1373.",
+  "link": "https://doi.org/10.3390/rs11111373"
+ },
+ "Abdulridha 2023": {
+  "full": "Abdulridha, J., Min, A., Rouse, M. N., Kianian, S., Isler, V., Yang, C. (2023). Evaluation of stem rust disease in wheat fields by drone hyperspectral imaging. Sensors 23(8), 4154.",
+  "link": "https://doi.org/10.3390/s23084154"
+ },
+ "Baranowski 2015": {
+  "full": "Baranowski, P., Jedryczka, M., Mazurek, W., Babula-Skowronska, D., Siedliska, A., Kaczmarek, J. (2015). Hyperspectral and thermal imaging of oilseed rape (Brassica napus) response to fungal species of the genus Alternaria. PLoS ONE 10(3), e0122913.",
+  "link": "https://doi.org/10.1371/journal.pone.0122913"
+ },
+ "Barrs 1962": {
+  "full": "Barrs, H.D., Weatherley, P.E. (1962). A re-examination of the relative turgidity technique for estimating water deficits in leaves. Australian Journal of Biological Sciences 15(3), 413–428.",
+  "link": "https://doi.org/10.1071/BI9620413"
+ },
+ "Benjamini 1995": {
+  "full": "Benjamini, Y., Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. Journal of the Royal Statistical Society Series B 57(1), 289–300.",
+  "link": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
+ },
+ "Bijlwan 2025": {
+  "full": "Bijlwan, A., Ranjan, R., Singh, M., Purohit, R., Nath, A.J., Chakravarty, S. (2025). Predicting crop disease severity using real time weather variability through machine learning algorithms. Scientific Reports 15, 34767.",
+  "link": "https://doi.org/10.1038/s41598-025-18613-7"
+ },
+ "Blasch 2023": {
+  "full": "Blasch, G., Anberbir, T., Negash, T., Tilahun, L., Belayineh, F.Y., Alemayehu, Y., Mamo, G., Hodson, D.P., Rodrigues, F.A. Jr. (2023). The potential of UAV and very high-resolution satellite imagery for yellow and stem rust detection and phenotyping in Ethiopia. Scientific Reports 13, 16768.",
+  "link": "https://doi.org/10.1038/s41598-023-43770-y"
+ },
+ "Bock 2010": {
+  "full": "Bock, C.H., Poole, G.H., Parker, P.E., Gottwald, T.R. (2010). Plant disease severity estimated visually, by digital photography and image analysis, and by hyperspectral imaging. Critical Reviews in Plant Sciences 29(2), 59–107.",
+  "link": "https://doi.org/10.1080/07352681003617285"
+ },
+ "Bradford 1976": {
+  "full": "Bradford, M.M. (1976). A rapid and sensitive method for the quantitation of microgram quantities of protein utilizing the principle of protein-dye binding. Analytical Biochemistry 72(1–2), 248–254.",
+  "link": "https://doi.org/10.1016/0003-2697(76)90527-3"
+ },
+ "Brodersen 2010": {
+  "full": "Brodersen, K.H., Ong, C.S., Stephan, K.E., Buhmann, J.M. (2010). The balanced accuracy and its posterior distribution. 2010 20th International Conference on Pattern Recognition (ICPR), 3121–3124.",
+  "link": "https://doi.org/10.1109/ICPR.2010.764"
+ },
+ "Calderón 2013": {
+  "full": "Calderón, R., Navas-Cortés, J.A., Lucena, C., Zarco-Tejada, P.J. (2013). High-resolution airborne hyperspectral and thermal imagery for early detection of Verticillium wilt of olive using fluorescence, temperature and narrow-band spectral indices. Remote Sensing of Environment 139, 231–245.",
+  "link": "https://doi.org/10.1016/j.rse.2013.07.031"
+ },
+ "Chattopadhyay 2011": {
+  "full": "Chattopadhyay, C., Agrawal, R., Kumar, A., Meena, R.L., Faujdar, K., Chakravarthy, N.V.K., Kumar, A., Goyal, P., Meena, P.D., Shekhar, C. (2011). Epidemiology and development of forecasting models for White rust of Brassica juncea in India. Archives of Phytopathology and Plant Protection 44(8), 751–763.",
+  "link": "https://doi.org/10.1080/03235400903458571"
+ },
+ "Chen 2023": {
+  "full": "Chen, H., Han, Y., Liu, Y., Liu, D., Jiang, L., Huang, K., Wang, H., Guo, L., Wang, X., Wang, J., Xue, W. (2023). Classification models for Tobacco Mosaic Virus and Potato Virus Y using hyperspectral and machine learning techniques. Frontiers in Plant Science 14, 1211617.",
+  "link": "https://doi.org/10.3389/fpls.2023.1211617"
+ },
+ "Cohen 1968": {
+  "full": "Cohen, J. (1968). Weighted kappa: nominal scale agreement with provision for scaled disagreement or partial credit. Psychological Bulletin 70(4), 213–220.",
+  "link": "https://doi.org/10.1037/h0026256"
+ },
+ "Conn 1990": {
+  "full": "Conn, K.L., Tewari, J.P., Awasthi, R.P. (1990). A disease assessment key for Alternaria blackspot in rapeseed and mustard. Canadian Plant Disease Survey 70(1), 19–22.",
+  "link": null,
+  "note": "Canadian Plant Disease Survey; no DOI."
+ },
+ "Cross 2024": {
+  "full": "Cross, J.F., Cobo, N., Drewry, D.T. (2024). Non-invasive diagnosis of wheat stripe rust progression using hyperspectral reflectance. Frontiers in Plant Science 15, 1429879.",
+  "link": "https://doi.org/10.3389/fpls.2024.1429879"
+ },
+ "Demetriades-Shah 1990": {
+  "full": "Demetriades-Shah, T.H., Steven, M.D., Clark, J.A. (1990). High resolution derivative spectra in remote sensing. Remote Sensing of Environment 33(1), 55–64.",
+  "link": "https://doi.org/10.1016/0034-4257(90)90055-Q"
+ },
+ "Deng 2024": {
+  "full": "Deng, J., Hong, D., Li, C., Yao, J., Yang, Z., Zhang, Z., Chanussot, J. (2024). RustQNet: Multimodal deep learning for quantitative inversion of wheat stripe rust disease index. Computers and Electronics in Agriculture 225, 109245.",
+  "link": "https://doi.org/10.1016/j.compag.2024.109245"
+ },
+ "Dev 2019": {
+  "full": "Dev, D., Daniel, G.R., Upadhyay, P., Tewari, A.K. (2019). Pathogenicity diversity in Albugo candida isolates causing white rust disease in rapeseed-mustard. International Journal of Current Microbiology and Applied Sciences 8(12), 621–627.",
+  "link": "https://doi.org/10.20546/ijcmas.2019.812.081"
+ },
+ "Efron 1993": {
+  "full": "Efron, B., Tibshirani, R.J. (1993). An Introduction to the Bootstrap. Chapman & Hall/CRC, New York.",
+  "link": "https://doi.org/10.1007/978-1-4899-4541-9"
+ },
+ "Fei 2023": {
+  "full": "Fei, S., Hassan, M.A., Xiao, Y., Su, X., Chen, Z., Cheng, Q., Duan, F., Chen, R., Ma, Y. (2023). UAV-based multi-sensor data fusion and machine learning algorithm for yield prediction in wheat. Precision Agriculture 24, 187–212.",
+  "link": "https://doi.org/10.1007/s11119-022-09938-8"
+ },
+ "Feng 2020": {
+  "full": "Feng, L., Wu, B., Zhu, S., Wang, J., Su, Z., Liu, F., He, Y., Zhang, C. (2020). Investigation on data fusion of multisource spectral data for rice leaf diseases identification using machine learning methods. Frontiers in Plant Science 11, 577063.",
+  "link": "https://doi.org/10.3389/fpls.2020.577063"
+ },
+ "Feng 2022": {
+  "full": "Feng, Z., Song, L., Duan, J., He, L., Zhang, Y., Wei, Y., Feng, W. (2022). Monitoring wheat powdery mildew based on hyperspectral, thermal infrared, and RGB image data fusion. Sensors 22(1), 31.",
+  "link": "https://doi.org/10.3390/s22010031"
+ },
+ "Gold 2020": {
+  "full": "Gold, K.M., Townsend, P.A., Chlus, A., Herrmann, I., Couture, J.J., Larson, E.R., Gevens, A.J. (2020). Hyperspectral measurements enable pre-symptomatic detection and differentiation of contrasting physiological effects of late blight and early blight in potato. Remote Sensing 12(2), 286.",
+  "link": "https://doi.org/10.3390/rs12020286"
+ },
+ "Guo 2021": {
+  "full": "Guo, A., Huang, W., Dong, Y., Ye, H., Ma, H., Liu, B., Wu, W., Ren, Y., Ruan, C., Geng, Y. (2021). Wheat yellow rust detection using UAV-based hyperspectral technology. Remote Sensing 13(1), 123.",
+  "link": "https://doi.org/10.3390/rs13010123"
+ },
+ "Haralick 1973": {
+  "full": "Haralick, R.M., Shanmugam, K., Dinstein, I. (1973). Textural features for image classification. IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), 610–621.",
+  "link": "https://doi.org/10.1109/tsmc.1973.4309314"
+ },
+ "Hastie 2009": {
+  "full": "Hastie, T., Tibshirani, R., Friedman, J. (2009). The Elements of Statistical Learning: Data Mining, Inference, and Prediction, 2nd ed. Springer, New York.",
+  "link": "https://doi.org/10.1007/978-0-387-84858-7"
+ },
+ "He 2016": {
+  "full": "He, K., Zhang, X., Ren, S., Sun, J. (2016). Deep residual learning for image recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 770–778.",
+  "link": "https://doi.org/10.1109/CVPR.2016.90"
+ },
+ "Hu 2018": {
+  "full": "Hu, J., Shen, L., Sun, G. (2018). Squeeze-and-excitation networks. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 7132–7141.",
+  "link": "https://doi.org/10.1109/cvpr.2018.00745"
+ },
+ "Huang 2020": {
+  "full": "Huang, L., Li, T., Ding, C., Zhao, J., Zhang, D., Yang, G. (2020). Diagnosis of the severity of Fusarium head blight of wheat ears on the basis of image and spectral feature fusion. Sensors 20(10), 2887.",
+  "link": "https://doi.org/10.3390/s20102887"
+ },
+ "Kira 1992": {
+  "full": "Kira, K., Rendell, L.A. (1992). A practical approach to feature selection. Proceedings of the Ninth International Workshop on Machine Learning, 249–256.",
+  "link": "https://doi.org/10.1016/b978-1-55860-247-2.50037-1"
+ },
+ "Kruse 1993": {
+  "full": "Kruse, F.A., Lefkoff, A.B., Boardman, J.W., Heidebrecht, K.B., Shapiro, A.T., Barloon, P.J., Goetz, A.F.H. (1993). The spectral image processing system (SIPS) – interactive visualization and analysis of imaging spectrometer data. Remote Sensing of Environment 44(2–3), 145–163.",
+  "link": "https://doi.org/10.1016/0034-4257(93)90013-n"
+ },
+ "Lee 2005": {
+  "full": "Lee, J., Durst, R.W., Wrolstad, R.E. (2005). Determination of total monomeric anthocyanin pigment content of fruit juices, beverages, natural colorants, and wines by the pH differential method: collaborative study. Journal of AOAC International 88(5), 1269–1278.",
+  "link": "https://doi.org/10.1093/jaoac/88.5.1269"
+ },
+ "Leinonen 2004": {
+  "full": "Leinonen, I., Jones, H.G. (2004). Combining thermal and visible imagery for estimating canopy temperature and identifying plant stress. Journal of Experimental Botany 55(401), 1423–1431.",
+  "link": "https://doi.org/10.1093/jxb/erh146"
+ },
+ "Li 2009": {
+  "full": "Li, H., Liang, Y., Xu, Q., Cao, D. (2009). Key wavelengths screening using competitive adaptive reweighted sampling method for multivariate calibration. Analytica Chimica Acta 648(1), 77–84.",
+  "link": "https://doi.org/10.1016/j.aca.2009.06.046"
+ },
+ "Lichtenthaler 1983": {
+  "full": "Lichtenthaler, H.K., Wellburn, A.R. (1983). Determinations of total carotenoids and chlorophylls a and b of leaf extracts in different solvents. Biochemical Society Transactions 11(5), 591–592.",
+  "link": "https://doi.org/10.1042/bst0110591"
+ },
+ "Lin 2024": {
+  "full": "Lin, F., Li, B., Zhou, R., Chen, H., Zhang, J. (2024). Early detection of rice sheath blight using hyperspectral remote sensing. Remote Sensing 16(12), 2047.",
+  "link": "https://doi.org/10.3390/rs16122047"
+ },
+ "Liu 2024": {
+  "full": "Liu, Y., Liu, G., Sun, H., An, L., Zhao, R., Liu, M., Tang, W., Li, M., Yan, X., Ma, Y., Zhao, F. (2024). Exploring multifeatures in UAV based optical and thermal infrared images to estimate disease severity of wheat powdery mildew. Computers and Electronics in Agriculture 225, 109285.",
+  "link": "https://doi.org/10.1016/j.compag.2024.109285"
+ },
+ "Loshchilov 2019": {
+  "full": "Loshchilov, I., Hutter, F. (2019). Decoupled weight decay regularization. International Conference on Learning Representations (ICLR 2019).",
+  "link": "https://doi.org/10.48550/arXiv.1711.05101",
+  "note": "Conference paper without a DOI; arXiv version linked."
+ },
+ "Lu 2025": {
+  "full": "Lu, J., Huang, J., Han, X., Wang, W., Lan, Y., Tong, H. (2025). Fusion of multisensor and multitemporal data for early diagnosis of litchi downy blight disease. IEEE Sensors Journal 25(13), 25647.",
+  "link": "https://doi.org/10.1109/JSEN.2025.3532312"
+ },
+ "Lundberg 2017": {
+  "full": "Lundberg, S.M., Lee, S.-I. (2017). A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems 30 (NIPS 2017), 4765–4774.",
+  "link": "https://doi.org/10.48550/arXiv.1705.07874",
+  "note": "Conference paper without a DOI; arXiv version linked."
+ },
+ "Luo 2026": {
+  "full": "Luo, P., Yang, Y., Zhang, H., Yi, M., Zhou, X., Yang, Y., Chen, H., Yan, M., Jiang, C. (2026). Identification of tobacco leaf diseases using hyperspectral imaging and machine learning with SHAP interpretability analysis. Frontiers in Plant Science 16, 1711972.",
+  "link": "https://doi.org/10.3389/fpls.2025.1711972"
+ },
+ "Lv 2023": {
+  "full": "Lv, Z., Meng, R., Chen, G., Zhao, F., Xu, B., Zhao, Y., Huang, Z., Zhou, L., Zeng, L., Yan, J. (2023). Combining multiple spectral enhancement features for improving spectroscopic asymptomatic detection and symptomatic severity classification of southern corn leaf blight. Precision Agriculture 24, 1593–1618.",
+  "link": "https://doi.org/10.1007/s11119-023-10010-2"
+ },
+ "Ma 2026": {
+  "full": "Ma, J., Wu, P., Guo, S., Lin, Y., Yu, F., Liu, T. (2026). Early detection of rice blast disease using a dual transformer network (DT-EDNet) based on hyperspectral imaging and multi-feature fusion. IAENG International Journal of Applied Mathematics 56(11), 5380–5398.",
+  "link": null,
+  "note": "No DOI assigned (IAENG journal; paper IJAM_56_11_18)."
+ },
+ "Mahlein 2013": {
+  "full": "Mahlein, A.-K., Rumpf, T., Welke, P., Dehne, H.-W., Plümer, L., Steiner, U., Oerke, E.-C. (2013). Development of spectral indices for detecting and identifying plant diseases. Remote Sensing of Environment 128, 21–30.",
+  "link": "https://doi.org/10.1016/j.rse.2012.09.019"
+ },
+ "Mahlein 2016": {
+  "full": "Mahlein, A.-K. (2016). Plant disease detection by imaging sensors – parallels and specific demands for precision agriculture and plant phenotyping. Plant Disease 100(2), 241–251.",
+  "link": "https://doi.org/10.1094/pdis-03-15-0340-fe"
+ },
+ "Mahlein 2019": {
+  "full": "Mahlein, A.-K., Alisaac, E., Al Masri, A., Behmann, J., Dehne, H.-W., Oerke, E.-C. (2019). Comparison and combination of thermal, fluorescence, and hyperspectral imaging for monitoring fusarium head blight of wheat on spikelet scale. Sensors 19(10), 2281.",
+  "link": "https://doi.org/10.3390/s19102281"
+ },
+ "Maimaitijiang 2017": {
+  "full": "Maimaitijiang, M., Ghulam, A., Sidike, P., Hartling, S., Maimaitiyiming, M., Peterson, K., Shavers, E., Fishman, J., Peterson, J., Kadam, S., Burken, J., Fritschi, F. (2017). Unmanned aerial system (UAS)-based phenotyping of soybean using multi-sensor data fusion and extreme learning machine. ISPRS Journal of Photogrammetry and Remote Sensing 134, 43–58.",
+  "link": "https://doi.org/10.1016/j.isprsjprs.2017.10.011"
+ },
+ "Maimaitijiang 2020": {
+  "full": "Maimaitijiang, M., Sagan, V., Sidike, P., Hartling, S., Esposito, F., Fritschi, F.B. (2020). Soybean yield prediction from UAV using multimodal data fusion and deep learning. Remote Sensing of Environment 237, 111599.",
+  "link": "https://doi.org/10.1016/j.rse.2019.111599"
+ },
+ "Mandal 2023": {
+  "full": "Mandal, N., Adak, S., Das, D.K., Sahoo, R.N., Mukherjee, J., Kumar, A., Chinnusamy, V., Das, B., Mukhopadhyay, A., Rajashekara, H., Gakhar, S. (2023). Spectral characterization and severity assessment of rice blast disease using univariate and multivariate models. Frontiers in Plant Science 14, 1067189.",
+  "link": "https://doi.org/10.3389/fpls.2023.1067189"
+ },
+ "Meinshausen 2010": {
+  "full": "Meinshausen, N., Bühlmann, P. (2010). Stability selection. Journal of the Royal Statistical Society Series B 72(4), 417–473.",
+  "link": "https://doi.org/10.1111/j.1467-9868.2010.00740.x"
+ },
+ "Mishra 2009": {
+  "full": "Mishra, K.K., Kolte, S.J., Nashaat, N.I., Awasthi, R.P. (2009). Pathological and biochemical changes in Brassica juncea (mustard) infected with Albugo candida (white rust). Plant Pathology 58(1), 80–86.",
+  "link": "https://doi.org/10.1111/j.1365-3059.2008.01939.x"
+ },
+ "Moshou 2005": {
+  "full": "Moshou, D., Bravo, C., Oberti, R., West, J., Bodria, L., McCartney, A., Ramon, H. (2005). Plant disease detection based on data fusion of hyper-spectral and multi-spectral fluorescence imaging using Kohonen maps. Real-Time Imaging 11(2), 75–83.",
+  "link": "https://doi.org/10.1016/j.rti.2005.03.003"
+ },
+ "Mustafa 2023": {
+  "full": "Mustafa, G., Zheng, H., Li, W., Yin, Y., Wang, Y., Zhou, M., Liu, P., Bilal, M., Jia, H., Li, G., Cheng, T., Tian, Y., Cao, W., Zhu, Y., Yao, X. (2023). Fusarium head blight monitoring in wheat ears using machine learning and multimodal data from asymptomatic to symptomatic periods. Frontiers in Plant Science 13, 1102341.",
+  "link": "https://doi.org/10.3389/fpls.2022.1102341"
+ },
+ "Nguyen 2023": {
+  "full": "Nguyen, C., Sagan, V., Skobalski, J., Severo, J.I. (2023). Early detection of wheat yellow rust disease and its impact on terminal yield with multi-spectral UAV-imagery. Remote Sensing 15(13), 3301.",
+  "link": "https://doi.org/10.3390/rs15133301"
+ },
+ "Nitu 2025": {
+  "full": "Nitu, A., Florea, C., Ivanovici, M., Racoviteanu, A. (2025). NDVI and beyond: vegetation indices as features for crop recognition and segmentation in hyperspectral data. Sensors 25(12), 3817.",
+  "link": "https://doi.org/10.3390/s25123817"
+ },
+ "Otsu 1979": {
+  "full": "Otsu, N. (1979). A threshold selection method from gray-level histograms. IEEE Transactions on Systems, Man, and Cybernetics 9(1), 62–66.",
+  "link": "https://doi.org/10.1109/tsmc.1979.4310076"
+ },
+ "Ouhami 2021": {
+  "full": "Ouhami, M., Hafiane, A., Es-Saady, Y., El Hajji, M., Canals, R. (2021). Computer vision, IoT and data fusion for crop disease detection using machine learning: a survey and ongoing research. Remote Sensing 13, 2486.",
+  "link": "https://doi.org/10.3390/rs13132486"
+ },
+ "Peng 2005": {
+  "full": "Peng, H., Long, F., Ding, C. (2005). Feature selection based on mutual information: criteria of max-dependency, max-relevance, and min-redundancy. IEEE Transactions on Pattern Analysis and Machine Intelligence 27(8), 1226–1238.",
+  "link": "https://doi.org/10.1109/tpami.2005.159"
+ },
+ "Premachandra 1990": {
+  "full": "Premachandra, G.S., Saneoka, H., Ogata, S. (1990). Cell membrane stability, an indicator of drought tolerance, as affected by applied nitrogen in soyabean. Journal of Agricultural Science 115(1), 63–66.",
+  "link": "https://doi.org/10.1017/S0021859600073925"
+ },
+ "Pudil 1994": {
+  "full": "Pudil, P., Novovičová, J., Kittler, J. (1994). Floating search methods in feature selection. Pattern Recognition Letters 15(11), 1119–1125.",
+  "link": "https://doi.org/10.1016/0167-8655(94)90127-9"
+ },
+ "Ram 2018": {
+  "full": "Ram, L., Awasthi, R.P. (2018). Comparative assessment of white rust disease in improved varieties of Indian mustard. International Journal of Current Microbiology and Applied Sciences 7(5), 1431–1438.",
+  "link": "https://doi.org/10.20546/ijcmas.2018.705.170"
+ },
+ "Riches 2020": {
+  "full": "Riches, M., Lee, D., Farmer, D.K. (2020). Simultaneous leaf-level measurement of trace gas emissions and photosynthesis with a portable photosynthesis system. Atmospheric Measurement Techniques 13(8), 4123–4139.",
+  "link": "https://doi.org/10.5194/amt-13-4123-2020"
+ },
+ "Roberts 2017": {
+  "full": "Roberts, D.R., Bahn, V., Ciuti, S., Boyce, M.S., Elith, J., Guillera-Arroita, G., Hauenstein, S., Lahoz-Monfort, J.J., Schröder, B., Thuiller, W., Warton, D.I., Wintle, B.A., Hartig, F., Dormann, C.F. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40(8), 913–929.",
+  "link": "https://doi.org/10.1111/ecog.02881"
+ },
+ "Robnik-Šikonja 2003": {
+  "full": "Robnik-Šikonja, M., Kononenko, I. (2003). Theoretical and empirical analysis of ReliefF and RReliefF. Machine Learning 53, 23–69.",
+  "link": "https://doi.org/10.1023/A:1025667309714"
+ },
+ "Rondeaux 1996": {
+  "full": "Rondeaux, G., Steven, M., Baret, F. (1996). Optimization of soil-adjusted vegetation indices. Remote Sensing of Environment 55(2), 95–107.",
+  "link": "https://doi.org/10.1016/0034-4257(95)00186-7"
+ },
+ "Saharan 2014": {
+  "full": "Saharan, G.S., Verma, P.R., Meena, P.D., Kumar, A. (2014). White Rust of Crucifers: Biology, Ecology and Management. Springer India, New Delhi.",
+  "link": "https://doi.org/10.1007/978-81-322-1792-3"
+ },
+ "Samadzadegan 2025": {
+  "full": "Samadzadegan, F., Toosi, A., Dadrass Javan, F. (2025). A critical review on multi-sensor and multi-platform remote sensing data fusion approaches: current status and prospects. International Journal of Remote Sensing 46(3), 1327–1402.",
+  "link": "https://doi.org/10.1080/01431161.2024.2429784"
+ },
+ "Shafiee 2021": {
+  "full": "Shafiee, S., Lied, L.M., Burud, I., Dieseth, J.A., Alsheikh, M., Lillemo, M. (2021). Sequential forward selection and support vector regression in comparison to LASSO regression for spring wheat yield prediction based on UAV imagery. Computers and Electronics in Agriculture 183, 106036.",
+  "link": "https://doi.org/10.1016/j.compag.2021.106036"
+ },
+ "Shukla 2023": {
+  "full": "Shukla, K.K., Birah, A., Nigam, R., Kanojia, A.K., Khokhar, M.K., Bhattacharya, B.K., Chander, S. (2023). Selection of sensitive bands for assessing Alternaria blight disease severity grades in mustard crops using hyperspectral reflectance. Journal of Agrometeorology 25(2), 274–279.",
+  "link": "https://doi.org/10.54386/jam.v25i2.2057"
+ },
+ "Stewart-Oaten 1986": {
+  "full": "Stewart-Oaten, A., Murdoch, W.W., Parker, K.R. (1986). Environmental impact assessment: “pseudoreplication” in time? Ecology 67(4), 929–940.",
+  "link": "https://doi.org/10.2307/1939815"
+ },
+ "Tan 2019": {
+  "full": "Tan, M., Le, Q.V. (2019). EfficientNet: rethinking model scaling for convolutional neural networks. Proceedings of the 36th International Conference on Machine Learning (ICML), PMLR 97, 6105–6114.",
+  "link": "https://doi.org/10.48550/arXiv.1905.11946",
+  "note": "Conference paper without a DOI; arXiv version linked."
+ },
+ "Terentev 2023": {
+  "full": "Terentev, A., Badenko, V., Shaydayuk, E., Emelyanov, D., Eremenko, D., Klabukov, D., Fedotov, A., Dolzhenko, V. (2023). Hyperspectral remote sensing for early detection of wheat leaf rust caused by Puccinia triticina. Agriculture 13(6), 1186.",
+  "link": "https://doi.org/10.3390/agriculture13061186"
+ },
+ "Tian 2021": {
+  "full": "Tian, L., Xue, B., Wang, Z., Li, D., Yao, X., Cao, Q., Zhu, Y., Cao, W., Cheng, T. (2021). Spectroscopic detection of rice leaf blast infection from asymptomatic to mild stages with integrated machine learning and feature selection. Remote Sensing of Environment 257, 112350.",
+  "link": "https://doi.org/10.1016/j.rse.2021.112350"
+ },
+ "Veys 2019": {
+  "full": "Veys, C., Chatziavgerinos, F., AlSuwaidi, A., Hibbert, J., Hansen, M., Bernotas, G., Smith, M., Yin, H., Rolfe, S., Grieve, B. (2019). Multispectral imaging for presymptomatic analysis of light leaf spot in oilseed rape. Plant Methods 15, 4.",
+  "link": "https://doi.org/10.1186/s13007-019-0389-9"
+ },
+ "Vickers 2001": {
+  "full": "Vickers, A.J., Altman, D.G. (2001). Analysing controlled trials with baseline and follow up measurements. BMJ 323(7321), 1123–1124.",
+  "link": "https://doi.org/10.1136/bmj.323.7321.1123"
+ },
+ "Wellburn 1994": {
+  "full": "Wellburn, A.R. (1994). The spectral determination of chlorophylls a and b, as well as total carotenoids, using various solvents with spectrophotometers of different resolution. Journal of Plant Physiology 144(3), 307–313.",
+  "link": "https://doi.org/10.1016/S0176-1617(11)81192-2"
+ },
+ "Wolpert 1992": {
+  "full": "Wolpert, D.H. (1992). Stacked generalization. Neural Networks 5(2), 241–259.",
+  "link": "https://doi.org/10.1016/s0893-6080(05)80023-1"
+ },
+ "Woo 2018": {
+  "full": "Woo, S., Park, J., Lee, J.-Y., Kweon, I.S. (2018). CBAM: convolutional block attention module. Proceedings of the European Conference on Computer Vision (ECCV), 3–19.",
+  "link": "https://doi.org/10.1007/978-3-030-01234-2_1"
+ },
+ "Woo 2023": {
+  "full": "Woo, S., Debnath, S., Hu, R., Chen, X., Liu, Z., Kweon, I.S., Xie, S. (2023). ConvNeXt V2: co-designing and scaling ConvNets with masked autoencoders. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 16133–16143.",
+  "link": "https://doi.org/10.1109/cvpr52729.2023.01548"
+ },
+ "Yu 2025": {
+  "full": "Yu, H., Li, X., Yu, Y., Sui, Y., Zhang, J., Zhang, L., Qi, J., Zhang, N., Jiang, R. (2025). A dual-branch multimodal model for early detection of rice sheath blight: fusing spectral and physiological signatures. Computers and Electronics in Agriculture 231, 110031.",
+  "link": "https://doi.org/10.1016/j.compag.2025.110031"
+ },
+ "Yuan 2025": {
+  "full": "Yuan, L., Yu, Q., Xiang, L., Zeng, F., Dong, J., Xu, O., Zhang, J. (2025). Integrating UAV and high-resolution satellite remote sensing for multi-scale rice disease monitoring. Computers and Electronics in Agriculture 234, 110287.",
+  "link": "https://doi.org/10.1016/j.compag.2025.110287"
+ },
+ "Yue 2019": {
+  "full": "Yue, J., Yang, G., Tian, Q., Feng, H., Xu, K., Zhou, C. (2019). Estimate of winter-wheat above-ground biomass based on UAV ultrahigh-ground-resolution image textures and vegetation indices. ISPRS Journal of Photogrammetry and Remote Sensing 150, 226–244.",
+  "link": "https://doi.org/10.1016/j.isprsjprs.2019.02.022"
+ },
+ "Zarco-Tejada 2018": {
+  "full": "Zarco-Tejada, P.J., Camino, C., Beck, P.S.A., Calderon, R., Hornero, A., Hernández-Clemente, R., Kattenborn, T., Montes-Borrego, M., Susca, L., Morelli, M., Gonzalez-Dugo, V., North, P.R.J., Landa, B.B., Boscia, D., Saponari, M., Navas-Cortes, J.A. (2018). Previsual symptoms of Xylella fastidiosa infection revealed in spectral plant-trait alterations. Nature Plants 4, 432–439.",
+  "link": "https://doi.org/10.1038/s41477-018-0189-7"
+ },
+ "Zhang 2019a": {
+  "full": "Zhang, L., Niu, Y., Zhang, H., Han, W., Li, G., Tang, J., Peng, X. (2019). Maize canopy temperature extracted from UAV thermal and RGB imagery and its application in water stress monitoring. Frontiers in Plant Science 10, 1270.",
+  "link": "https://doi.org/10.3389/fpls.2019.01270"
+ },
+ "Zhang 2024": {
+  "full": "Zhang, X., Vinatzer, B.A., Li, S. (2024). Hyperspectral imaging analysis for early detection of tomato bacterial leaf spot disease. Scientific Reports 14, 27666.",
+  "link": "https://doi.org/10.1038/s41598-024-78650-6"
+ },
+ "Zhu 2017": {
+  "full": "Zhu, H., Chu, B., Zhang, C., Liu, F., Jiang, L., He, Y. (2017). Hyperspectral imaging for presymptomatic detection of tobacco disease with successive projections algorithm and machine-learning classifiers. Scientific Reports 7, 4125.",
+  "link": "https://doi.org/10.1038/s41598-017-04501-2"
+ }
+}
