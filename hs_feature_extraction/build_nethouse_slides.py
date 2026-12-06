@@ -2,7 +2,7 @@
 #   1 experiment, inoculation and imaging set-up   2 ground data on each date
 #   3 image processing to plant features             4 analysis (Objectives 1-3) and comparison with the field
 # Sensors in the net house: RGB, MicaSense RedEdge-MX and FLIR thermal cameras; hyperspectral data come only from the
-# ASD FieldSpec contact probe (no hyperspectral camera). No temperature/RH logger is used.
+# ASD FieldSpec 4 leaf clip (no hyperspectral camera). No temperature/RH logger is used.
 # Every step carries short citations in the boxes; what each paper did and the full references are in the notes.
 # Design values (sowing, inoculation date, 14 dates, physiology dates) follow deck slides 15-16; the set-up figure is
 # methodology Figure 14, edited (logger and HS camera removed); the pot-processing figure is drawn synthetically.
@@ -236,7 +236,7 @@ s1 = new_slide("Net house – experiment, inoculation and imaging set-up", "\n".
     "Why a net-house study: the three objectives of the field are repeated on single plants in pots. Humidity can be kept "
     "high after inoculation, so white rust is induced reliably; the inoculation date is exact, there is no outside inoculum "
     "and no fungicide, so healthy and inoculated plants differ only by the inoculum. Each plant is one sample.",
-    "BOX 1 – DESIGN. 48 pots, one plant per pot (4-5 seeds sown, thinned to one plant). 12 treatments = 4 sowing dates "
+    "BOX 1 – DESIGN. Net house of the Division of Plant Pathology, ICAR-IARI, New Delhi. 48 pots, one plant per pot (4-5 seeds sown, thinned to one plant). 12 treatments = 4 sowing dates "
     "(D1-D4: 26 Nov, 3 Dec, 10 Dec, 17 Dec 2026) x 3 varieties (PM 26, Pusa Vijay, PM 37). 36 inoculated pots (R1-R3) in "
     "the inoculated compartment; 12 healthy pots (one per treatment) in a separate isolation compartment. Same pot, soil, "
     "irrigation and fertiliser; no fungicide. What the papers did: Mishra et al. (2009) grew Brassica juncea seedlings in "
@@ -261,7 +261,7 @@ s1 = new_slide("Net house – experiment, inoculation and imaging set-up", "\n".
     "(2019) imaged the same plants at 3, 6, 9 ... 31 DAI; Terentev et al. (2023) imaged control and inoculated material "
     "every day from 4 to 7 DAI.",
     "FIGURE (methodology Figure 14, edited). (a) droplet inoculation under the polythene cover - no temperature/RH logger. "
-    "(b) stand with boom carrying the RGB, multispectral (MX) and thermal (TIR) cameras, lenses 1.0 m above the highest leaf "
+    "(b) stand with boom carrying the RGB, multispectral (MS) and thermal (TIR) cameras, lenses 1.0 m above the highest leaf "
     "(raised as the plant grows) - there is no hyperspectral camera; hyperspectral data come only from the ASD. (c) top view: "
     "black matte cloth, reflectance panel, grey card and 4 aluminium markers.",
     "SCENE (caption under the figure). Luo et al. (2026) imaged leaves on a black non-woven fabric background; Zhang X. et "
@@ -275,20 +275,21 @@ s1 = new_slide("Net house – experiment, inoculation and imaging set-up", "\n".
     "panels, also for consumer RGB cameras. Multispectral (MicaSense RedEdge-MX): reflectance panel in every image - Veys et "
     "al. (2019) white tile; Aasen et al. (2018) panel-based reflectance. Thermal (FLIR): fixed distance, nadir, emissivity "
     "0.98 - Baranowski et al. (2015) used a FLIR SC620 at a fixed distance with emissivity 0.98. Hyperspectral = ASD "
-    "FieldSpec with the contact probe (own light source, so net-house light does not matter): leaves L3, L5 and LL, 2 "
+    "FieldSpec 4 with the leaf clip (own lamp, so net-house light does not matter; same accessory as in the field): leaves L3, L5 and LL, 2 "
     "readings per leaf - Mahlein et al. (2013) measured glasshouse sugar-beet leaves in pots with an ASD plant probe and "
     "leaf clip every day to 21 DAI; Tian et al. (2021) measured pot-grown rice leaves with an ASD FieldSpec 4 and leaf clip.",
-    "Pixel sizes at 1.0 m: about 0.3 mm (RGB), 0.7 mm (MX), 1.3 mm (thermal). Images 11:00-13:00 h, leaves dry, same pot "
+    "Pixel sizes at 1.0 m: about 0.3 mm (RGB), 0.7 mm (MS), 1.3 mm (thermal). Images 11:00-13:00 h, leaves dry, same pot "
     "order on every date; panel imaged at the start, middle and end of the session.",
     "How to present: '36 inoculated and 12 healthy plants, one per pot; droplet inoculation on 6 January and 3 days under "
     "polythene. On 14 dates each plant is imaged from 1.0 m by three cameras on a fixed black scene, and three leaves are "
-    "read with the ASD contact probe, which is our only hyperspectral sensor in the net house.'",
+    "read with the ASD leaf clip, which is our only hyperspectral sensor in the net house.'",
     refs("Mishra", "Baranowski", "Terentev", "Dev", "Veys", "Lv", "Luo", "ZhangX", "Leinonen", "ZhangL", "Aasen",
          "Mahlein13", "Tian")]))
 lw = i(3.6)
 c1 = [(GREEN, "Design",
-       ["48 pots, one plant per pot; 12 treatments (D1–D4 × PM 26, Pusa Vijay, PM 37)",
-        "36 inoculated (R1–R3) + 12 healthy in an isolation compartment; no fungicide"],
+       ["Net house, Division of Plant Pathology, IARI",
+        "48 pots, one plant each; 12 treatments (4 sowing dates × 3 varieties)",
+        "36 inoculated (R1–R3) + 12 healthy in isolation; no fungicide"],
        "Mishra et al., 2009; Baranowski et al., 2015; Terentev et al., 2023"),
       (RED, "Inoculation (6 Jan 2027)",
        ["10-µL droplets, 1.5 × 10⁵ zoosporangia mL⁻¹, upper leaf surface; healthy: water droplets",
@@ -298,9 +299,11 @@ c1 = [(GREEN, "Design",
        ["DAI −1 (5 Jan): baseline", "2, 5, 8 DAI: latent period (no pustules)",
         "12 DAI, then every 7 days to 75 DAI"],
        "Lv et al., 2023; Veys et al., 2019; Terentev et al., 2023")]
-ch, cg = i(1.6), i(0.075)
+hs, cg = [i(1.85), i(1.6), i(1.35)], i(0.075)          # design card taller, dates card shorter
+yk = i(1.0)
 for k, (col, head, body, ref) in enumerate(c1):
-    card(s1, X0, i(1.0) + k * (ch + cg), lw, ch, col, head, body, ref, 14, 11.5)
+    card(s1, X0, yk, lw, hs[k], col, head, body, ref, 14, 11.5)
+    yk += hs[k] + cg
 rx = X0 + lw + i(0.2); rw = RIGHT - rx
 picture(s1, P14, rx, i(1.0), rw, "Net-house set-up: (a) droplet inoculation under a polythene cover; (b) stand with RGB, "
         "multispectral and thermal cameras 1.0 m above the plant; (c) top view with black cloth, panel and markers.")
@@ -319,7 +322,7 @@ table(s1, rx, ty, [i(1.2), i(2.05), i(0.82), i(2.78), rw - i(6.85)],
        ["Multispectral", "MicaSense RedEdge-MX, 5 bands", "~0.7 mm", "reflectance panel in every image",
         "Veys et al., 2019; Aasen et al., 2018"],
        ["Thermal", "FLIR", "~1.3 mm", "fixed distance, nadir; emissivity 0.98", "Baranowski et al., 2015"],
-       ["Hyperspectral", "ASD FieldSpec, contact probe", "leaf", "L3, L5, LL; 2 readings per leaf; own light source",
+       ["Hyperspectral", "ASD FieldSpec 4, leaf clip", "leaf", "L3, L5, LL; 2 readings per leaf; own lamp",
         "Mahlein et al., 2013; Tian et al., 2021"]],
       i(0.39), 10.5, head_h=i(0.29), cite_col=4)
 strip(s1, i(6.08), i(0.5), GREEN, "Output: ",
@@ -328,10 +331,10 @@ strip(s1, i(6.08), i(0.5), GREEN, "Output: ",
 # =================================================================== slide 2: ground data on each date
 s2 = new_slide("Net house – ground data on each date", "\n".join([
     "NET HOUSE – GROUND DATA ON EACH DATE: TIMELINE, ORDER OF WORK, GRADING, LABELS, CONFIRMATION, ASD AND PHYSIOLOGY",
-    "TIMELINE (spacing not to scale). 14 data dates from 5 Jan (DAI -1) to 22 Mar 2027 (75 DAI). Images (RGB, MX, thermal), "
+    "TIMELINE (spacing not to scale). 14 data dates from 5 Jan (DAI -1) to 22 Mar 2027 (75 DAI). Images (RGB, MS, thermal), "
     "ASD leaf spectra and grading on all 14 dates; confirmation leaves on 2, 5, 8 DAI (C); physiology on 8, 19, 40 and 61 "
     "DAI (P), as in the net-house timeline (slide 16).",
-    "ORDER OF WORK (same on every date): (1) on physiology dates, gas exchange with the IRGA on leaf L3, 09:00-10:45 h; (2) "
+    "ORDER OF WORK (same on every date): (1) on physiology dates, gas exchange with the IRGA (LI-6400) on leaf L3, 09:00-10:45 h; (2) "
     "images of every plant with the three cameras, 11:00-13:00 h, leaves undisturbed; (3) ASD readings of L3, L5, LL; (4) "
     "grading of all green leaves on both surfaces - leaves are turned over, so grading comes after imaging and ASD; (5) "
     "destructive leaf samples last. Mahlein et al. (2019) measured wheat in pots in the greenhouse with three sensors one "
@@ -354,14 +357,14 @@ s2 = new_slide("Net house – ground data on each date", "\n".join([
     "spectra to infection; Veys et al. (2019) show x40 microscopy of infected oilseed rape tissue beside the spectral "
     "results.",
     "BOX 4 – ASD (HYPERSPECTRAL) LEAF SPECTRA. The ASD is the only hyperspectral sensor in the net house. ASD FieldSpec "
-    "with the contact probe (own halogen light, so net-house light does not matter), white reference as in the field. "
+    "with the leaf clip (own halogen lamp, so net-house light does not matter), white reference as in the field. "
     "Leaves L3, L5 and LL, 2 readings per leaf (middle of the leaf on each side of the midrib), averaged per leaf. Each leaf "
     "is a sample of the leaf-level analysis; the mean of the three leaves is the plant spectrum used with the camera "
     "features. Mahlein et al. (2013) measured glasshouse sugar beet with an ASD plant probe and leaf clip daily to 21 DAI; "
     "Tian et al. (2021) used an ASD FieldSpec 4 with a leaf clip on pot-grown rice; Lv et al. (2023) used a leaf-clip "
     "spectroradiometer with its own halogen lamp on greenhouse maize.",
     "BOX 5 – PLANT PARAMETERS (10). On 8, 19, 40, 61 DAI, every plant: net photosynthetic rate, stomatal conductance and "
-    "transpiration rate (IRGA, leaf L3); chlorophyll a, chlorophyll b, carotenoids, anthocyanin, protein, relative water "
+    "transpiration rate (LI-6400 IRGA, leaf L3); chlorophyll a, chlorophyll b, carotenoids, anthocyanin, protein, relative water "
     "content and membrane stability index (4th leaf from the top). Tian et al. (2021) measured chlorophyll, carotenoid, "
     "anthocyanin and water contents of the same infected and healthy rice leaves; Yu H. et al. (2025) measured net "
     "photosynthetic rate, transpiration rate and stomatal conductance (LI-6800) beside ASD spectra in pots; Mishra et al. "
@@ -438,11 +441,11 @@ card(s2, x5[2], yc, w5, hc, RED, "Confirmation of infection",
       "infected = positive, no pustules yet; healthy = negative, no pustules on any date"],
      "Zhang X. et al., 2024; Veys et al., 2019", 13.5, 11)
 card(s2, x5[3], yc, w5, hc, BLUE, "ASD hyperspectral",
-     ["contact probe, own light: L3, L5, LL; 2 readings per leaf",
+     ["leaf clip, own lamp: L3, L5, LL; 2 readings per leaf",
       "leaf-level samples; mean of 3 leaves = plant spectrum"],
      "Mahlein et al., 2013; Tian et al., 2021; Lv et al., 2023", 13.5, 11)
 card(s2, x5[4], yc, w5, hc, GREEN, "Plant parameters (10)",
-     ["8, 19, 40, 61 DAI, every plant", "IRGA on L3: Pn, gs, E",
+     ["8, 19, 40, 61 DAI, every plant", "IRGA (LI-6400) on L3: Pn, gs, E",
       "4th leaf: chlorophyll a, b, carotenoids, anthocyanin, protein, RWC, MSI"],
      "Tian et al., 2021; Yu H. et al., 2025; Mishra et al., 2009", 13.5, 11)
 strip(s2, i(6.08), i(0.5), GREEN, "Output: ",
@@ -452,8 +455,8 @@ strip(s2, i(6.08), i(0.5), GREEN, "Output: ",
 s3 = new_slide("Net house – image processing: calibration to plant features", "\n".join([
     "NET HOUSE – IMAGE PROCESSING: FROM RAW IMAGES TO ONE ROW OF FEATURES PER PLANT AND DATE",
     "FIGURE (synthetic example of one pot): (1) RGB view of the upper leaf surface - only chlorotic patches are seen, because "
-    "the white pustules form on the lower surface; (2) OSAVI from the calibrated MX bands; (3) crop mask - Otsu threshold "
-    "computed from each image's own histogram; (4) thermal image with the mask moved inward by a small buffer (cyan).",
+    "the white pustules form on the lower surface; (2) OSAVI from the calibrated MS bands; (3) crop mask - Otsu threshold "
+    "computed from each image's own histogram; (4) thermal image on its own coarser pixels with the crop mask moved onto it; the edge pixels removed by the inner buffer are cyan and the faded pixels outside the mask are not used.",
     "WHY THE WHOLE PLANT (red box). White rust pustules form mainly on the lower (abaxial) leaf surface (Mishra et al., "
     "2009, disease scale; Dev et al., 2019), while the cameras look down at the upper surface. So the images record the "
     "overall change of the plant - colour, pigments, water and temperature of the whole canopy - and not the pustules "
@@ -462,29 +465,44 @@ s3 = new_slide("Net house – image processing: calibration to plant features", 
     "Caution for the discussion: Veys et al. (2019) found that the mean spectrum of all plant tissue of oilseed rape did not "
     "change significantly early, because early infection covered about 15% of the leaf surface; the plant-mean signal in the "
     "latent period may therefore be weak.",
-    "STEP 1 – CALIBRATION. MX: reflectance from the panel imaged in the session (empirical line; Aasen et al., 2018 - "
+    "STEP 1 – CALIBRATION. MS: reflectance from the panel imaged in the session (empirical line; Aasen et al., 2018 - "
     "reference panels and the empirical line method; Veys et al., 2019 - white tile). RGB: fixed exposure and white balance "
     "(Zhang L. et al., 2019), channels scaled with the grey card (empirical line with grey panels for RGB cameras; Aasen et "
     "al., 2018). Thermal: radiometric image to temperature with emissivity 0.98 at the fixed distance (Baranowski et al., "
     "2015). ASD: reflectance relative to the white reference after dark-current correction, the same principle as R = (raw "
     "- dark) / (white - dark) of Luo et al. (2026).",
-    "STEP 2 – CO-REGISTRATION. The five MX bands are aligned to each other; the RGB and thermal images are warped onto the MX "
-    "image using the 4 aluminium markers as control points, with a first-order polynomial and nearest-neighbour resampling "
-    "(pixel values are not mixed). Leinonen and Jones (2004) warped visible images of potted Vicia faba onto the thermal "
-    "image with ground control points, a first-order polynomial and nearest neighbour; Aasen et al. (2018) - images from "
-    "separate sensors need co-registration.",
-    "STEP 3 – CROP MASK. OSAVI (Rondeaux et al., 1996) from the MX bands, then an Otsu threshold (Otsu, 1979) computed "
-    "automatically from each image's histogram; the largest connected region (the plant) is kept and small gaps are closed; "
-    "the mask is laid over the RGB and thermal images with a small inner buffer so that mixed leaf-background edge pixels "
-    "are not used. Which crop? Veys et al. (2019) used OSAVI corrected by Otsu thresholding to remove the background of "
-    "oilseed rape (Brassica napus, light leaf spot) plants imaged in a growth chamber - a Brassica crop, but not mustard "
-    "white rust. No threshold value is taken from that paper: the Otsu threshold is found separately for every mustard "
-    "image, and the mask is checked by overlay on the RGB image of a few pots per date. Luo et al. (2026) removed the "
-    "background of tobacco leaf images by thresholding, connected-component analysis (largest region kept) and "
-    "morphological closing. Edge buffer: Zhang L. et al. (2019) - mixed canopy-soil pixels bias canopy temperature from "
-    "the coarser thermal camera; Zhang X. et al. (2024) - edge pixels were the most confused because the black cloth "
-    "reflects NIR through thin leaf edges.",
-    "STEP 4 – PLANT FEATURES. One value per feature, plant and date = mean over the crop pixels. MX: band means, indices, "
+    "STEP 2 – CO-REGISTRATION. The five MS bands are aligned to each other. The 4 aluminium markers are found in the MS, RGB "
+    "and thermal images and give a first-order polynomial transform between each pair of images. As in the field (Step B10.1, "
+    "mask transfer), every image keeps its own pixels: it is the crop mask that is moved onto the RGB and the "
+    "thermal pixel grids, with nearest neighbour, so no reflectance or temperature value is resampled or mixed. Leinonen and "
+    "Jones (2004) overlaid visible and thermal images of potted plants with manually chosen control points (four were "
+    "generally enough), a first-order polynomial warp and nearest-neighbour resampling onto the thermal image; Aasen et al. "
+    "(2018) - images from separate sensors need co-registration.",
+    "STEP 3 – CROP MASK, AND HOW THE THERMAL IMAGE IS MASKED. (a) Mask on the MS image: OSAVI (Rondeaux et al., 1996) from "
+    "the calibrated 840 and 668 nm bands, then an Otsu threshold (Otsu, 1979) computed automatically from each image's own "
+    "histogram; the largest connected region (the plant) is kept and small gaps are closed. Cloth, soil, pot rim, markers "
+    "and panel fall outside the mask. Which crop? Veys et al. (2019) used OSAVI corrected by Otsu thresholding to remove the "
+    "background of oilseed rape (Brassica napus, light leaf spot) plants imaged in a growth chamber - a Brassica crop, but "
+    "not mustard white rust. No threshold value is taken from that paper: the Otsu threshold is found separately for every "
+    "mustard image. Luo et al. (2026) removed the background of tobacco leaf images by thresholding, connected-component "
+    "analysis (largest region kept) and morphological closing. (b) Mask moved onto the thermal image: the thermal image is "
+    "first converted to temperature (Step 1). The MS mask is transferred onto the thermal pixel grid with the marker "
+    "transform and nearest neighbour (Step 2); one thermal pixel (about 1.3 mm) covers about 2 x 2 MS pixels (about 0.7 mm). "
+    "The mask and the temperature image are then multiplied, so only plant pixels keep a temperature. Zhang L. et al. (2019) "
+    "did exactly this for maize: crop mask from an RGB index with Otsu, resampled to the thermal resolution with nearest "
+    "neighbour (which produces no mixed pixels), then multiplied with the thermal image to give canopy temperature. "
+    "They explain why the thermal image is not thresholded on its own: mixed pixels in the coarser thermal image bias "
+    "canopy temperature, and a co-registered RGB or multispectral image masks non-canopy features better. (c) Inner "
+    "buffer: thermal pixels on the leaf edge contain both leaf and the warmer cloth, soil or pot rim, and a small "
+    "registration error moves the edge further, so the transferred mask is shrunk inward (morphological erosion) and "
+    "these edge pixels are dropped. The buffer follows the field rule (Step B10.1: half a thermal-pixel diagonal plus the "
+    "registration error), so it is a geometric rule of this study, not a value from another crop. Leinonen and Jones "
+    "(2004) noted that the leaf pixels missed by their classification were mainly edge pixels mixed with the background; "
+    "Zhang X. et al. (2024) found edge pixels the most confused because the black cloth reflects NIR through thin leaf "
+    "edges. (d) Checks on every date: the mask outline is overlaid on the RGB and thermal images of a few pots, and the "
+    "temperature histograms of pixels inside and outside the buffered mask are compared (plant cooler than the cloth and "
+    "soil around midday), as in the field check of Step B10.1. The RGB image uses the same transferred mask.",
+    "STEP 4 – PLANT FEATURES. One value per feature, plant and date = mean over the crop pixels (for thermal, the buffered crop pixels). MS: band means, indices, "
     "texture. RGB: colour indices, hue-saturation-value, texture. Thermal: mean, median, SD and percentiles of the crop "
     "pixels, maximum temperature difference (MTD), and the difference from the mean temperature of the healthy pots imaged "
     "in the same session (no T/RH logger is used, so the healthy pots are the reference for the day). ASD: plant spectrum = "
@@ -506,24 +524,25 @@ s3 = new_slide("Net house – image processing: calibration to plant features", 
          "ZhangX", "Fei", "Mustafa")]))
 fw = i(9.25)
 picture(s3, P15, X0, i(1.0), fw, "Synthetic pot image: RGB upper surface with chlorotic patches, OSAVI, Otsu crop mask, "
-        "thermal image with the inner-buffered mask.")
+        "thermal image with the crop mask moved onto its pixels and the edge pixels dropped.")
 f_h = int(fw * S15[1] / S15[0])
 textbox(s3, X0, i(1.0) + f_h + i(0.04), fw, i(0.2), [[(
-    "One pot (synthetic example): RGB → OSAVI → crop mask (Otsu, set per image) → thermal with buffered mask",
+    "One pot (synthetic example): RGB → OSAVI → crop mask (Otsu, set per image) → mask on the thermal pixels, edge pixels out",
     10.5, False, True, "404040")]])
 card(s3, X0 + fw + i(0.18), i(1.0), RIGHT - X0 - fw - i(0.18), f_h + i(0.26), RED, "Why the whole plant?",
      ["white pustules form on the lower leaf surface; the cameras see the upper surface",
       "so the overall change of the plant (colour, pigments, water, temperature) is detected"],
      "Mishra et al., 2009; Dev et al., 2019", 13.5, 11.5)
-steps = [(BLUE, "1. Calibration", ["MX: reflectance panel", "RGB: grey card", "thermal: emissivity 0.98",
+steps = [(BLUE, "1. Calibration", ["MS: reflectance panel", "RGB: grey card", "thermal: emissivity 0.98",
                                    "ASD: white reference, dark current"],
           "Aasen et al., 2018; Baranowski et al., 2015; Luo et al., 2026"),
-         (BLUE, "2. Co-registration", ["MX bands aligned", "RGB, thermal → MX with the 4 markers",
-                                       "1st-order warp, nearest neighbour"], "Leinonen and Jones, 2004"),
-         (GREEN, "3. Crop mask", ["OSAVI + Otsu, set per image (used for oilseed rape)",
-                                  "largest region kept; gaps closed", "small inner buffer: edge pixels out"],
+         (BLUE, "2. Co-registration", ["MS bands aligned", "4 markers: 1st-order transform to RGB and thermal",
+                                       "mask moved to each image (nearest neighbour); values not resampled"],
+          "Leinonen and Jones, 2004; Zhang L. et al., 2019"),
+         (GREEN, "3. Crop mask", ["MS: OSAVI + Otsu, set per image (used for oilseed rape)",
+                                  "largest region kept; gaps closed", "thermal: mask × temperature; mask shrunk inward, edge pixels out"],
           "Veys et al., 2019; Luo et al., 2026; Zhang L. et al., 2019"),
-         (GREEN, "4. Plant features", ["mean of the crop pixels", "MX, RGB: indices, colour, texture",
+         (GREEN, "4. Plant features", ["mean of the crop pixels", "MS, RGB: indices, colour, texture",
                                        "thermal: statistics, MTD, ΔT to healthy pots", "ASD: mean of 3 leaves"],
           "Baranowski et al., 2015; Fei et al., 2023; Mustafa et al., 2023"),
          (GOLD, "5. Split + z-score", ["test pots 13–24 + 4, 5, 8", "GroupKFold(3) by pot",
@@ -535,7 +554,7 @@ for k, (col, head, body, ref) in enumerate(steps):
     if k < 4:
         arrow(s3, x + sw + 18288, sy + sh_ // 2, x + sw + gap - 18288, sy + sh_ // 2)
 strip(s3, i(6.08), i(0.5), GREEN, "Output: ",
-      "four feature tables (RGB, MX, thermal, ASD), one row per plant and date, split by pot and z-scored once.")
+      "four feature tables (RGB, MS, thermal, ASD), one row per plant and date, split by pot and z-scored once.")
 
 # =================================================================== slide 4: analysis
 s4 = new_slide("Net house – analysis and comparison with the field", "\n".join([
@@ -552,7 +571,7 @@ s4 = new_slide("Net house – analysis and comparison with the field", "\n".join
     "then SFFS; Lin et al. (2024) - a feature was removed when its Pearson correlation with a better feature was > 0.9; "
     "Shukla et al. (2023) - sensitive bands of mustard leaves from correlation of reflectance and derivatives with the grade "
     "and from continuum removal.",
-    "BOX 2 – OBJECTIVE 2. Post-symptomatic plant-dates. 15 sensor sets = every combination of the four sources: RGB, MX, "
+    "BOX 2 – OBJECTIVE 2. Post-symptomatic plant-dates. 15 sensor sets = every combination of the four sources: RGB, MS, "
     "thermal and ASD (plant spectrum). Tasks A, B, C. SVM/SVR, random forest, k-NN, PLS-DA/PLSR, each with SFFS (<= 10 "
     "features; Pudil et al., 1994) and GroupKFold(3) by pot. Feature-level fusion (join the z-scores of the selected "
     "features, VIF < 10 again) and decision-level fusion (voting, stacking). Test once on the test pots: accuracy, kappa, "
@@ -597,7 +616,7 @@ card(s4, x3[0], y1, w3, h1, GREEN, "Objective 1 – characterise and select",
       "per sensor: relevance (|r|, ReliefF) → |r| > 0.9 → VIF < 10"],
      "Mahlein et al., 2013; Tian et al., 2021; Lin et al., 2024; Shukla et al., 2023", 13.5, 11)
 card(s4, x3[1], y1, w3, h1, BLUE, "Objective 2 – detect and grade",
-     ["12–75 DAI; Tasks A, B, C; 15 sets of RGB, MX, thermal, ASD",
+     ["12–75 DAI; Tasks A, B, C; 15 sets of RGB, MS, thermal, ASD",
       "SVM/SVR, RF, k-NN, PLS; SFFS ≤ 10; GroupKFold(3) by pot",
       "feature- and decision-level fusion; SHAP of the best model",
       "test once: accuracy, kappa, F1; R², RMSE"],

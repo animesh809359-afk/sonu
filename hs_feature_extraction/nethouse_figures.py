@@ -21,8 +21,10 @@ def setup_figure(docx, out):
     d.rectangle((808, 448, 888, 562), fill=tent)                      # T/RH logger and its label
     d.rectangle((1592, 216, 1654, 297), fill="white")                 # HS camera box and its label
     d.rectangle((1140, 150, 1725, 182), fill="white")                 # 'HS line scanner moves along the boom'
-    d.text(((1140 + 1725) / 2, 166), "stand with boom: RGB, MX and thermal (TIR) cameras", fill="black", font=f20,
+    d.text(((1140 + 1725) / 2, 166), "stand with boom: RGB, MS and thermal (TIR) cameras", fill="black", font=f20,
            anchor="mm")
+    d.rectangle((1484, 272, 1525, 295), fill="white")                 # camera label 'MX' -> 'MS' (deck abbreviation)
+    d.text((1504, 291), "MS", fill=(26, 26, 26), font=ImageFont.truetype(FONT_SANS, 19), anchor="ms")
     for (x0, y0, x1, y1), text in (((222, 90, 772, 135), "(a) Droplet inoculation and polythene cover"),
                                    ((1260, 26, 1808, 71), "(b) Imaging the plant from above (nadir)")):
         d.rectangle((x0, y0, x1, y1), fill="white")
@@ -76,7 +78,7 @@ def pot_processing_figure(out):
     for c, v in col.items():
         rgb[cls == c] = v
     rgb = np.clip(rgb + rng.normal(0, 0.015, rgb.shape), 0, 1)
-    # MX reflectance and OSAVI
+    # MS (multispectral) reflectance and OSAVI
     red = {0: 0.03, 1: 0.20, 2: 0.18, 3: 0.05, 4: 0.10, 5: 0.60}
     nir = {0: 0.07, 1: 0.27, 2: 0.25, 3: 0.46, 4: 0.39, 5: 0.60}
     R = np.zeros((n, n)); N = np.zeros((n, n))
@@ -97,23 +99,26 @@ def pot_processing_figure(out):
     for c in temp:
         T[cls == c] = temp[c]
     T += rng.normal(0, 0.25, T.shape)
-    b = 4
-    T = T.reshape(n // b, b, n // b, b).mean(axis=(1, 3)).repeat(b, 0).repeat(b, 1)
-    inner = ndi.binary_erosion(mask, iterations=5)
-    edge = inner & ~ndi.binary_erosion(inner, iterations=2)
+    b = 4                                                             # one thermal pixel = 4 x 4 MS pixels here
+    Tt = T.reshape(n // b, b, n // b, b).mean(axis=(1, 3))            # thermal image on its own (coarser) grid
+    mask_t = mask[b // 2::b, b // 2::b]                               # MS mask moved onto the thermal grid (nearest neighbour)
+    keep_t = ndi.binary_erosion(mask_t, iterations=1)                 # inner buffer: one thermal pixel
+    ring_t = mask_t & ~keep_t                                         # mixed leaf-background edge pixels, dropped
 
     fig, ax = plt.subplots(1, 4, figsize=(16, 4.6), gridspec_kw=dict(wspace=0.32))
     ttl = ["(1) RGB, upper surface: chlorotic patches\n(white pustules are on the lower surface)",
-           "(2) OSAVI from the calibrated\nMX bands (840, 668 nm)",
+           "(2) OSAVI from the calibrated\nMS bands (840, 668 nm)",
            "(3) Crop mask: Otsu threshold set\nautomatically for each image",
-           "(4) Thermal image (°C) with the mask\nmoved inward by a small buffer (cyan)"]
+           "(4) Thermal (°C): mask moved onto the\nthermal pixels; edge pixels (cyan) dropped"]
     ax[0].imshow(rgb)
     im1 = ax[1].imshow(osavi, cmap="RdYlGn", vmin=-0.1, vmax=0.8)
     cb = fig.colorbar(im1, ax=ax[1], fraction=0.046, pad=0.03); cb.ax.tick_params(labelsize=10)
     ax[2].imshow(mask, cmap="gray")
-    th = np.ma.masked_where(edge, T)
-    cmap = plt.get_cmap("inferno").copy(); cmap.set_bad("cyan")
-    im3 = ax[3].imshow(th, cmap=cmap, vmin=17, vmax=31)
+    im3 = ax[3].imshow(Tt, cmap="inferno", vmin=17, vmax=31, interpolation="nearest")
+    ov = np.zeros(Tt.shape + (4,))
+    ov[~mask_t] = (1, 1, 1, 0.62)                                     # outside the mask: not used (faded)
+    ov[ring_t] = (0, 1, 1, 1)                                         # edge pixels removed by the buffer
+    ax[3].imshow(ov, interpolation="nearest")
     cb = fig.colorbar(im3, ax=ax[3], fraction=0.046, pad=0.03); cb.ax.tick_params(labelsize=10)
     for a, s in zip(ax, ttl):
         a.set_title(s, fontsize=13.5); a.set_xticks([]); a.set_yticks([])
