@@ -53,7 +53,7 @@ NO SCALING – Pre-processing (each leaf alone). Indices, continuum-removal para
 
 INTERNAL SCALING – ReliefF divides every feature difference by the feature range (min–max, 0–1). PLS-DA standardises X inside every fit.
 
-Z-SCORE INSIDE THE STEP – CARS–PLS (PLS weights follow variance; 1571 training leaves). VIF (computed on z-scores – no effect on the value). JM between grades (numerical stability only). PCA (correlation-matrix PCA on all 2255 leaves; descriptive). SVM and k-NN: StandardScaler inside the model pipeline, fitted on the training part of every inner fold during SFFS and the grid search and on all 1571 training leaves for the final model. Networks: mean and SD of the 1045 network-fitting leaves.
+Z-SCORE INSIDE THE STEP – CARS–PLS (PLS weights follow variance; 1571 training leaves). VIF (computed on z-scores – no effect on the value). JM on the DSF – Task A healthy vs diseased and Task B grade pairs (numerical stability only). PCA (correlation-matrix PCA on all 2255 leaves; descriptive). SVM and k-NN: StandardScaler inside the model pipeline, fitted on the training part of every inner fold during SFFS and the grid search and on all 1571 training leaves for the final model. Networks: mean and SD of the 1045 network-fitting leaves.
 
 FUSION – The DSF (L5.5) joins side by side the raw values of first-derivative bands (about 10⁻⁴ nm⁻¹) and continuum-removal parameters (wavelengths about 2000 nm, depths 0–1, areas 2–130): feature-level fusion by concatenation. Because the z-score works column by column, z-scoring the joined table inside a model is the same as joining z-scores.
 
@@ -348,7 +348,11 @@ OUTPUT – WRI → L5.4 pool.""",
 (2) GREEDY REDUNDANCY FILTER – Take the most relevant feature; remove every feature whose |Pearson r| or |Spearman ρ| with it exceeds 0.9; move to the next remaining feature; repeat. Pearson catches linear and Spearman monotonic redundancy. Raw values (scale-free).
 (3) RELIEFF – k = 10 neighbours, features min–max scaled inside the algorithm. For each leaf, the 10 nearest leaves of the same class (hits) and of every other class (misses) are found; a feature's weight rises when it differs between the leaf and its misses and falls when it differs from its hits. The top five per task = VI.
 
-CHART – Kept by the filter: A 29, B 31; CR parameters kept: 12, 13; CR parameters in the VI: 3, 2.
+SINGLE-FEATURE JM (Task A relevance) – For one feature with healthy mean μ1, SD σ1 and diseased mean μ2, SD σ2 (sample SDs, training leaves): B = (μ1 − μ2)²/(8σ²) + ½ ln(σ²/(σ1σ2)) with σ² = (σ1² + σ2²)/2 (Bhattacharyya distance under Gaussian classes), JM = 2(1 − e^−B): 0 = identical distributions, 2 = fully separable. Unscaled values (JM does not change with rescaling).
+
+CHART – JM (healthy vs diseased) of all 29 Task A features kept by the filter (Excel Table L5.4.2), sorted; orange = the five VI features. WRI 0.455, WI/NDVI 0.383, NWI-2 0.277, CR_MBD_1350_1800 0.273, HI 0.264, CR_lam_2100_2400 0.256, RR 0.231, CR_lam_400_560 0.205, REP 0.192, CR_A_1800_2100 0.178, VIgreen 0.178, SDr 0.164, CR_lam_1800_2100 0.163, GNDVI 0.147, CR_lam_930_1100 0.135, PSRI 0.131, Dr 0.107, CR_A_930_1100 0.107, CR_A_400_560 0.107, CR_lam_1110_1350 0.099, RARSc 0.091, CR_A_2100_2400 0.065, TCARI 0.058, CR_lam_561_750 0.046, NPQI 0.042, DWSI-2 0.039, CR_lam_1350_1800 0.030, RARSa 0.027, PPR 0.014. The filter kept 29 (A) and 31 (B) features; counts by family are on slide 33.
+
+READING – No single feature separates healthy from diseased leaves well (maximum 0.455 of 2); separation comes from combining features – the 17-feature Task A set reaches JM 1.71 (slide 38).
 
 REFERENCES – Lin et al. (2024): rice sheath blight from ASD canopy spectra; features ranked by JM between healthy and diseased, every feature with r > 0.9 to a kept one removed. Nitu et al. (2025): Pearson and Spearman above 0.9 = redundant indices. Kira and Rendell (1992): the Relief algorithm. Robnik-Šikonja and Kononenko (2003): ReliefF for several classes. Ma et al. (2026): Relief top five; Lv et al. (2023): ReliefF ranking.
 
@@ -359,9 +363,9 @@ OUTPUT – VI of five features per task → L5.5.""",
 CHARTS – All 29 features of Task A and all 31 of Task B, sorted by weight; orange = top five (VI).
 Task A: CR_lam_2100_2400 0.040, CR_lam_1800_2100 0.035, WRI 0.033, HI 0.030, CR_lam_930_1100 0.027 … lowest PSRI 0.007.
 Task B: REP 0.024, RSI_best 0.023, CR_lam_1800_2100 0.018, RVSI 0.017, CR_lam_561_750 0.017 … lowest PSRI 0.003.
-TABLE – VI of each task with the r of each VI feature with the grade (training leaves).
+TABLE – VI of each task with the relevance used by the filter: JM healthy vs diseased for Task A (CR_lam_2100_2400 0.256, CR_lam_1800_2100 0.163, WRI 0.455, HI 0.264, CR_lam_930_1100 0.135) and |r| with the grade for Task B (REP 0.491, RSI_best 0.596, CR_lam_1800_2100 0.442, RVSI 0.553, CR_lam_561_750 0.102).
 
-INTERPRETATION – ReliefF rewards features that separate neighbouring leaves of different classes, not only straight-line correlation: CR_lam_2100_2400 has the top Task A weight although its r with the grade is only −0.10 (the deepest point can switch between the 2100- and 2300-nm dry-matter features). CR parameters fill 3 (A) and 2 (B) of the five places; CR_lam_1800_2100 is in both VIs.
+INTERPRETATION – ReliefF rewards features that separate neighbouring leaves of different classes, not only straight-line correlation: CR_lam_2100_2400 has the top Task A weight although it is only 6th by JM (0.256) and its r with the grade is −0.10 (the deepest point can switch between the 2100- and 2300-nm dry-matter features). CR parameters fill 3 (A) and 2 (B) of the five places; CR_lam_1800_2100 is in both VIs.
 
 OUTPUT – VI-A and VI-B → L5.5.""",
 
@@ -405,9 +409,9 @@ MEANING OF THE BANDS – FD535, FD595 green; FD665 red; FD755 top of the red edg
 
 OUTPUT – DSF → JM (L5.6) and models (L6).""",
 
-37: """PURPOSE – Two checks before modelling: separability of the grades (L5.6) and the main structure of the spectra (L5.7).
+37: """PURPOSE – Two checks before modelling: separability of healthy and diseased leaves and of the grades (L5.6) and the main structure of the spectra (L5.7).
 
-L5.6 JM – On the 16 task-B DSF features (1571 training leaves, z-scored), for every pair of grades: Bhattacharyya distance under Gaussian classes B = ⅛(μ1 − μ2)ᵀΣ⁻¹(μ1 − μ2) + ½ ln(|Σ|/√(|Σ1||Σ2|)), Σ = (Σ1 + Σ2)/2, and JM = 2(1 − e^−B), from 0 (identical) to 2 (fully separable); 15 pairs of the 6 grades. WHAT IT SHOWS: before any classifier, which grade pairs the selected features can tell apart – an expectation for Task B.
+L5.6 JM – Task A: on the 17 task-A DSF features, healthy vs diseased and grade 0 vs each diseased grade (6 pairs). Task B: on the 16 task-B DSF features, every pair of grades (15 pairs). Both on the 1571 training leaves, z-scored. For two classes with mean vectors μ1, μ2 and covariance matrices Σ1, Σ2: Bhattacharyya distance under Gaussian classes B = ⅛(μ1 − μ2)ᵀΣ⁻¹(μ1 − μ2) + ½ ln(|Σ|/√(|Σ1||Σ2|)), Σ = (Σ1 + Σ2)/2, and JM = 2(1 − e^−B), from 0 (identical) to 2 (fully separable). The single-feature JM used as Task A relevance in L5.4 is the same formula with one feature. WHAT IT SHOWS: before any classifier, how well the selected features separate healthy from diseased leaves (expectation for Task A) and which grade pairs they can tell apart (expectation for Task B).
 
 L5.7 PCA – On all 2255 leaves, 401 z-scored 5-nm reflectance bands: eigenvectors of the correlation matrix; explained variance = eigenvalue / sum of eigenvalues; scores of PC1–PC3 with 95% grade ellipses; loadings = weight of each wavelength in a component. WHAT IT SHOWS: the main directions of variation of all spectra and whether grades form separate groups; unsupervised, not used for selection.
 
@@ -415,14 +419,15 @@ REFERENCES – Mandal et al. (2023): rice blast canopy spectra; JM between ten s
 
 OUTPUT – JM matrix and PCA scores/loadings → interpretation of L6–L7.""",
 
-38: """PURPOSE – How well the selected features separate the grades.
+38: """PURPOSE – How well the selected features separate healthy from diseased leaves (Task A) and the grades (Task B).
 
-FIGURES – JM matrix (darker red = larger distance) and bar chart of the 15 pairs.
-NUMBERS – Grade 0 vs 1, 3, 5, 7, 9 = 1.39, 1.61, 1.75, 1.84, 1.94. Neighbouring grades: 1–3 0.93, 3–5 0.51, 5–7 0.51, 7–9 0.85. Distant pairs: 1–9 1.76, 3–9 1.37, 5–9 1.11.
+TASK A (table, 17 DSF-A features) – healthy vs diseased JM 1.71 (382 healthy, 1189 diseased training leaves); grade 0 vs 1, 3, 5, 7, 9 = 1.52, 1.68, 1.80, 1.88, 1.96. Source: computed from the per-leaf values of the Excel sheet L5_features with the L5.6 method; the same code reproduces the Excel Task B values exactly (0 vs 1 = 1.390, 0 vs 9 = 1.943, 3 vs 5 = 0.514) and the single-feature JM of Table L5.4.2 (WRI 0.4545). These Task A values are not yet in the methodology Excel – add them to sheet L5.6.
 
-INTERPRETATION – Healthy leaves are well separated from severely diseased ones (1.94, about the 1.9 usually taken as separable) and moderately from grade 1 (1.39); the middle grades 3–5–7 overlap strongly. Expectation: Task A works; in Task B most errors fall between neighbouring grades – confirmed by the RF confusion matrix (slide 47: recall 0.20 for grade 3 and 0.21 for grade 5).
+TASK B (matrix, darker red = larger distance, and bar chart of the 15 pairs, 16 DSF-B features) – Grade 0 vs 1, 3, 5, 7, 9 = 1.39, 1.61, 1.75, 1.84, 1.94. Neighbouring grades: 1–3 0.93, 3–5 0.51, 5–7 0.51, 7–9 0.85. Distant pairs: 1–9 1.76, 3–9 1.37, 5–9 1.11.
 
-OUTPUT – Expectation for Task B.""",
+INTERPRETATION – The DSF-A features separate healthy from diseased leaves well (1.71; single features reached at most 0.455), and grade 1 is the hardest diseased grade (1.52). On the DSF-B features, healthy leaves are well separated from severely diseased ones (1.94, about the 1.9 usually taken as separable) and moderately from grade 1 (1.39); the middle grades 3–5–7 overlap strongly. Expectation: Task A works (test macro-F1 0.845, slide 46); in Task B most errors fall between neighbouring grades – confirmed by the RF confusion matrix (slide 47: recall 0.20 for grade 3 and 0.21 for grade 5).
+
+OUTPUT – Expectations for Tasks A and B.""",
 
 39: """PURPOSE – Main structure of the leaf spectra (PCA).
 

@@ -304,6 +304,20 @@ def xy_chart(slide, x, y, w, h, title, xt, yt, main, marker_pt, label, xmax):
     return gf
 
 
+def clone_chart(slide, tmpl_el, chart_type, x, y, w, h, cd):
+    """New chart that copies the formatting of an existing chart element, then takes the new data."""
+    gf = slide.shapes.add_chart(chart_type, Inches(x), Inches(y), Inches(w), Inches(h), cd)
+    cp = gf.chart_part
+    wb_rid = cp._element.find(qn('c:externalData')).get(qn('r:id'))
+    el = copy.deepcopy(tmpl_el)
+    el.find(qn('c:externalData')).set(qn('r:id'), wb_rid)
+    for e in el.xpath('.//c:ser/c:dPt | .//c:ser/c:extLst'):
+        e.getparent().remove(e)
+    cp._element = el
+    gf.chart.replace_data(cd)
+    return gf
+
+
 def move_chart(src, sh, dst, x, y, w, h):
     rid = sh._element.xpath('.//c:chart/@r:id')[0]
     part = src.part.related_part(rid)
@@ -415,14 +429,9 @@ for k in (1, 3, 5):
 # --- 29 L5.4 method
 s = S(29)
 tx = shp(s, 3)
-edit(tx, 2, 'Greedy redundancy filter: relevance = JM healthy vs diseased (A) or |r| with the grade (B); keep the most relevant feature, remove every feature with |Pearson r| or |Spearman ρ| > 0.9 to it, repeat', 'Greedy')
+edit(tx, 2, 'Greedy redundancy filter: relevance = single-feature Jeffries–Matusita (JM) distance healthy vs diseased (A; 0–2) or |r| with the grade (B); keep the most relevant feature, remove every feature with |Pearson r| or |Spearman ρ| > 0.9 to it, repeat', 'Greedy')
 edit(tx, 4, 'ReliefF, k = 10 (features min–max scaled inside the algorithm); top five per task = leaf vegetation-index set (VI)', 'ReliefF')
-cd = CategoryChartData()
-cd.categories = ['Task A', 'Task B']
-cd.add_series('Kept after |r| > 0.9 filter', [29, 31])
-cd.add_series('Continuum-removal parameters kept', [12, 13])
-cd.add_series('Continuum-removal parameters in VI', [3, 2])
-shp(s, 4).chart.replace_data(cd)
+# the counts chart repeats slide 33 (new numbering): it is replaced by the Task A JM chart after the ReliefF section
 
 # --- 30 ReliefF weights, all features
 s30 = S(30)
@@ -448,17 +457,43 @@ place(shp(s30, 4), 4.85, 1.00, 4.35, 5.10)
 remove_shape(s30, shp(s30, 5))
 remove_shape(s30, shp(s30, 31))
 add_table(s30, 9.25, 1.10, [0.28, 1.25, 0.43, 1.25, 0.44], [
-    ['#', 'VI task A', 'r', 'VI task B', 'r'],
-    ['1', 'CR_lam_2100_2400', '−0.10', 'REP', '−0.49'],
-    ['2', 'CR_lam_1800_2100', '0.44', 'RSI_best', '−0.60'],
-    ['3', 'WRI', '−0.59', 'CR_lam_1800_2100', '0.44'],
-    ['4', 'HI', '−0.54', 'RVSI', '0.55'],
-    ['5', 'CR_lam_930_1100', '−0.16', 'CR_lam_561_750', '−0.10'],
+    ['#', 'VI task A', 'JM', 'VI task B', '|r|'],
+    ['1', 'CR_lam_2100_2400', '0.256', 'REP', '0.491'],
+    ['2', 'CR_lam_1800_2100', '0.163', 'RSI_best', '0.596'],
+    ['3', 'WRI', '0.455', 'CR_lam_1800_2100', '0.442'],
+    ['4', 'HI', '0.264', 'RVSI', '0.553'],
+    ['5', 'CR_lam_930_1100', '0.135', 'CR_lam_561_750', '0.102'],
 ], sz=900, hsz=950, name='VI table', aligns=['ctr', None, 'ctr', None, 'ctr'])
 add_textbox(s30, 9.25, 3.05, 3.65, 3.00, [
-    [('Read: ', True), ('bars = ReliefF weight of every feature kept by the |r| > 0.9 filter; orange = top five (VI). r = Pearson r with the grade (training leaves).', False)],
-    [('Why ReliefF: ', True), ('it rewards features that differ between a leaf and its nearest leaves of another class, so a feature with a weak straight-line r can rank first (CR_lam_2100_2400, r −0.10).', False)],
+    [('Read: ', True), ('bars = ReliefF weight of every feature kept by the |r| > 0.9 filter; orange = top five (VI). Table: relevance used by the filter – JM healthy vs diseased (A, 0–2) and |r| with the grade (B).', False)],
+    [('Why ReliefF: ', True), ('it rewards features that differ between a leaf and its nearest leaves of another class, so a feature of modest relevance can rank first (CR_lam_2100_2400: JM 0.256, 6th in the filter; r −0.10).', False)],
 ], size=11)
+JM_A = [('WRI', 0.454525), ('WI/NDVI', 0.382832), ('NWI-2', 0.276986), ('CR_MBD_1350_1800', 0.273194), ('HI', 0.26414),
+        ('CR_lam_2100_2400', 0.256061), ('RR', 0.231037), ('CR_lam_400_560', 0.204663), ('REP', 0.192461),
+        ('CR_A_1800_2100', 0.17759), ('VIgreen', 0.177512), ('SDr', 0.163847), ('CR_lam_1800_2100', 0.162686),
+        ('GNDVI', 0.147494), ('CR_lam_930_1100', 0.134567), ('PSRI', 0.130524), ('Dr', 0.10725), ('CR_A_930_1100', 0.106803),
+        ('CR_A_400_560', 0.106608), ('CR_lam_1110_1350', 0.0990952), ('RARSc', 0.09118), ('CR_A_2100_2400', 0.0649575),
+        ('TCARI', 0.0583861), ('CR_lam_561_750', 0.0464064), ('NPQI', 0.041575), ('DWSI-2', 0.0386208),
+        ('CR_lam_1350_1800', 0.0301999), ('RARSa', 0.0274716), ('PPR', 0.0136242)]   # Excel Table L5.4.2, task A
+assert len(JM_A) == 29
+VI_A = {'CR_lam_2100_2400', 'CR_lam_1800_2100', 'WRI', 'HI', 'CR_lam_930_1100'}
+s29 = S(29)
+remove_shape(s29, shp(s29, 4))
+jm_sorted = sorted(JM_A, key=lambda t: t[1])
+cd = CategoryChartData()
+cd.categories = [f for f, _ in jm_sorted]
+cd.add_series('JM', [v for _, v in jm_sorted])
+gf = clone_chart(s29, shp(s30, 3).chart_part._element, XL_CHART_TYPE.BAR_CLUSTERED, 7.85, 1.10, 5.05, 5.05, cd)
+ch = gf.chart
+chart_title(ch, 'Task A relevance: single-feature JM distance, healthy vs diseased, of the 29 features kept by the filter (orange = VI)')
+ch._chartSpace.xpath('c:chart/c:plotArea/c:valAx/c:title//a:t')[0].text = 'JM distance (0–2)'
+ser = ch.plots[0].series[0]
+for i, (f, _) in enumerate(jm_sorted):
+    if f in VI_A:
+        pt = ser.points[i]
+        pt.format.fill.solid()
+        pt.format.fill.fore_color.rgb = RGBColor.from_string(ORANGE)
+
 conclusion(s30, 8, 'CR wavelengths rank high in ReliefF: they fill 3 (A) and 2 (B) of the five VI places, and the 1940-nm water-band wavelength (CR_lam_1800_2100) is in both VIs.')
 
 # --- 31 selection summary
@@ -510,11 +545,37 @@ conclusion(s, concl_id(s),
 
 # --- 35 JM + PCA: what they show
 tx = shp(S(35), 3)
-q = insert_after(para(tx, 2), 'Shows: which grade pairs the selected features can separate before any classifier – the expected confusion of Task B', like=para(tx, 1), size=15)
+edit(tx, 1, 'L5.6: Jeffries–Matusita (JM) distance on the z-scored DSF (training-leaf mean and SD; 0 = identical, 2 = fully separable): healthy vs diseased and grade 0 vs each grade on the task-A DSF; every pair of grades on the task-B DSF', 'L5.6')
+q = insert_after(para(tx, 2), 'Shows: how well the selected features separate healthy from diseased leaves (A) and which grade pairs they can separate (B), before any classifier', like=para(tx, 1), size=15)
+set_runs(para(shp(S(35), 5), 0), '6 + 15')
+set_runs(para(shp(S(35), 5), 1), 'JM pairs: 6 for Task A, 15 grade pairs for Task B')
+set_title(S(35), 'Steps L5.6–L5.7 – JM separability (Tasks A, B) and PCA')
+conclusion(S(35), 9, 'JM distances (expected separability for Tasks A and B) and PCA scores and loadings → interpretation of L6–L7.')
 q2 = insert_after(para(tx, 5), 'Shows: the main directions of variation of all spectra (PC1 brightness, PC2 NIR versus red/water contrast) and whether the grades form groups; unsupervised, not used for selection', like=para(tx, 1), size=15)
 for k in (1, 4):
     for r in para(tx, k).runs:
         r.font.size = Pt(15)
+
+# --- 36 JM results for both tasks
+s36 = S(36)
+set_title(s36, 'L5.6 results: JM distance for Task A and between the grades (Task B)')
+set_runs(para(shp(s36, 3), 0), 'Task B: JM matrix of the grades (16 DSF-B features)')
+gfm = shp(s36, 35)
+for row in gfm.table.rows:
+    row.height = Inches(0.40)
+gfm.height = Inches(0.40 * 7)
+lab = copy.deepcopy(shp(s36, 3)._element)
+lab.find('.//' + qn('p:cNvPr')).set('id', str(next_id(s36)))
+s36.shapes._spTree.append(lab)
+la = s36.shapes[-1]
+place(la, 0.60, 4.55)
+set_runs(para(la, 0), 'Task A: JM on the 17 DSF-A features (healthy vs diseased)')
+add_table(s36, 0.60, 4.92, [0.86, 1.00, 0.72, 0.72, 0.72, 0.72, 0.72], [
+    ['Pair', 'healthy vs diseased', '0 vs 1', '0 vs 3', '0 vs 5', '0 vs 7', '0 vs 9'],
+    [[('JM', True)], [('1.71', True)], '1.52', '1.68', '1.80', '1.88', '1.96'],
+], sz=1150, hsz=1050, name='Task A JM', aligns=['ctr'] * 7)
+chart_title(shp(s36, 5).chart, 'Task B: Jeffries–Matusita distance between grade pairs (max 2)')
+conclusion(s36, 7, 'Task A: healthy and diseased leaves are well separated on the DSF-A features (JM 1.71; 1.52 against grade 1). Task B: only grade 0 vs 9 is nearly separable (1.94); neighbouring grades overlap (0.51–0.93).')
 
 # --- 37 PCA conclusion
 s = S(37)
@@ -617,7 +678,7 @@ NR = [
     ['L5.2', 'CARS–PLS', 'z-score', 'PLS weights follow variance; bands differ in scale', '1571 training leaves'],
     ['L5.4', 'ReliefF (k = 10)', 'min–max inside ReliefF', 'feature differences divided by the feature range', 'training leaves'],
     ['L5.5', 'VIF < 10', 'z-score', 'VIF value unchanged; numerically stable', '1571 training leaves'],
-    ['L5.6', 'JM distance between grades', 'z-score', 'stable covariance matrices', '1571 training leaves'],
+    ['L5.6', 'JM distance (A: healthy vs diseased; B: grade pairs)', 'z-score', 'stable covariance matrices', '1571 training leaves'],
     ['L5.7', 'PCA (correlation matrix)', 'z-score', 'bands differ in variance; descriptive only', 'all 2255 leaves'],
     ['L6', 'SVM, k-NN', 'z-score (StandardScaler in the pipeline)', 'kernel and distance need equal scales', 'training part of each fold; all 1571 for the final fit'],
     ['L6', 'PLS-DA', 'built-in autoscaling', 'PLS standardises X in every fit', 'each fit'],
