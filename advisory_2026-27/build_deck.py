@@ -329,7 +329,7 @@ FIXES = {
          (14, "Timing: 2, 5, 8, 12  DAI, then every 7 days interval",
           "Timing: DAI −1 (baseline); 2, 5, 8, 12 DAI, then every 7 days to 75 DAI"),
          (14, "(0-9 scale)", "(0–9 scale)")],
-    16: [(14, "05 Jan", "5 Jan"), (14, "01 Feb", "1 Feb"), (14, "01 Mar", "1 Mar")],
+    16: [(14, "05 Jan", "5 Jan"), (14, "06 Jan", "6 Jan"), (14, "01 Feb", "1 Feb"), (14, "01 Mar", "1 Mar")],
     17: [(21, "14 dates (1 baseline+3 pre, 10-post symptomatic)", "14 dates (baseline + 3 pre- + 10 post-symptomatic)"),
          (21, "672 total", "672 plant-dates"), (21, "Similar percent split as UAV", "462 (33 pots)")],
     19: [(23, "pre-symptomatic prediction", "pre-symptomatic detection"),
