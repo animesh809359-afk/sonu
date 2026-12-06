@@ -142,48 +142,89 @@ def by_text(slide, start):
     return [sp for sp in slide.shapes if sp.has_text_frame and sp.text_frame.text.startswith(start)][0]
 
 
-# =============================================================== slide 39: flowchart (simple)
+# =============================================================== slide 39: flowchart (pre-symptomatic detection)
 clear_flow(s39)
+title39 = [sp for sp in s39.shapes if sp.is_placeholder and sp.placeholder_format.type != 13][0]
+set_runs(title39, [("Objective 3 – flowchart (pre-symptomatic detection)", True, "1F3864")])
 X = [411480, 3321558, 6231636, 9141714]
-W, H = 2635758, int(1.52 * IN)
-Y1, Y2 = int(1.1 * IN), int(2.92 * IN)
-row1 = [(PURPLE, "Labels", ["healthy vs later-symptomatic subplots (2, 5, 8 DAI)", "only microscopy- or PCR-confirmed infections used"], "Zhu et al., 2017; Tian et al., 2021"),
-        (GOLD, "Baseline corrections", ["healthy baseline; own baseline; z-score once"], "Stewart-Oaten et al., 1986; Lv et al., 2023"),
-        (GREEN, "Selection", ["per camera, binary label, training plots: |r| > 0.9, ReliefF"], "Lin et al., 2024; Kira and Rendell, 1992"),
+W, H = 2635758, int(1.75 * IN)
+Y1, Y2 = int(1.15 * IN), int(3.3 * IN)
+row1 = [(PURPLE, "Labels", ["healthy vs infected subplots in the latent period (2, 5, 8 DAI)",
+                            "infection confirmed by microscopy or PCR"], "Zhu et al., 2017; Tian et al., 2021"),
+        (GOLD, "Baseline corrections", ["healthy baseline; own baseline", "z-score once per version"],
+         "Stewart-Oaten et al., 1986; Lv et al., 2023"),
+        (GREEN, "Selection", ["per camera, binary label, training plots: |r| > 0.9, ReliefF"],
+         "Lin et al., 2024; Kira and Rendell, 1992"),
         (GREEN, "Fusion", ["15 sensor sets; VIF < 10; SFFS ≤ 10"], "Lv et al., 2023; Pudil et al., 1994")]
-row2 = [(BLUE, "Machine learning only", ["SVM, random forest, k-NN, PLS-DA; GroupKFold(3) by plot"], "Tian et al., 2021; Roberts et al., 2017"),
+row2 = [(BLUE, "Machine learning only", ["SVM, random forest, k-NN, PLS-DA; GroupKFold(3) by plot"],
+         "Tian et al., 2021; Roberts et al., 2017"),
         (RED, "Test per date", ["2, 5, 8 DAI: sensitivity, specificity, AUC (95% CI)"], "Mahlein et al., 2019"),
-        (PURPLE, "Earliest day", ["first DAI where the predicted probability differs: healthy vs later-symptomatic (t-test, p < 0.05)"], "Gold et al., 2020"),
-        (GREEN, "Risk maps", ["probability of later symptoms per subplot"], "Zarco-Tejada et al., 2018")]
+        (PURPLE, "Earliest day", ["first DAI where the predicted probability differs: healthy vs latent infected (t-test, p < 0.05)"],
+         "Gold et al., 2020"),
+        (GREEN, "Detection maps", ["probability of latent infection per subplot: where to manage before symptoms"],
+         "Zarco-Tejada et al., 2018")]
 for row, y in ((row1, Y1), (row2, Y2)):
     for i, (col, head, body, ref) in enumerate(row):
-        card(s39, X[i], y, W, H, col, head, body, 15, 13, name=f"step {head}", ref=ref)
+        card(s39, X[i], y, W, H, col, head, body, 15, 13.5, name=f"step {head}", ref=ref)
         if i < 3:
             arrow(s39, X[i] + W + 18288, y + H // 2, X[i + 1] - 18288, y + H // 2)
 xr, xl, ym = X[3] + W // 2, X[0] + W // 2, (Y1 + H + Y2) // 2
 arrow(s39, xr, Y1 + H, xr, ym, head=False)
 arrow(s39, xr, ym, xl, ym, head=False)
 arrow(s39, xl, ym, xl, Y2 - 9144)
-place(s39, "Shape 2", int(4.58 * IN), int(0.46 * IN))
+place(s39, "Shape 2", int(5.4 * IN), int(0.6 * IN))
 out39 = by_text(s39, "Output")
 set_runs(out39, [("Output: ", True, "2E7D32"),
-                 ("earliest day on which later-symptomatic subplots can be separated from healthy ones, "
-                  "and risk maps for 1, 4 and 7 January.", False, INK)])
-out39.top = Emu(int(4.58 * IN)); out39.height = Emu(int(0.46 * IN))
+                 ("earliest day on which infected subplots are detected during the latent period, before symptoms, "
+                  "and detection maps for 1, 4 and 7 January to guide early management.", False, INK)])
+out39.top = Emu(int(5.4 * IN)); out39.height = Emu(int(0.6 * IN))
 ref39 = by_text(s39, "References")
-set_refs(ref39, [REF[k] for k in ("Gold", "Kira", "Lin", "Lv", "Mahlein", "Pudil", "Roberts", "Stewart", "Tian", "Zarco", "Zhu")], 7.5)
-ref39.top = Emu(int(5.1 * IN)); ref39.height = Emu(int(1.75 * IN))
-s39.notes_slide.notes_text_frame.text = (
-    "Healthy = subplot of a healthy plot, no pustules, confirmation leaves negative. Later-symptomatic = inoculated subplot with "
-    "no pustules on 2, 5, 8 DAI and pustules later; infection on 2, 5, 8 DAI confirmed on confirmation leaves by microscopy or PCR; only confirmed subplots enter the pre-symptomatic data set. Selection and models use the training plots only; the 15 test plots are "
-    "used once. Earliest day: the model gives every test subplot a predicted probability of later symptoms; on each date the probabilities of healthy and later-symptomatic subplots are compared with a two-sample (Welch) t-test on plot means; the first date with p < 0.05 is the earliest detection day. 95% CI from plot bootstraps (only 4 healthy test plots).")
+ref39._element.getparent().remove(ref39._element)
+s39.notes_slide.notes_text_frame.text = "\n".join([
+    "OBJECTIVE 3 – PRE-SYMPTOMATIC DETECTION (FLOWCHART)",
+    "Aim: detect white rust in subplots that are already infected but still in the latent period, i.e. infection is confirmed "
+    "by microscopy or PCR, but no pustules are visible yet. Symptoms appear only after the latent period, and by then the "
+    "pathogen is established and management is difficult. Detection during the latent period gives a window for early, "
+    "targeted management. This is detection of an existing infection, not prediction of a future one.",
+    "Data: 48 plots x 4 subplots; flights on DAI -1 (29 Dec, before inoculation, the baseline) and on 2, 5 and 8 DAI "
+    "(1, 4 and 7 Jan), when infected plants are still symptomless. 33 training plots (8 healthy, 25 inoculated) and 15 test plots "
+    "(4 healthy, 11 inoculated), fixed before the season; all 4 subplots of a plot stay on the same side.",
+    "1. Labels: healthy = subplot of a healthy plot (1-12), no pustules on any date and negative confirmation leaves. "
+    "Infected (latent) = inoculated subplot whose infection is confirmed by microscopy or PCR on the confirmation leaves "
+    "on 2, 5 and 8 DAI, while no pustules are visible on that date. Only confirmed subplots enter the pre-symptomatic data set; "
+    "subplots that fit neither group are not used.",
+    "2. Baseline corrections: before symptoms the infection signal is much smaller than the differences between dates "
+    "(sun, calibration, growth) and between subplots (variety, sowing date, density). Two corrections use the DAI -1 flight: "
+    "healthy baseline and own baseline (next slide). Each version is z-scored once with training constants.",
+    "3. Selection: for each camera separately, with the binary label (healthy 0, infected 1), on the training plots only. "
+    "|r| > 0.9 filter removes the less relevant feature of every highly correlated pair (Lin et al., 2024); ReliefF ranks "
+    "the rest by how well they separate near neighbours of the two classes (Kira and Rendell, 1992). Result: a pre-symptomatic "
+    "feature set per camera.",
+    "4. Fusion: camera feature sets joined in the 15 sensor sets (single cameras and combinations). VIF < 10 removes "
+    "repeated information (Lv et al., 2023); SFFS keeps the best combination of at most 10 features (Pudil et al., 1994). "
+    "Kept small because there are only about 32 healthy training subplots per date.",
+    "5. Machine learning only: SVM, random forest, k-NN and PLS-DA; no deep networks (data set too small). Tuning by "
+    "GroupKFold(3) by plot, so the 4 subplots of a plot are never split between fitting and scoring (Roberts et al., 2017).",
+    "6. Test per date: the final model is applied once to the 15 test plots, separately on 2, 5 and 8 DAI. Sensitivity = share "
+    "of infected subplots detected; specificity = share of healthy subplots called healthy; AUC = ranking quality "
+    "(0.5 chance, 1 perfect). 95% CI from plot bootstraps, because there are only 4 healthy test plots.",
+    "7. Earliest day: the model gives each test subplot a probability of being infected. On each date the probabilities of "
+    "healthy and infected subplots are compared by a two-sample (Welch) t-test on plot means. The first date with p < 0.05 "
+    "is the earliest detection day, e.g. significant at 5 DAI but not at 2 DAI means detection 5 days after inoculation, "
+    "before pustules appear (Gold et al., 2020).",
+    "8. Detection maps: the probability of latent infection of every subplot drawn on the field layout for 1, 4 and 7 Jan; "
+    "shows where infection is present before symptoms, i.e. where to act early (Zarco-Tejada et al., 2018).",
+    "Output: earliest day of detection during the latent period, and detection maps for early management.",
+    "References:",
+    REF["Gold"], REF["Kira"], REF["Lin"], REF["Lv"], REF["Mahlein"], REF["Pudil"], REF["Roberts"], REF["Stewart"],
+    REF["Tian"], REF["Zarco"], REF["Zhu"]])
 
-# =============================================================== slide 40: baseline corrections (simple)
+# =============================================================== slide 40: baseline corrections
 clear_flow(s40)
 card(s40, 411480, int(2.2 * IN), int(2.2 * IN), int(1.4 * IN), GREYB, "Inputs",
      ["features on DAI −1 and 2, 5, 8 DAI"], 15, 14, "inputs")
-VX, VW, VH = int(3.05 * IN), int(4.3 * IN), int(1.45 * IN)
-VY = [int(1.25 * IN), int(3.35 * IN)]
+VX, VW, VH = int(3.05 * IN), int(4.3 * IN), int(1.5 * IN)
+VY = [int(1.2 * IN), int(3.35 * IN)]
 vers = [(BLUE, "Version 1 – healthy baseline",
          ["R* = R × (healthy mean on DAI −1 / healthy mean of the date), per variety (healthy training plots)"], "Lv et al., 2023"),
         (PURPLE, "Version 2 – own baseline", ["Δx = x(date) − x(same subplot, DAI −1)"], "Stewart-Oaten et al., 1986")]
@@ -193,24 +234,47 @@ for (col, head, body, ref), y in zip(vers, VY):
     card(s40, VX, y, VW, VH, col, head, body, 15, 13.5, name=head, ref=ref)
     arrow(s40, 411480 + int(2.2 * IN) + 18288, ic, VX - 18288, y + VH // 2)
     arrow(s40, VX + VW + 18288, y + VH // 2, ZX - 18288, y + VH // 2)
-    card(s40, ZX, y + int(0.15 * IN), ZW, VH - int(0.3 * IN), GOLD, "z-score once",
+    card(s40, ZX, y + int(0.12 * IN), ZW, VH - int(0.24 * IN), GOLD, "z-score once",
          ["pre-symptomatic training constants"], 15, 13.5, "zscore", ref="Bijlwan et al., 2025")
 MX, MW = int(10.6 * IN), int(1.9 * IN)
-card(s40, MX, int(2.05 * IN), MW, int(1.7 * IN), GREEN, "ML models", ["better version kept"], 15, 14, "ml")
+card(s40, MX, int(2.0 * IN), MW, int(1.8 * IN), GREEN, "ML models",
+     ["each version analysed separately; better version kept"], 15, 13.5, "ml")
 for y in VY:
     arrow(s40, ZX + ZW + 18288, y + VH // 2, MX - 18288, ic)
 out40 = by_text(s40, "Output")
 set_runs(out40, [("Output: ", True, "2E7D32"),
-                 ("two corrected versions of the pre-symptomatic features; the better version on the training folds is kept.",
-                  False, INK)])
-place(s40, "Shape 2", int(5.2 * IN), int(0.55 * IN))
-out40.top = Emu(int(5.2 * IN)); out40.height = Emu(int(0.55 * IN))
+                 ("two corrected versions of the pre-symptomatic features, analysed separately; "
+                  "the better version on the training folds is tested.", False, INK)])
+place(s40, "Shape 2", int(5.4 * IN), int(0.6 * IN))
+out40.top = Emu(int(5.4 * IN)); out40.height = Emu(int(0.6 * IN))
 ref40 = by_text(s40, "References")
-set_refs(ref40, [REF[k] for k in ("Bijlwan", "Lv", "Stewart")], 9)
-ref40.top = Emu(int(5.9 * IN)); ref40.height = Emu(int(0.8 * IN))
-s40.notes_slide.notes_text_frame.text = (
-    "Version 1 uses the healthy training plots only; a healthy plot is left out of its own reference. "
-    "Each version is z-scored once with the mean and SD of the training subplots, and the same constants are applied to the test subplots.")
+ref40._element.getparent().remove(ref40._element)
+s40.notes_slide.notes_text_frame.text = "\n".join([
+    "OBJECTIVE 3 – BASELINE CORRECTIONS AND THEIR SINGLE Z-SCORE",
+    "Why: during the latent period the change in reflectance or temperature caused by infection is very small. Differences "
+    "between dates (sun angle, panel calibration, crop growth in 3 days) and between subplots (variety, sowing date, plant "
+    "density, soil) are much larger. Without correction the model learns these instead of the infection. Both corrections use "
+    "the DAI -1 flight (29 Dec, before inoculation) as the reference.",
+    "Inputs: unscaled features of every subplot on DAI -1 and on 2, 5 and 8 DAI.",
+    "Version 1 – healthy baseline: R* = R x (healthy mean on DAI -1 / healthy mean of the date), per variety, from the healthy "
+    "training plots only. Healthy plots are not infected, so any change in them between DAI -1 and a later date is caused by "
+    "the date (light, calibration, growth). The ratio removes that change from every subplot of the same variety. "
+    "Example at 800 nm, variety V1: healthy mean 0.50 on DAI -1 and 0.45 on 4 Jan, ratio 1.11; a subplot with R = 0.43 on "
+    "4 Jan becomes R* = 0.478. Indices are recomputed from R*. A healthy plot is left out of its own reference, and test "
+    "plots are never used to build it (Lv et al., 2023).",
+    "Version 2 – own baseline: dx = x(date) - x(same subplot, DAI -1). Each subplot is compared with itself before "
+    "inoculation (before-after logic, Stewart-Oaten et al., 1986), so fixed differences between subplots cancel. Example: "
+    "NDVI 0.80 on DAI -1 and 0.77 on 4 Jan gives -0.03; a denser subplot going from 0.85 to 0.82 also gives -0.03.",
+    "z-score once: z = (x - training mean) / training SD, separately for each version, with the mean and SD of the training "
+    "subplots (2, 5, 8 DAI pooled). The same stored constants are applied to the test subplots and the maps. Done only once, "
+    "so the test data never influence the scaling (Bijlwan et al., 2025).",
+    "ML models: the two versions are analysed separately, not combined (combining would give every feature twice, strongly "
+    "correlated, with a small sample). For each version: selection per camera, fusion of the 15 sensor sets, SVM, RF, k-NN and "
+    "PLS-DA with GroupKFold(3). The version with the higher inner-fold AUC on the training plots is kept (per sensor set if "
+    "the cameras differ) and only that version is tested once on the 15 test plots. The test plots are never used to choose.",
+    "Output: two corrected versions of the pre-symptomatic features; the better one on the training folds goes to testing.",
+    "References:",
+    REF["Bijlwan"], REF["Lv"], REF["Stewart"]])
 
 prs.save(OUT)
 print("saved", OUT, len(prs.slides), "slides")
