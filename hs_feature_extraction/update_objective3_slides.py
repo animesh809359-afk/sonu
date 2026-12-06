@@ -49,7 +49,7 @@ def set_runs(shape, runs):
         r.font.color.rgb = rgb(color)
 
 
-def card(slide, x, y, w, h, colors, head, body, head_pt=14, body_pt=12, name="card"):
+def card(slide, x, y, w, h, colors, head, body, head_pt=14, body_pt=12, name="card", ref=None):
     fill, line = colors
     sh = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Emu(x), Emu(y), Emu(w), Emu(h))
     sh.name = name; sh.adjustments[0] = 0.06
@@ -66,6 +66,10 @@ def card(slide, x, y, w, h, colors, head, body, head_pt=14, body_pt=12, name="ca
         q.space_before = Pt(2)
         r = q.add_run(); r.text = line_text
         r.font.name, r.font.size = FONT, Pt(body_pt); r.font.color.rgb = rgb(INK)
+    if ref:
+        q = tf.add_paragraph(); q.alignment = PP_ALIGN.CENTER; q.space_before = Pt(3)
+        r = q.add_run(); r.text = f"({ref})"
+        r.font.name, r.font.size, r.font.italic = FONT, Pt(11), True; r.font.color.rgb = rgb("2F5D8A")
     return sh
 
 
@@ -105,96 +109,78 @@ def by_text(slide, start):
     return [sp for sp in slide.shapes if sp.has_text_frame and sp.text_frame.text.startswith(start)][0]
 
 
-# =============================================================== slide 39: flowchart
+# =============================================================== slide 39: flowchart (simple)
 clear_flow(s39)
 X = [411480, 3321558, 6231636, 9141714]
-W, H = 2635758, int(1.62 * IN)
-Y1, Y2 = int(1.15 * IN), int(3.22 * IN)
-row1 = [(PURPLE, "Labels (3.1)", ["healthy subplots: no pustules, confirmation leaves negative",
-                                  "later-infected: no pustules on 2–8 DAI, pustules later; latent infection confirmed on R1 leaves"]),
-        (GOLD, "Baseline corrections (3.2)", ["V1 healthy baseline (own plot left out)", "V2 own DAI −1 baseline",
-                                              "V3 x(date) + x(DAI −1) as inputs", "z-score once per version"]),
-        (GREEN, "Selection (1.8.2)", ["per camera and version, binary label, 33 training plots only:",
-                                      "|r| > 0.9 → ReliefF → pre-symptomatic DSF"]),
-        (GREEN, "Fusion (3.3)", ["15 sensor sets: DSFs joined", "VIF < 10; SFFS ≤ 10 features"])]
-row2 = [(BLUE, "Machine learning only (3.4)", ["SVM, random forest, k-NN, PLS-DA", "balanced class weights",
-                                               "GroupKFold(3) by plot; best version kept on the training folds"]),
-        (RED, "Test per date (3.5)", ["2, 5, 8 DAI, 15 test plots, once:", "sensitivity, specificity, AUC with 95% plot-bootstrap CI",
-                                      "secondary: nested grouped CV, 48 plots"]),
-        (PURPLE, "Earliest day (3.5)", ["first DAI with AUC CI > 0.5 and t-test of predicted scores p < 0.05",
-                                        "checks: DAI −1 placebo (AUC ≈ 0.5); never-infected inoculated subplots"]),
-        (GREEN, "Risk maps (3.6)", ["probability of later infection per subplot, 1, 4, 7 Jan",
-                                    "farmers' fields only if flown before symptoms"])]
+W, H = 2635758, int(1.6 * IN)
+Y1, Y2 = int(1.2 * IN), int(3.2 * IN)
+row1 = [(PURPLE, "Labels", ["healthy vs later-infected subplots (2, 5, 8 DAI)"], "Zhu et al., 2017; Tian et al., 2021"),
+        (GOLD, "Baseline corrections", ["healthy baseline; own baseline; z-score once"], "Stewart-Oaten et al., 1986; Lv et al., 2023"),
+        (GREEN, "Selection", ["per camera, binary label, training plots: |r| > 0.9, ReliefF"], "Lin et al., 2024; Kira and Rendell, 1992"),
+        (GREEN, "Fusion", ["15 sensor sets; VIF < 10; SFFS ≤ 10"], "Lv et al., 2023; Pudil et al., 1994")]
+row2 = [(BLUE, "Machine learning only", ["SVM, random forest, k-NN, PLS-DA; GroupKFold(3) by plot"], "Tian et al., 2021; Roberts et al., 2017"),
+        (RED, "Test per date", ["2, 5, 8 DAI: sensitivity, specificity, AUC (95% CI)"], "Mahlein et al., 2019"),
+        (PURPLE, "Earliest day", ["t-test of predicted scores, p < 0.05"], "Gold et al., 2020"),
+        (GREEN, "Risk maps", ["probability of later infection per subplot"], "Zarco-Tejada et al., 2018")]
 for row, y in ((row1, Y1), (row2, Y2)):
-    for i, (col, head, body) in enumerate(row):
-        card(s39, X[i], y, W, H, col, head, body, 14, 11.5, name=f"step {head}")
+    for i, (col, head, body, ref) in enumerate(row):
+        card(s39, X[i], y, W, H, col, head, body, 15, 13.5, name=f"step {head}", ref=ref)
         if i < 3:
             arrow(s39, X[i] + W + 18288, y + H // 2, X[i + 1] - 18288, y + H // 2)
-# connector from Fusion down to Machine learning
 xr, xl, ym = X[3] + W // 2, X[0] + W // 2, (Y1 + H + Y2) // 2
 arrow(s39, xr, Y1 + H, xr, ym, head=False)
 arrow(s39, xr, ym, xl, ym, head=False)
 arrow(s39, xl, ym, xl, Y2 - 9144)
-place(s39, "Shape 2", int(5.1 * IN), int(0.55 * IN))
+place(s39, "Shape 2", int(5.05 * IN), int(0.5 * IN))
 out39 = by_text(s39, "Output")
 set_runs(out39, [("Output: ", True, "2E7D32"),
-                 ("earliest day (with 95% CI) on which later-infected subplots are separated from healthy ones, for each camera "
-                  "and fused set, the better baseline version, and risk maps for 1, 4 and 7 January.", False, INK)])
-out39.top = Emu(int(5.1 * IN)); out39.height = Emu(int(0.55 * IN))
+                 ("earliest day on which later-infected subplots can be separated from healthy ones, "
+                  "and risk maps for 1, 4 and 7 January.", False, INK)])
+out39.top = Emu(int(5.05 * IN)); out39.height = Emu(int(0.5 * IN))
 ref39 = by_text(s39, "References")
 set_runs(ref39, [("References: ", True, "1F3864"),
-                 ("Tian et al. (2021); Lv et al. (2023); Gold et al. (2020); Zarco-Tejada et al. (2018); "
-                  "Vickers and Altman (2001); Zhang X. et al. (2024)", False, "404040")])
-ref39.top = Emu(int(5.9 * IN))
+                 ("Kira and Rendell (1992); Pudil et al. (1994); Stewart-Oaten et al. (1986); Zhu et al. (2017); Roberts et al. (2017); "
+                  "Zarco-Tejada et al. (2018); Mahlein et al. (2019); Gold et al. (2020); Tian et al. (2021); Lv et al. (2023); "
+                  "Lin et al. (2024)", False, "404040")])
+ref39.top = Emu(int(5.7 * IN)); ref39.height = Emu(int(0.55 * IN)); ref39.text_frame.word_wrap = True
 s39.notes_slide.notes_text_frame.text = (
-    "Updated for the complete 2026-27 methodology. Unit = subplot (4 per plot), always grouped by plot. "
-    "Later-infected needs latent infection confirmed on R1 confirmation leaves at 2, 5, 8 DAI (not only healthy-plot leaves). "
-    "Inoculated subplots that never show pustules are not training samples; the model's scores on them are a negative-control check. "
-    "DAI -1 placebo: the same pipeline trained on the baseline flight alone should give AUC about 0.5, which tests the healthy-block location confound. "
-    "Only 4 healthy test plots (16 subplots), so specificity and AUC are reported with 2000 plot-bootstrap CIs and a secondary nested grouped CV over all 48 plots.")
+    "Healthy = subplot of a healthy plot, no pustules, confirmation leaves negative. Later-infected = inoculated subplot with "
+    "no pustules on 2, 5, 8 DAI and pustules later. Selection and models use the training plots only; the 15 test plots are "
+    "used once. 95% CI from plot bootstraps (only 4 healthy test plots).")
 
-# =============================================================== slide 40: baseline corrections
+# =============================================================== slide 40: baseline corrections (simple)
 clear_flow(s40)
-inp = card(s40, 411480, int(2.14 * IN), int(2.1 * IN), int(1.55 * IN), GREYB, "Inputs",
-           ["unscaled features of every subplot on DAI −1 and on 2, 5, 8 DAI", "labels of Step 3.1"], 14, 12, "inputs")
-VX, VW, VH = int(2.95 * IN), int(4.45 * IN), int(1.12 * IN)
-VY = [int(1.12 * IN), int(2.36 * IN), int(3.6 * IN)]
+card(s40, 411480, int(2.2 * IN), int(2.2 * IN), int(1.4 * IN), GREYB, "Inputs",
+     ["features on DAI −1 and 2, 5, 8 DAI"], 15, 14, "inputs")
+VX, VW, VH = int(3.05 * IN), int(4.3 * IN), int(1.45 * IN)
+VY = [int(1.25 * IN), int(3.35 * IN)]
 vers = [(BLUE, "Version 1 – healthy baseline",
-         ["k = healthy mean (DAI −1) / healthy mean (date), per variety; 8 healthy training plots, own plot left out",
-          "R* = R × k → indices, FD, CR recomputed; thermal, texture by difference"]),
-        (PURPLE, "Version 2 – own baseline", ["Δx = x(date) − x(same subplot, DAI −1)"]),
-        (GREEN, "Version 3 – baseline as covariate", ["x(date) and x(DAI −1) side by side as model inputs (ANCOVA logic)"])]
-ZX, ZW = int(7.78 * IN), int(2.15 * IN)
-for (col, head, body), y in zip(vers, VY):
-    card(s40, VX, y, VW, VH, col, head, body, 13, 11, name=head)
-    arrow(s40, 411480 + int(2.1 * IN) + 18288, int(2.915 * IN), VX - 18288, y + VH // 2)
+         ["R* = R × (healthy mean on DAI −1 / healthy mean of the date), per variety (healthy training plots)"], "Lv et al., 2023"),
+        (PURPLE, "Version 2 – own baseline", ["Δx = x(date) − x(same subplot, DAI −1)"], "Stewart-Oaten et al., 1986")]
+ZX, ZW = int(7.85 * IN), int(2.3 * IN)
+ic = int(2.9 * IN)
+for (col, head, body, ref), y in zip(vers, VY):
+    card(s40, VX, y, VW, VH, col, head, body, 15, 13.5, name=head, ref=ref)
+    arrow(s40, 411480 + int(2.2 * IN) + 18288, ic, VX - 18288, y + VH // 2)
     arrow(s40, VX + VW + 18288, y + VH // 2, ZX - 18288, y + VH // 2)
-z = card(s40, ZX, VY[0], ZW, VY[2] + VH - VY[0], GOLD, "z-score once, per version",
-         ["mean and SD of the training subplots (2, 5, 8 DAI pooled)", "stored; applied unchanged to test subplots and risk maps"],
-         13, 11.5, "zscore")
-MX, MW = int(10.33 * IN), int(2.0 * IN)
-card(s40, MX, int(2.04 * IN), MW, int(1.75 * IN), GREEN, "ML models",
-     ["selection, fusion, models on each version", "best inner-fold AUC kept; test once"], 14, 11.5, "ml")
-arrow(s40, ZX + ZW + 18288, int(2.915 * IN), MX - 18288, int(2.915 * IN))
-strip(s40, int(4.9 * IN), int(0.55 * IN), BLUE, "Checks: ",
-      "ANCOVA per feature, x(date) = β0 + β1·group + β2·x(DAI −1) + variety + sowing date + ε (Step 1.8.0, inference only); "
-      "placebo: the pipeline on DAI −1 features alone must give AUC ≈ 0.5.", "checks", pt=12)
+    card(s40, ZX, y + int(0.15 * IN), ZW, VH - int(0.3 * IN), GOLD, "z-score once",
+         ["pre-symptomatic training constants"], 15, 13.5, "zscore", ref="Bijlwan et al., 2025")
+MX, MW = int(10.6 * IN), int(1.9 * IN)
+card(s40, MX, int(2.05 * IN), MW, int(1.7 * IN), GREEN, "ML models", ["better version kept"], 15, 14, "ml")
+for y in VY:
+    arrow(s40, ZX + ZW + 18288, y + VH // 2, MX - 18288, ic)
 out40 = by_text(s40, "Output")
 set_runs(out40, [("Output: ", True, "2E7D32"),
-                 ("three corrected versions of the pre-symptomatic features and their z-score constants; "
-                  "the version with the best inner-fold AUC goes to testing.", False, INK)])
-for nm in ("Shape 2",):
-    place(s40, nm, int(5.58 * IN), int(0.55 * IN))
-out40.top = Emu(int(5.58 * IN)); out40.height = Emu(int(0.55 * IN))
+                 ("two corrected versions of the pre-symptomatic features; the better version on the training folds is kept.",
+                  False, INK)])
+place(s40, "Shape 2", int(5.2 * IN), int(0.55 * IN))
+out40.top = Emu(int(5.2 * IN)); out40.height = Emu(int(0.55 * IN))
 ref40 = by_text(s40, "References")
-ref40.top = Emu(int(6.25 * IN))
+set_runs(ref40, [("References: ", True, "1F3864"), ("Stewart-Oaten et al. (1986); Lv et al. (2023); Bijlwan et al. (2025)", False, "404040")])
+ref40.top = Emu(int(6.0 * IN))
 s40.notes_slide.notes_text_frame.text = (
-    "Version 1: the healthy reference comes from the healthy training plots only, and a healthy plot is left out of its own "
-    "reference (otherwise its corrected value is pulled towards the reference, which uses the label). "
-    "Version 3 follows Vickers and Altman (2001): the baseline enters as a covariate instead of being subtracted. "
-    "Each version is z-scored once with its own training constants; nothing is re-scaled after this step. "
-    "The ANCOVA is the inferential test of Objective 1 (Step 1.8.0); the placebo checks that the healthy block cannot be "
-    "told apart from the inoculated block before inoculation.")
+    "Version 1 uses the healthy training plots only; a healthy plot is left out of its own reference. "
+    "Each version is z-scored once with the mean and SD of the training subplots, and the same constants are applied to the test subplots.")
 
 prs.save(OUT)
 print("saved", OUT, len(prs.slides), "slides")
