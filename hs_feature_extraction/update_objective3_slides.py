@@ -97,6 +97,39 @@ def strip(slide, y, h, colors, label, text, name, pt=13):
     return sh
 
 
+def set_refs(shape, refs, pt=8):
+    """'References' heading, then one full reference per paragraph"""
+    tf = shape.text_frame
+    tf.word_wrap = True
+    for p in list(tf.paragraphs)[1:]:
+        p._p.getparent().remove(p._p)
+    p = tf.paragraphs[0]
+    for r in list(p.runs):
+        r._r.getparent().remove(r._r)
+    r = p.add_run(); r.text = "References"
+    r.font.name, r.font.size, r.font.bold = FONT, Pt(pt + 2), True; r.font.color.rgb = rgb("1F3864")
+    for ref in refs:
+        q = tf.add_paragraph()
+        r = q.add_run(); r.text = ref
+        r.font.name, r.font.size, r.font.bold = FONT, Pt(pt), False; r.font.color.rgb = rgb("404040")
+
+
+REF = {
+    "Gold": "Gold, K.M., et al. (2020). Hyperspectral measurements enable pre-symptomatic detection and differentiation of contrasting physiological effects of late blight and early blight in potato. Remote Sensing 12(2), 286.",
+    "Kira": "Kira, K., Rendell, L.A. (1992). A practical approach to feature selection. Proceedings of the Ninth International Workshop on Machine Learning, 249–256.",
+    "Lin": "Lin, F., et al. (2024). Early detection of rice sheath blight using hyperspectral remote sensing. Remote Sensing 16, 2047.",
+    "Lv": "Lv, Z., et al. (2023). Combining multiple spectral enhancement features for improving spectroscopic asymptomatic detection and symptomatic severity classification of southern corn leaf blight. Precision Agriculture 24, 1593–1618.",
+    "Mahlein": "Mahlein, A.-K., et al. (2019). Comparison and combination of thermal, fluorescence, and hyperspectral imaging for monitoring fusarium head blight of wheat on spikelet scale. Sensors 19(10), 2281.",
+    "Pudil": "Pudil, P., Novovičová, J., Kittler, J. (1994). Floating search methods in feature selection. Pattern Recognition Letters 15(11), 1119–1125.",
+    "Roberts": "Roberts, D.R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40(8), 913–929.",
+    "Stewart": "Stewart-Oaten, A., Murdoch, W.W., Parker, K.R. (1986). Environmental impact assessment: \u201cpseudoreplication\u201d in time? Ecology 67(4), 929–940.",
+    "Tian": "Tian, L., et al. (2021). Spectroscopic detection of rice leaf blast infection from asymptomatic to mild stages with integrated machine learning and feature selection. Remote Sensing of Environment 257, 112350.",
+    "Zarco": "Zarco-Tejada, P.J., et al. (2018). Previsual symptoms of Xylella fastidiosa infection revealed in spectral plant-trait alterations. Nature Plants 4, 432–439.",
+    "Zhu": "Zhu, H., et al. (2017). Hyperspectral imaging for presymptomatic detection of tobacco disease with successive projections algorithm and machine-learning classifiers. Scientific Reports 7, 4125.",
+    "Bijlwan": "Bijlwan, A., et al. (2025). Predicting crop disease severity using real time weather variability through machine learning algorithms. Scientific Reports 15, 34767.",
+}
+
+
 def place(slide, name, y, h=None):
     for sp in slide.shapes:
         if sp.name == name:
@@ -112,41 +145,38 @@ def by_text(slide, start):
 # =============================================================== slide 39: flowchart (simple)
 clear_flow(s39)
 X = [411480, 3321558, 6231636, 9141714]
-W, H = 2635758, int(1.6 * IN)
-Y1, Y2 = int(1.2 * IN), int(3.2 * IN)
-row1 = [(PURPLE, "Labels", ["healthy vs later-infected subplots (2, 5, 8 DAI)"], "Zhu et al., 2017; Tian et al., 2021"),
+W, H = 2635758, int(1.52 * IN)
+Y1, Y2 = int(1.1 * IN), int(2.92 * IN)
+row1 = [(PURPLE, "Labels", ["healthy vs later-symptomatic subplots (2, 5, 8 DAI)", "only microscopy- or PCR-confirmed infections used"], "Zhu et al., 2017; Tian et al., 2021"),
         (GOLD, "Baseline corrections", ["healthy baseline; own baseline; z-score once"], "Stewart-Oaten et al., 1986; Lv et al., 2023"),
         (GREEN, "Selection", ["per camera, binary label, training plots: |r| > 0.9, ReliefF"], "Lin et al., 2024; Kira and Rendell, 1992"),
         (GREEN, "Fusion", ["15 sensor sets; VIF < 10; SFFS ≤ 10"], "Lv et al., 2023; Pudil et al., 1994")]
 row2 = [(BLUE, "Machine learning only", ["SVM, random forest, k-NN, PLS-DA; GroupKFold(3) by plot"], "Tian et al., 2021; Roberts et al., 2017"),
         (RED, "Test per date", ["2, 5, 8 DAI: sensitivity, specificity, AUC (95% CI)"], "Mahlein et al., 2019"),
-        (PURPLE, "Earliest day", ["t-test of predicted scores, p < 0.05"], "Gold et al., 2020"),
-        (GREEN, "Risk maps", ["probability of later infection per subplot"], "Zarco-Tejada et al., 2018")]
+        (PURPLE, "Earliest day", ["first DAI where the predicted probability differs: healthy vs later-symptomatic (t-test, p < 0.05)"], "Gold et al., 2020"),
+        (GREEN, "Risk maps", ["probability of later symptoms per subplot"], "Zarco-Tejada et al., 2018")]
 for row, y in ((row1, Y1), (row2, Y2)):
     for i, (col, head, body, ref) in enumerate(row):
-        card(s39, X[i], y, W, H, col, head, body, 15, 13.5, name=f"step {head}", ref=ref)
+        card(s39, X[i], y, W, H, col, head, body, 15, 13, name=f"step {head}", ref=ref)
         if i < 3:
             arrow(s39, X[i] + W + 18288, y + H // 2, X[i + 1] - 18288, y + H // 2)
 xr, xl, ym = X[3] + W // 2, X[0] + W // 2, (Y1 + H + Y2) // 2
 arrow(s39, xr, Y1 + H, xr, ym, head=False)
 arrow(s39, xr, ym, xl, ym, head=False)
 arrow(s39, xl, ym, xl, Y2 - 9144)
-place(s39, "Shape 2", int(5.05 * IN), int(0.5 * IN))
+place(s39, "Shape 2", int(4.58 * IN), int(0.46 * IN))
 out39 = by_text(s39, "Output")
 set_runs(out39, [("Output: ", True, "2E7D32"),
-                 ("earliest day on which later-infected subplots can be separated from healthy ones, "
+                 ("earliest day on which later-symptomatic subplots can be separated from healthy ones, "
                   "and risk maps for 1, 4 and 7 January.", False, INK)])
-out39.top = Emu(int(5.05 * IN)); out39.height = Emu(int(0.5 * IN))
+out39.top = Emu(int(4.58 * IN)); out39.height = Emu(int(0.46 * IN))
 ref39 = by_text(s39, "References")
-set_runs(ref39, [("References: ", True, "1F3864"),
-                 ("Kira and Rendell (1992); Pudil et al. (1994); Stewart-Oaten et al. (1986); Zhu et al. (2017); Roberts et al. (2017); "
-                  "Zarco-Tejada et al. (2018); Mahlein et al. (2019); Gold et al. (2020); Tian et al. (2021); Lv et al. (2023); "
-                  "Lin et al. (2024)", False, "404040")])
-ref39.top = Emu(int(5.7 * IN)); ref39.height = Emu(int(0.55 * IN)); ref39.text_frame.word_wrap = True
+set_refs(ref39, [REF[k] for k in ("Gold", "Kira", "Lin", "Lv", "Mahlein", "Pudil", "Roberts", "Stewart", "Tian", "Zarco", "Zhu")], 7.5)
+ref39.top = Emu(int(5.1 * IN)); ref39.height = Emu(int(1.75 * IN))
 s39.notes_slide.notes_text_frame.text = (
-    "Healthy = subplot of a healthy plot, no pustules, confirmation leaves negative. Later-infected = inoculated subplot with "
-    "no pustules on 2, 5, 8 DAI and pustules later. Selection and models use the training plots only; the 15 test plots are "
-    "used once. 95% CI from plot bootstraps (only 4 healthy test plots).")
+    "Healthy = subplot of a healthy plot, no pustules, confirmation leaves negative. Later-symptomatic = inoculated subplot with "
+    "no pustules on 2, 5, 8 DAI and pustules later; infection on 2, 5, 8 DAI confirmed on confirmation leaves by microscopy or PCR; only confirmed subplots enter the pre-symptomatic data set. Selection and models use the training plots only; the 15 test plots are "
+    "used once. Earliest day: the model gives every test subplot a predicted probability of later symptoms; on each date the probabilities of healthy and later-symptomatic subplots are compared with a two-sample (Welch) t-test on plot means; the first date with p < 0.05 is the earliest detection day. 95% CI from plot bootstraps (only 4 healthy test plots).")
 
 # =============================================================== slide 40: baseline corrections (simple)
 clear_flow(s40)
@@ -176,8 +206,8 @@ set_runs(out40, [("Output: ", True, "2E7D32"),
 place(s40, "Shape 2", int(5.2 * IN), int(0.55 * IN))
 out40.top = Emu(int(5.2 * IN)); out40.height = Emu(int(0.55 * IN))
 ref40 = by_text(s40, "References")
-set_runs(ref40, [("References: ", True, "1F3864"), ("Stewart-Oaten et al. (1986); Lv et al. (2023); Bijlwan et al. (2025)", False, "404040")])
-ref40.top = Emu(int(6.0 * IN))
+set_refs(ref40, [REF[k] for k in ("Bijlwan", "Lv", "Stewart")], 9)
+ref40.top = Emu(int(5.9 * IN)); ref40.height = Emu(int(0.8 * IN))
 s40.notes_slide.notes_text_frame.text = (
     "Version 1 uses the healthy training plots only; a healthy plot is left out of its own reference. "
     "Each version is z-scored once with the mean and SD of the training subplots, and the same constants are applied to the test subplots.")
