@@ -1,0 +1,15 @@
+A DNN-F1 k 4 epochs 184 best 124 0.9093 9 s
+B DNN-F1 k 4 epochs 286 best 226 0.4248 15 s
+C DNN-F1 k 4 epochs 220 best 160 -2.0358 18 s
+/tmp/claude-0/s/456182216175/scratchpad/rerun/nets.py:29: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  L=nn.TransformerEncoderLayer(d,h,2*d,drop,activation='gelu',batch_first=True,norm_first=True); s.ttb=nn.TransformerEncoder(L,4)
+A DT-EDNet k 4 epochs 72 best 12 0.8915 140 s
+A ResNet18 k 4 epochs 88 best 28 0.9039 410 s
+A ConvNeXt V2-Atto k 4 epochs 144 best 84 0.9085 862 s
+A EfficientNet-B0 k 4 epochs 72 best 12 0.8714 897 s
+/tmp/claude-0/s/456182216175/scratchpad/rerun/nets.py:29: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  L=nn.TransformerEncoderLayer(d,h,2*d,drop,activation='gelu',batch_first=True,norm_first=True); s.ttb=nn.TransformerEncoder(L,4)
+B DT-EDNet k 4 epochs 68 best 8 0.4155 116 s
+B ResNet18 k 4 epochs 67 best 7 0.4545 296 s
+nohup: failed to run command './run_nn.sh': Permission denied
+B ConvNeXt V2-Atto k 4 epochs 73 best 13 0.4059 454 s

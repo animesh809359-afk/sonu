@@ -1,0 +1,41 @@
+check,value,expected,tolerance,result
+L2 plots with leaves in both training and test,0.0,0.0,0.0,PASS
+L5.4 task A: VI ⊂ kept features (missing),0.0,0.0,0.0,PASS
+"L5.4 task A: VI = top 10% of ReliefF (0.1 × 29 kept = 2.9 → 3, nearest whole number) (differences)",0.0,0.0,0.0,PASS
+L5.4 task B: VI ⊂ kept features (missing),0.0,0.0,0.0,PASS
+"L5.4 task B: VI = top 10% of ReliefF (0.1 × 31 kept = 3.1 → 3, nearest whole number) (differences)",0.0,0.0,0.0,PASS
+L5.4 task C: VI ⊂ kept features (missing),0.0,0.0,0.0,PASS
+"L5.4 task C: VI = top 10% of ReliefF (0.1 × 31 kept = 3.1 → 3, nearest whole number) (differences)",0.0,0.0,0.0,PASS
+L5.5 task A: largest VIF of the DSF < 10 (least squares),8.600921746111743,10.0,0.0,PASS
+L5.5 task A: VIF by least squares vs inverse correlation (max |difference|),1.687538997430238e-14,0.0,1e-06,PASS
+L5.5 task A: DSF ⊂ OW ∪ VI (features outside),0.0,0.0,0.0,PASS
+L5.5 task B: largest VIF of the DSF < 10 (least squares),7.726195961882503,10.0,0.0,PASS
+L5.5 task B: VIF by least squares vs inverse correlation (max |difference|),2.3092638912203256e-14,0.0,1e-06,PASS
+L5.5 task B: DSF ⊂ OW ∪ VI (features outside),0.0,0.0,0.0,PASS
+L5.5 task C: largest VIF of the DSF < 10 (least squares),7.865086184138623,10.0,0.0,PASS
+L5.5 task C: VIF by least squares vs inverse correlation (max |difference|),9.769962616701378e-15,0.0,1e-06,PASS
+L5.5 task C: DSF ⊂ OW ∪ VI (features outside),0.0,0.0,0.0,PASS
+L5.6 JM grade 0 vs 9 recomputed (|difference|),0.0,0.0,1e-06,PASS
+L5.6 JM grade 0 vs 1 recomputed (|difference|),4.440892098500626e-16,0.0,1e-06,PASS
+L5.6 JM grade 3 vs 5 recomputed (|difference|),0.0,0.0,1e-06,PASS
+L5.6 JM healthy vs diseased recomputed (|difference|),4.440892098500626e-16,0.0,1e-06,PASS
+"L5.7 SAM of 300 random leaf pairs recomputed (max |difference|, rad)",1.153272821685647e-08,0.0,0.001,PASS
+"L5.7 cosine matrix symmetric, diagonal = 1 (max |difference|)",0.0,0.0,1e-05,PASS
+L5.7 PCA variance by SVD vs eigen-decomposition (max |difference| %),3.552713678800501e-14,0.0,1e-06,PASS
+L6 task A: Σ n_c · w_c = N (class weights),1571.0,1571.0,1e-09,PASS
+L6 task B: Σ n_c · w_c = N (class weights),1570.9999999999998,1571.0,1e-09,PASS
+L6 oversampling: equal class counts after ROS (max − min),0.0,0.0,0.0,PASS
+L6 oversampling draws only leaves of the training part (outside),0.0,0.0,0.0,PASS
+L6 pooled out-of-fold score (macro-F1 or −RMSE) of 11 ML models recomputed from the saved predictions (max |difference|),0.0,0.0,1e-09,PASS
+"L6 scalers of 8 ML model files: mean = mean of the 1571 real training leaves, not of the oversampled set (max |difference|)",0.0,0.0,1e-09,PASS
+9 ML model files (.joblib) reproduce the reported test predictions through predict.py (max |difference|),0.0,0.0,1e-09,PASS
+2 network files (.pt) reproduce the reported test classes / values through predict.py (max |difference|),0.0,0.0,0.0001,PASS
+L7 task A: main metrics recomputed from the confusion matrix / residuals (max |difference|),1.1102230246251565e-16,0.0,1e-09,PASS
+L7 task A: every point estimate inside its plot-bootstrap 95% CI,0.0,0.0,0.0,PASS
+L7 task A: test leaves per model,684.0,684.0,0.0,PASS
+L7 task B: main metrics recomputed from the confusion matrix / residuals (max |difference|),1.1102230246251565e-16,0.0,1e-09,PASS
+L7 task B: every point estimate inside its plot-bootstrap 95% CI,0.0,0.0,0.0,PASS
+L7 task B: test leaves per model,684.0,684.0,0.0,PASS
+L7 task C: main metrics recomputed from the confusion matrix / residuals (max |difference|),0.0,0.0,1e-09,PASS
+L7 task C: every point estimate inside its plot-bootstrap 95% CI,0.0,0.0,0.0,PASS
+L7 task C: test leaves per model,684.0,684.0,0.0,PASS

@@ -1,0 +1,13 @@
+A k-NN 11 0.811 {'n_neighbors': 5, 'weights': 'uniform'} 0.811 9 s
+A PLS 8 0.7509 {'n_components': 2} 0.7509 2 s
+B SVM 11 0.4115 {'C': 1, 'gamma': 'scale'} 0.4115 53 s
+B k-NN 6 0.3737 {'n_neighbors': 5, 'weights': 'uniform'} 0.3737 8 s
+B PLS 9 0.272 {'n_components': 9} 0.295 4 s
+C SVM 12 -2.0156 {'C': 1, 'gamma': 'scale', 'epsilon': 0.5} -2.0132 43 s
+C k-NN 12 -2.191 {'n_neighbors': 11, 'weights': 'distance'} -2.1314 5 s
+C PLS 7 -2.1681 {'n_components': 5} -2.1652 0 s
+A RF 10 0.8585 {'max_features': 'sqrt', 'min_samples_leaf': 1} 0.8585 961 s
+/tmp/claude-0/s/456182216175/scratchpad/rerun/ml.py:35: ResourceWarning: unclosed file <_io.BufferedWriter name='out/ml_B_RF.pkl'>
+  pickle.dump(out,open(f'out/ml_{task}_{name}.pkl','wb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+B RF 8 0.4147 {'max_features': 'sqrt', 'min_samples_leaf': 1} 0.4147 1147 s
